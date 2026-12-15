@@ -278,6 +278,7 @@ svg { display: block; width: 100%; height: auto; min-width: 320px; }
     <div class="bkrow">
       <button type="button" class="primary" id="bk-save">Salvar backup</button>
       <button type="button" id="bk-restore">Restaurar backup</button>
+      <button type="button" id="bk-share" hidden>Compartilhar backup (WhatsApp, Drive…)</button>
       <button type="button" id="bk-auto" hidden>Ligar backup automático</button>
       <button type="button" id="bk-auto-resume" hidden>Reativar backup automático</button>
       <input type="file" id="bk-file" accept=".json,application/json" hidden>
@@ -1155,22 +1156,31 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function criar() { return DB.exportAll().then(function (o) { return JSON.stringify(o, null, 1); }); }
   function marcar() { lastBackup = new Date().toISOString(); DB.zerarAlteracoes(); return DB.meta.set("lastBackup", lastBackup).then(refresh); }
 
+  /* Salvar: sempre baixa o arquivo (funciona em qualquer aparelho). Compartilhar é um botão à parte. */
   function salvar() {
     msg("Gerando backup…");
     criar().then(function (txt) {
       var name = "diario-backup-" + stamp() + ".json";
-      var file = new File([txt], name, { type: "application/json" });
-      if (touch && navigator.canShare && navigator.canShare({ files: [file] })) {
-        return navigator.share({ files: [file], title: "Backup do Diário de Aplicações" }).then(function () {
-          msg("Backup enviado. Guarde o arquivo em Arquivos, Drive ou WhatsApp.");
-          return marcar();
-        }).catch(function (e) { if (e && e.name === "AbortError") { msg("Cancelado."); return; } throw e; });
-      }
       return window.LocalDownloads.save({ filename: name, data: txt }).then(function () {
-        msg("Backup salvo como " + name + " (veja a pasta Downloads).");
+        msg("Backup salvo como " + name + (touch ? ". Procure em Downloads (ou na notificação de download)." : " (veja a pasta Downloads)."));
         return marcar();
       });
     }).catch(function (e) { msg("Não foi possível salvar o backup: " + (e && e.message || "erro"), true); });
+  }
+
+  /* Compartilhar: o texto já fica pronto antes do toque, para o navegador aceitar o compartilhamento. */
+  var pronto = null;
+  function preparar() { return criar().then(function (t) { pronto = { txt: t, name: "diario-backup-" + stamp() + ".json" }; }).catch(function () {}); }
+  function compartilhar() {
+    if (!pronto) { msg("Preparando o backup… toque de novo em um instante."); preparar(); return; }
+    var file = new File([pronto.txt], pronto.name, { type: "application/json" });
+    var p;
+    try { p = navigator.share({ files: [file], title: "Backup do Diário de Aplicações" }); } catch (e) { p = Promise.reject(e); }
+    p.then(function () { msg("Backup compartilhado. Guarde o arquivo em Arquivos, Drive ou WhatsApp."); return marcar(); })
+     .catch(function (e) {
+       if (e && e.name === "AbortError") { msg("Cancelado."); return; }
+       msg("Este aparelho não aceitou compartilhar. Salvando como arquivo…"); salvar();
+     });
   }
 
   function restaurar(file) {
@@ -1218,6 +1228,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
   function init() {
     $("bk-save").addEventListener("click", salvar);
+    if (touch && navigator.share && navigator.canShare) {
+      try { if (navigator.canShare({ files: [new File(["{}"], "a.json", { type: "application/json" })] })) { $("bk-share").hidden = false; $("bk-share").addEventListener("click", compartilhar); preparar(); } } catch (e) {}
+    }
     $("bk-warn-btn").addEventListener("click", salvar);
     $("bk-restore").addEventListener("click", function () { $("bk-file").click(); });
     $("bk-file").addEventListener("change", function (e) { restaurar(e.target.files[0]); e.target.value = ""; });
@@ -1233,7 +1246,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return handle.queryPermission({ mode: "readwrite" }).then(function (p) { if (p !== "granted") $("bk-auto-resume").hidden = false; });
       }
     }).catch(function () {}).then(refresh);
-    DB.onChange(function () { refresh(); gravarAuto(); });
+    DB.onChange(function () { refresh(); gravarAuto(); if (!$("bk-share").hidden) preparar(); });
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
     DB.ready.then(function () { if (!DB.persistente()) msg("Atenção: este navegador não permite guardar dados (modo privado?). Faça backup antes de fechar.", true); });
     window.addEventListener("pagehide", function () { if (handle) gravarAuto(); });
