@@ -195,6 +195,9 @@ svg { display: block; width: 100%; height: auto; min-width: 320px; }
 .medit .chev { margin-left: auto; color: var(--muted); transition: transform 0.15s; }
 .medit > button[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .medit .mdbody { padding: 0 12px 12px; }
+.linkrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+a.linkbtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font-weight: 600; font-size: 0.88rem; text-decoration: none; }
+a.linkbtn:hover, a.linkbtn:focus-visible { border-color: var(--accent); color: var(--accent); }
 .medit dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 0 0 8px; font-size: 0.88rem; }
 .medit dt { color: var(--muted); font-weight: 600; }
 .medit dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
@@ -467,8 +470,26 @@ svg { display: block; width: 100%; height: auto; min-width: 320px; }
         <h2 id="h-rmed" class="ch"><button type="button" class="cardbtn" id="cb-rmed" aria-expanded="false" aria-controls="cbody-rmed"><span>Registro de médicos</span><span class="chev" aria-hidden="true">▾</span></button></h2>
         <div class="cardbody" id="cbody-rmed" hidden>
         <button type="button" class="foldbtn" aria-expanded="false" aria-controls="mdlist" data-show="Mostrar médicos cadastrados" data-hide="Ocultar médicos cadastrados"><span class="fl">Mostrar médicos cadastrados</span><span class="num" id="cnt-md"></span><span class="chev" aria-hidden="true">▾</span></button>
-        <div class="meds" id="mdlist" hidden></div>
-        <p class="note" style="margin-top:0">Médicos novos digitados ao agendar ficam salvos aqui com o endereço. Remover da lista não apaga compromissos.</p>
+        <div id="mdlist" hidden></div>
+        <button type="button" class="addbtn" id="ab-md" aria-expanded="false" aria-controls="aw-md">＋ Novo médico</button>
+        <div class="addwrap" id="aw-md" hidden>
+        <form id="mdform" autocomplete="off" novalidate>
+          <p class="agmode" id="md-mode">Novo médico</p>
+          <div class="field"><label for="md-nome">Nome do médico</label><input type="text" id="md-nome" placeholder="ex.: Dra. Ana Souza"></div>
+          <div class="field"><label for="md-end">Endereço</label><input type="text" id="md-end" placeholder="Rua, número, bairro, cidade"></div>
+          <div class="field"><label for="md-maps">Link do Google Maps (opcional)</label><input type="text" id="md-maps" inputmode="url" placeholder="Cole o link do local no Maps"></div>
+          <div class="row">
+            <div class="field"><label for="md-tel">Telefone</label><input type="tel" id="md-tel" inputmode="tel" placeholder="ex.: (31) 99999-9999"></div>
+            <div class="field"><label for="md-ig">Instagram</label><input type="text" id="md-ig" placeholder="ex.: @usuario ou link do perfil"></div>
+          </div>
+          <div class="btns">
+            <button type="submit" class="primary" id="md-save">Cadastrar</button>
+            <button type="button" id="md-cancel" hidden>Cancelar</button>
+          </div>
+          <div class="msg" id="md-msg" role="status" aria-live="polite"></div>
+        </form>
+        </div>
+        <p class="note">Médicos novos digitados ao agendar ficam salvos aqui com o endereço. Remover da lista não apaga compromissos.</p>
         </div>
       </section>
 
@@ -1271,7 +1292,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     TOP: { nome: "Tópica", cor: "var(--top)" },
     VO: { nome: "Oral", cor: "var(--vo)" }
   };
-  var ADD_LABEL = { peso: "Registrar peso", ag: "Consulta / aplicação", rec: "Nova aplicação", med: "Nova medicação", ser: "Nova seringa", agu: "Nova agulha" };
+  var ADD_LABEL = { peso: "Registrar peso", ag: "Consulta / aplicação", rec: "Nova aplicação", med: "Nova medicação", ser: "Nova seringa", agu: "Nova agulha", md: "Novo médico" };
   function setAdd(key, open) {
     var b = $("ab-" + key), w = $("aw-" + key);
     if (!b || !w) return;
@@ -1740,6 +1761,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           var dl = el("dl");
           cfg.rows(x).forEach(function (r) { dl.appendChild(el("dt", null, r[0])); dl.appendChild(el("dd", null, r[1])); });
           body.appendChild(dl);
+          if (cfg.links) { var lk = cfg.links(x); if (lk) body.appendChild(lk); }
         } else {
           it.appendChild(el("div", "t", x.nome));
           var d = cfg.detail(x); if (d) it.appendChild(el("div", "d", d));
@@ -1799,6 +1821,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         } else data[k.key] = v;
       });
       if (!data.nome) err = "Informe o nome.";
+      if (!err && cfg.validate) err = cfg.validate(data);
       if (err) { msg(err, true); return; }
       var dupe = state[cfg.key].some(function (x) { return x.id !== editing && nk(x.nome) === nk(data.nome); });
       if (dupe) { msg("Já existe um item com esse nome.", true); return; }
@@ -1857,6 +1880,65 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     detail: function (x) { return [x.tamanho, x.quantidade != null ? x.quantidade + (x.quantidade === 1 ? " unidade" : " unidades") : ""].filter(Boolean).join(" · "); },
     delOk: "Agulha excluída."
   });
+  /* Links do médico: telefone (discar), Instagram e Google Maps. */
+  function telHref(t) {
+    var d = String(t || "").replace(/[^\d+]/g, "");
+    if (!d) return "";
+    if (d.charAt(0) === "+") return "tel:" + d;
+    if (d.length === 10 || d.length === 11) return "tel:+55" + d;
+    return "tel:" + d;
+  }
+  function igUser(v) {
+    var t = String(v || "").trim();
+    if (!t) return "";
+    var m = t.match(/^(?:https?:\/\/)?(?:www\.)?instagram\.com\/([A-Za-z0-9._]{1,30})\/?(?:[?#].*)?$/i);
+    if (m) return m[1];
+    m = t.match(/^@?([A-Za-z0-9._]{1,30})$/);
+    return m ? m[1] : null;
+  }
+  /* Link direto do Maps colado pelo usuário: só aceita endereços do próprio Google. */
+  function mapsLink(v) {
+    var t = String(v || "").trim();
+    if (!t) return "";
+    if (!/^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|www\.google\.com\/maps|google\.com\/maps|maps\.google\.com)(\/|$)/i.test(t)) return null;
+    return /^https:\/\/maps\.app\.goo\.gl\//i.test(t) ? t.split("?")[0] : t;
+  }
+  function mapsHref(m) {
+    var ml = mapsLink(m.maps); if (ml) return ml;
+    var q = [m.nome, m.endereco].filter(Boolean).join(", ");
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  }
+  function mdLinks(m) {
+    var box = el("div", "linkrow");
+    function link(txt, href, ext, label) {
+      var a = el("a", "linkbtn", txt); a.href = href; a.setAttribute("aria-label", label);
+      if (ext) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+      box.appendChild(a);
+    }
+    var th = telHref(m.telefone); if (th) link("📞 Ligar", th, false, "Ligar para " + m.nome);
+    var ig = igUser(m.instagram); if (ig) link("📷 Instagram", "https://www.instagram.com/" + ig + "/", true, "Abrir Instagram de " + m.nome);
+    link("📍 Google Maps", mapsHref(m), true, "Abrir " + m.nome + " no Google Maps");
+    return box;
+  }
+  var mdReg = registry({
+    key: "medicos", col: "medicos", slugId: true, prefix: "md", formId: "mdform", listId: "mdlist", cntId: "cnt-md",
+    accordion: true,
+    fields: [{ id: "nome", key: "nome" }, { id: "end", key: "endereco" }, { id: "maps", key: "maps" }, { id: "tel", key: "telefone" }, { id: "ig", key: "instagram" }],
+    newLabel: "Novo médico", editLabel: "Editando", empty: "Nenhum médico cadastrado ainda.",
+    rows: function (m) {
+      var vz = "—", ig = igUser(m.instagram);
+      return [["Endereço", m.endereco || vz], ["Link do Maps", m.maps ? "informado" : "busca pelo nome"], ["Telefone", m.telefone || vz], ["Instagram", m.instagram ? (ig ? "@" + ig : m.instagram) : vz]];
+    },
+    links: mdLinks,
+    validate: function (d) {
+      if (d.telefone && d.telefone.replace(/\D/g, "").length < 8) return "Telefone incompleto. Informe com DDD, por exemplo (31) 99999-9999.";
+      if (d.maps) { var ml = mapsLink(d.maps); if (ml === null) return "Link do Maps inválido. Cole o link que o Google Maps gera em Compartilhar (começa com https://maps.app.goo.gl/ ou https://www.google.com/maps)."; d.maps = ml; }
+      if (d.instagram) { var u = igUser(d.instagram); if (u === null) return "Instagram inválido. Use @usuario ou o link do perfil."; d.instagram = u ? "@" + u : ""; }
+      return null;
+    },
+    delOk: "Médico excluído da lista."
+  });
+  function renderMedicos() { mdReg.render(); }
   function renderAgu() { aguReg.render(); }
   function renderMeds() { medReg.render(); }
   function renderSer() { serReg.render(); }
@@ -2301,7 +2383,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       "&details=" + encodeURIComponent(agDescr(a)) +
       "&location=" + encodeURIComponent(a.endereco || "");
   }
-  function icsEsc(t) { return String(t || "").replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+  /* Aviso da véspera: outro evento, no mesmo horário do dia anterior, para o Google avisar "amanhã". */
+  function googleAvisoUrl(a) {
+    var s = agStart(a), v = new Date(s.getTime()); v.setDate(v.getDate() - 1);
+    var e = new Date(v.getTime() + 15 * 60000), hr = a.hora || "09:00";
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent("Amanhã às " + hr + ": " + agTitulo(a)) +
+      "&dates=" + fmtLocalDT(v) + "/" + fmtLocalDT(e) +
+      "&details=" + encodeURIComponent("Aviso 1 dia antes. Compromisso em " + fmtDate(a.data) + " às " + hr + ".\n" + agDescr(a)) +
+      "&location=" + encodeURIComponent(a.endereco || "");
+  }
+  function icsEsc(t) { return String(t || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
   function icsFold(line) {
     var out = [];
     while (line.length > 60) { out.push(line.slice(0, 60)); line = " " + line.slice(60); }
@@ -2318,7 +2410,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       "SUMMARY:" + icsEsc(tit)];
     if (a.endereco) L.push("LOCATION:" + icsEsc(a.endereco));
     L.push("DESCRIPTION:" + icsEsc(agDescr(a)));
-    [["-P2D", "em 2 dias"], ["-P1D", "amanhã"]].forEach(function (x) {
+    [["-P1D", "em 1 dia"], ["-PT2H", "em 2 horas"]].forEach(function (x) {
       L.push("BEGIN:VALARM", "TRIGGER:" + x[0], "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(tit + " " + x[1]), "END:VALARM");
     });
     L.push("END:VEVENT", "END:VCALENDAR");
@@ -2491,6 +2583,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       g.href = googleUrl(a); g.target = "_blank"; g.rel = "noopener noreferrer";
       g.setAttribute("aria-label", "Adicionar ao Google Agenda: " + agTitulo(a));
       act.appendChild(g);
+      if (!past && !a.feito) {
+        var av = el("a", "btnlink", "Aviso 1 dia antes");
+        av.href = googleAvisoUrl(a); av.target = "_blank"; av.rel = "noopener noreferrer";
+        av.setAttribute("aria-label", "Criar no Google Agenda um aviso de 1 dia antes: " + agTitulo(a));
+        act.appendChild(av);
+      }
       if (downloads) {
         var ap = el("button", "small", "Apple (.ics)"); ap.type = "button";
         ap.setAttribute("aria-label", "Salvar arquivo para o Calendário da Apple: " + agTitulo(a));
@@ -2576,21 +2674,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       box.appendChild(all);
     }
   }
-  function renderMedicos() {
-    var box = $("mdlist"); box.textContent = "";
-    $("cnt-md").textContent = "(" + state.medicos.length + ")";
-    if (!state.medicos.length) { box.appendChild(el("span", "sub", "Nenhum médico cadastrado ainda.")); return; }
-    state.medicos.slice().sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); }).forEach(function (m) {
-      var c = el("span", "mdchip");
-      var tx = el("span"); tx.appendChild(el("span", null, m.nome));
-      if (m.endereco) tx.appendChild(el("small", null, m.endereco));
-      c.appendChild(tx);
-      var x = el("button", null, "×"); x.type = "button"; x.setAttribute("aria-label", "Remover " + m.nome);
-      x.addEventListener("click", function () { if (db) db.doc("medicos/" + m.id).delete().catch(function () {}); });
-      c.appendChild(x); box.appendChild(c);
-    });
-  }
-
   /* ---------- calendário do mês ---------- */
   function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   /* Nome curto da medicação para o calendário: a primeira palavra (ex.: "Deca-Durabolin (decanoato…)" → "Deca-Durabolin"). */
