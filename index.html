@@ -475,12 +475,12 @@ a.linkbtn:hover, a.linkbtn:focus-visible { border-color: var(--accent); color: v
         <div class="addwrap" id="aw-md" hidden>
         <form id="mdform" autocomplete="off" novalidate>
           <p class="agmode" id="md-mode">Novo médico</p>
-          <div class="field"><label for="md-nome">Nome do médico</label><input type="text" id="md-nome" placeholder="ex.: Dra. Ana Souza"></div>
-          <div class="field"><label for="md-end">Endereço</label><input type="text" id="md-end" placeholder="Rua, número, bairro, cidade"></div>
-          <div class="field"><label for="md-maps">Link do Google Maps (opcional)</label><input type="text" id="md-maps" inputmode="url" placeholder="Cole o link do local no Maps"></div>
+          <div class="field"><label for="md-nome">Nome do médico</label><input type="text" id="md-nome" autocomplete="off" placeholder="ex.: Dra. Ana Souza"></div>
+          <div class="field"><label for="md-end">Endereço</label><input type="text" id="md-end" autocomplete="off" placeholder="Rua, número, bairro, cidade"></div>
+          <div class="field"><label for="md-maps">Link do Google Maps (opcional)</label><input type="text" id="md-maps" autocomplete="off" inputmode="url" placeholder="Cole o link do local no Maps"></div>
           <div class="row">
-            <div class="field"><label for="md-tel">Telefone</label><input type="tel" id="md-tel" inputmode="tel" placeholder="ex.: (31) 99999-9999"></div>
-            <div class="field"><label for="md-ig">Instagram</label><input type="text" id="md-ig" placeholder="ex.: @usuario ou link do perfil"></div>
+            <div class="field"><label for="md-tel">Telefone</label><input type="tel" id="md-tel" autocomplete="off" inputmode="tel" placeholder="ex.: (31) 99999-9999"></div>
+            <div class="field"><label for="md-ig">Instagram</label><input type="text" id="md-ig" autocomplete="off" placeholder="ex.: @usuario ou link do perfil"></div>
           </div>
           <div class="btns">
             <button type="submit" class="primary" id="md-save">Cadastrar</button>
@@ -1917,7 +1917,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     }
     var th = telHref(m.telefone); if (th) link("📞 Ligar", th, false, "Ligar para " + m.nome);
     var ig = igUser(m.instagram); if (ig) link("📷 Instagram", "https://www.instagram.com/" + ig + "/", true, "Abrir Instagram de " + m.nome);
-    link("📍 Google Maps", mapsHref(m), true, "Abrir " + m.nome + " no Google Maps");
+    var ml = mapsLink(m.maps); if (ml) link("📍 Google Maps", ml, true, "Abrir " + m.nome + " no Google Maps");
     return box;
   }
   var mdReg = registry({
@@ -1927,7 +1927,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     newLabel: "Novo médico", editLabel: "Editando", empty: "Nenhum médico cadastrado ainda.",
     rows: function (m) {
       var vz = "—", ig = igUser(m.instagram);
-      return [["Endereço", m.endereco || vz], ["Link do Maps", m.maps ? "informado" : "busca pelo nome"], ["Telefone", m.telefone || vz], ["Instagram", m.instagram ? (ig ? "@" + ig : m.instagram) : vz]];
+      return [["Endereço", m.endereco || vz], ["Link do Maps", m.maps ? "informado" : vz], ["Telefone", m.telefone || vz], ["Instagram", m.instagram ? (ig ? "@" + ig : m.instagram) : vz]];
     },
     links: mdLinks,
     validate: function (d) {
