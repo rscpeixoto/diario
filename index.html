@@ -56,6 +56,26 @@ img{max-width:100%}
   --im: #9aa8ff; --im-bg: #232a55; --sc: #f0a863; --sc-bg: #432a12; --top: #d79bef; --top-bg: #3a1f45; --vo: #8fd694; --vo-bg: #1f3a22; --m0: #9aa8ff; --m1: #f0a863; --m2: #8fd694; --m3: #d79bef; --m4: #6fd3e3; --m5: #ff8a80; --m6: #e6cf5a; --m7: #b8b8e6; --danger: #ff8a8a;
   color-scheme: dark;
 }
+/* ---- paletas escolhidas pela engrenagem ---- */
+:root[data-palette="rosa"] { --bg:#fdeef4;--surface:#ffffff;--surface-2:#fadce8;--fg:#3a1626;--muted:#85505f;--line:#f0c4d6;--accent:#c2185b;--accent-fg:#ffffff;--im:#3b4fc4;--im-bg:#e3e7fb;--sc:#b4570f;--sc-bg:#fbe9d6;--top:#8a2fa0;--top-bg:#f1e1f6;--vo:#2b7a31;--vo-bg:#dff1e0;--m0:#3b4fc4;--m1:#b4570f;--m2:#2b7a31;--m3:#8a2fa0;--m4:#0d7a8a;--m5:#b3261e;--m6:#7a6a00;--m7:#5a5a8a;--danger:#b42323; color-scheme:light; }
+:root[data-palette="azul"] { --bg:#e8f1fb;--surface:#ffffff;--surface-2:#d6e6f7;--fg:#0f2238;--muted:#4b6580;--line:#bcd3ea;--accent:#1565c0;--accent-fg:#ffffff;--im:#3b4fc4;--im-bg:#e3e7fb;--sc:#b4570f;--sc-bg:#fbe9d6;--top:#8a2fa0;--top-bg:#f1e1f6;--vo:#2b7a31;--vo-bg:#dff1e0;--m0:#3b4fc4;--m1:#b4570f;--m2:#2b7a31;--m3:#8a2fa0;--m4:#0d7a8a;--m5:#b3261e;--m6:#7a6a00;--m7:#5a5a8a;--danger:#b42323; color-scheme:light; }
+:root[data-palette="colorido"] { --bg:#fff7e3;--surface:#ffffff;--surface-2:#ffeec2;--fg:#2a1f3d;--muted:#6b5b80;--line:#f3d98f;--accent:#7b2ff7;--accent-fg:#ffffff;--im:#3b4fc4;--im-bg:#e3e7fb;--sc:#b4570f;--sc-bg:#fbe9d6;--top:#8a2fa0;--top-bg:#f1e1f6;--vo:#2b7a31;--vo-bg:#dff1e0;--m0:#3b4fc4;--m1:#b4570f;--m2:#2b7a31;--m3:#8a2fa0;--m4:#0d7a8a;--m5:#b3261e;--m6:#7a6a00;--m7:#5a5a8a;--danger:#b42323; color-scheme:light; }
+:root[data-palette="preto"] { --bg:#000000;--surface:#121212;--surface-2:#1f1f1f;--fg:#f2f2f2;--muted:#a8a8a8;--line:#333333;--accent:#ffffff;--accent-fg:#000000;--im:#9aa8ff;--im-bg:#232a55;--sc:#f0a863;--sc-bg:#432a12;--top:#d79bef;--top-bg:#3a1f45;--vo:#8fd694;--vo-bg:#1f3a22;--m0:#9aa8ff;--m1:#f0a863;--m2:#8fd694;--m3:#d79bef;--m4:#6fd3e3;--m5:#ff8a80;--m6:#e6cf5a;--m7:#b8b8e6;--danger:#ff8a8a; color-scheme:dark; }
+:root[data-palette="branco"] { --bg:#ffffff;--surface:#ffffff;--surface-2:#f1f1f1;--fg:#111111;--muted:#5f5f5f;--line:#d9d9d9;--accent:#111111;--accent-fg:#ffffff;--im:#3b4fc4;--im-bg:#e3e7fb;--sc:#b4570f;--sc-bg:#fbe9d6;--top:#8a2fa0;--top-bg:#f1e1f6;--vo:#2b7a31;--vo-bg:#dff1e0;--m0:#3b4fc4;--m1:#b4570f;--m2:#2b7a31;--m3:#8a2fa0;--m4:#0d7a8a;--m5:#b3261e;--m6:#7a6a00;--m7:#5a5a8a;--danger:#b42323; color-scheme:light; }
+header { position: relative; }
+:root[data-palette="colorido"] header::after { content:""; position:absolute; left:0; right:0; bottom:-8px; height:4px; border-radius:4px; background:linear-gradient(90deg,#e91e63,#ff9800,#fdd835,#43a047,#1e88e5,#7b2ff7); }
+:root[data-palette="colorido"] h1 { background:linear-gradient(90deg,#e91e63,#ff9800,#43a047,#1e88e5,#7b2ff7); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hright { display:flex; align-items:center; gap:10px; }
+.gearwrap { position:relative; }
+.gearbtn { width:40px; height:40px; min-height:40px; padding:0; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:var(--surface); color:var(--fg); border:1px solid var(--line); cursor:pointer; }
+.gearbtn svg { width:22px; height:22px; min-width:0; }
+.gearbtn[aria-expanded="true"] { background:var(--accent); color:var(--accent-fg); border-color:var(--accent); }
+.palmenu { position:absolute; right:0; top:46px; z-index:40; min-width:210px; background:var(--surface); color:var(--fg); border:1px solid var(--line); border-radius:12px; padding:10px; box-shadow:0 8px 24px rgba(0,0,0,.25); }
+.palmenu .pt { font-size:.78rem; font-weight:600; color:var(--muted); margin:0 0 8px; letter-spacing:.02em; }
+.palopt { display:flex; align-items:center; gap:10px; width:100%; min-height:40px; padding:6px 8px; border-radius:8px; border:1px solid transparent; background:transparent; color:var(--fg); font:inherit; text-align:left; cursor:pointer; }
+.palopt:hover { background:var(--surface-2); }
+.palopt[aria-checked="true"] { border-color:var(--accent); font-weight:600; }
+.palsw { width:22px; height:22px; border-radius:50%; border:1px solid rgba(128,128,128,.6); flex:none; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body {
@@ -271,7 +291,15 @@ a.linkbtn:hover, a.linkbtn:focus-visible { border-color: var(--accent); color: v
 <div class="wrap">
   <header>
     <h1>Diário de Aplicações</h1>
-    <span class="sub" id="status">Carregando…</span>
+    <div class="hright">
+      <span class="sub" id="status">Carregando…</span>
+      <div class="gearwrap">
+        <button type="button" class="gearbtn" id="gear" aria-label="Configurações de aparência" aria-haspopup="true" aria-expanded="false" aria-controls="palmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <div class="palmenu" id="palmenu" role="radiogroup" aria-label="Cores do diário" hidden></div>
+      </div>
+    </div>
   </header>
 
   <section class="card" id="backup-card" aria-labelledby="h-bk" style="margin-bottom:14px">
@@ -2847,6 +2875,36 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       got.m = true; tryRestore();
     }, fail);
   });
+})();
+
+/* ---------- aparência (engrenagem) ---------- */
+(function () {
+  var OPTS = [["auto", "Automático (do aparelho)", "linear-gradient(135deg,#fff 50%,#111 50%)"], ["rosa", "Rosa", "#c2185b"], ["azul", "Azul", "#1565c0"],
+    ["colorido", "Colorido", "linear-gradient(90deg,#e91e63,#ff9800,#fdd835,#43a047,#1e88e5,#7b2ff7)"], ["preto", "Preto", "#000"], ["branco", "Branco", "#fff"]];
+  var root = document.documentElement, btn = document.getElementById("gear"), menu = document.getElementById("palmenu");
+  function valid(k) { return OPTS.some(function (o) { return o[0] === k; }); }
+  function apply(k) { if (!valid(k) || k === "auto") root.removeAttribute("data-palette"); else root.setAttribute("data-palette", k); }
+  function load() { try { var k = localStorage.getItem("diario-paleta"); return valid(k) ? k : "auto"; } catch (e) { return "auto"; } }
+  function save(k) { try { localStorage.setItem("diario-paleta", k); } catch (e) {} }
+  var cur = load(); apply(cur);
+  function build() {
+    menu.textContent = "";
+    var t = document.createElement("p"); t.className = "pt"; t.textContent = "Cores do diário"; menu.appendChild(t);
+    OPTS.forEach(function (o) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "palopt"; b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", String(o[0] === cur)); b.dataset.pal = o[0];
+      var sw = document.createElement("span"); sw.className = "palsw"; sw.style.background = o[2];
+      var lb = document.createElement("span"); lb.textContent = o[1];
+      b.appendChild(sw); b.appendChild(lb);
+      b.addEventListener("click", function () { cur = o[0]; apply(cur); save(cur); Array.prototype.forEach.call(menu.querySelectorAll(".palopt"), function (x) { x.setAttribute("aria-checked", String(x.dataset.pal === cur)); }); });
+      menu.appendChild(b);
+    });
+  }
+  function setOpen(v) { menu.hidden = !v; btn.setAttribute("aria-expanded", String(v)); if (v) build(); }
+  setOpen(false);
+  btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(menu.hidden); });
+  document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) setOpen(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { setOpen(false); btn.focus(); } });
 })();
 </script>
 
