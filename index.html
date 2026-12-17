@@ -1154,7 +1154,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
       </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão O_v58</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão O_v59</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
@@ -4887,7 +4887,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if (document.querySelector(".demo")) ch.insertBefore(controleCeu(), ch.firstChild);
     cancelAnimationFrame(cam.quadro); cam.cena = null; document.documentElement.classList.remove("andando");
     if (!n2) { ceuEm(ceuFixo == null ? agoraH() : ceuFixo); return; }
-    caminha({ o: o, v: v, se: FG.serie(v), reais: reais, chao: chaoEm, bo: bo, sv: bo.firstChild, arv: arv, tx: tx, gr: gr.firstChild, sd2: sd2, hj: hj, vr: vr, H: H, X0: X0, X1: X1 });
+    caminha({ o: o, v: v, se: FG.serie(v), reais: reais, chao: chaoEm, bo: bo, sv: bo.firstChild, arv: arv, tx: tx, gr: gr, sd2: sd2, hj: hj, vr: vr, H: H, X0: X0, X1: X1 });
   }
   function caminha(c) {
     var FG = window.DiarioFigura, N = c.v.length, desceu = c.se[N - 1].vis < c.se[0].vis, festa = avancou(c.se), ant = 0, solta = 0, txt = -1, dedo = null; cam.cena = c;
@@ -4899,7 +4899,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     function corpo(x) { var k = 0; while (k < N - 2 && c.reais[k + 1][0] < x) k++; var a = c.reais[k], b = c.reais[k + 1], u = Math.max(0, Math.min(1, (x - a[0]) / (b[0] - a[0] || 1))), A = c.se[k], B = c.se[k + 1]; u = u * u * (3 - 2 * u); var ps = A.pos + (B.pos - A.pos) * u; return { pos: ps, vis: A.vis + (B.vis - A.vis) * u, forte: A.forte && B.forte || (A.forte !== B.forte && ps > 5.2) }; }
     function ceu() { if (filme) return; var ag = ceuFixo == null ? agoraH() : ceuFixo; ceuEm(cam.modo === "fim" ? ag : (ag + cam.p * 24) % 24); }
     function escreve(k) {
-      if (k === txt) return; txt = k; var r = c.v[k], fim = cam.modo === "fim", a = dt(r.data); c.gr.textContent = kg(fim ? c.o.ult.peso : r.peso);
+      if (k === txt) return; txt = k; var r = c.v[k], fim = cam.modo === "fim", a = dt(r.data); var nb = grande({ ult: { peso: fim ? c.o.ult.peso : r.peso } }); c.gr.textContent = ""; while (nb.firstChild) c.gr.appendChild(nb.firstChild);
       c.sd2.textContent = fim ? c.hj : a.getDate() + " de " + MES[a.getMonth()] + " de " + a.getFullYear();
       c.bo.setAttribute("aria-valuenow", String(k + 1)); c.bo.setAttribute("aria-valuetext", kg(r.peso) + " kg em " + longa(r.data) + " de " + a.getFullYear());
     }
