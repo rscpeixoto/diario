@@ -25,7 +25,7 @@ textarea{width:100%;height:150px;font:13px ui-monospace,monospace;margin-top:8px
 </style>
 </head>
 <body><main>
-<h1>Teste da balança</h1>
+<h1>Teste da balança <small class="mut">v2</small></h1>
 <p class="mut">Mostra o que a balança envia por Bluetooth. Nada é gravado nem enviado pela internet.</p>
 <section><h2>Este navegador</h2><p id="sup" style="margin:0"></p></section>
 <section>
@@ -37,7 +37,8 @@ textarea{width:100%;height:150px;font:13px ui-monospace,monospace;margin-top:8px
 <section>
 <h2>Teste B: conectar</h2>
 <p>Use se o teste A não funcionar. Pise na balança para ligar o visor, toque no botão e escolha a balança na lista.</p>
-<button id="conn" class="s">Escolher e conectar</button>
+<button id="conn">Escolher e conectar</button>
+<button id="conn2" class="s">Tentar de outro jeito</button>
 </section>
 <section>
 <label for="kg">Peso que apareceu no visor (kg)</label>
@@ -59,7 +60,9 @@ var SKIP=[0x004c,0x0006,0x00e0,0x0075]; // Apple, Microsoft, Google, Samsung
 var can={web:!!bt,escutar:!!(bt&&bt.requestLEScan),conectar:!!(bt&&bt.requestDevice)};
 $('sup').textContent=!bt?'Sem Bluetooth para páginas. Abra este endereço no Bluefy.':
  'Bluetooth disponível. Teste A: '+(can.escutar?'sim':'não')+'. Teste B: '+(can.conectar?'sim':'não')+'.';
-$('scan').disabled=!can.escutar;$('conn').disabled=!can.conectar;
+$('scan').disabled=!can.escutar;$('conn').disabled=$('conn2').disabled=!can.conectar;
+function err(e){if(e==null)return 'sem mensagem do navegador';if(typeof e==='string')return e;var m=[e.name,e.message,e.code].filter(Boolean).join(': ');if(m)return m;try{m=JSON.stringify(e)}catch(x){}return m&&m!=='{}'?m:String(e)}
+var U=function(n){return '0000'+n+'-0000-1000-8000-00805f9b34fb'};
 function st(s){$('st').textContent=s}
 function note(s){log.push(s);st(s);later()}
 function bytes(v){return v?Array.from(new Uint8Array(v.buffer,v.byteOffset,v.byteLength)):[]}
@@ -95,7 +98,7 @@ function draw(){
   L.append(b)});
  $('copy').disabled=!(devs.size||log.length)}
 function report(){
- var o=['TESTE DA BALANÇA v1','Navegador: '+navigator.userAgent,'Recursos: '+JSON.stringify(can),'Peso no visor: '+(peso()||'não informado'),'Aparelhos: '+devs.size];
+ var o=['TESTE DA BALANÇA v2','Navegador: '+navigator.userAgent,'Recursos: '+JSON.stringify(can),'Peso no visor: '+(peso()||'não informado'),'Aparelhos: '+devs.size];
  log.forEach(function(l){o.push('* '+l)});
  sorted().slice(0,6).forEach(function(x,i){o.push('','#'+(i+1)+' '+(x.d.name||'sem nome')+' | '+x.d.rssi+' dBm | '+x.d.n+' recebidas');
   var a=Array.from(x.d.p.values());(a.length>40?a.slice(0,10).concat(a.slice(-30)):a).forEach(function(p){o.push(p.t+'s x'+p.n+' '+p.kind+' | '+hex(p.a)+(p.h.length?'  <= '+p.h.join('; '):''))})});
@@ -106,21 +109,25 @@ $('scan').onclick=async function(){
   bt.removeEventListener('advertisementreceived',adv);bt.addEventListener('advertisementreceived',adv);
   scan=await bt.requestLEScan({acceptAllAdvertisements:true,keepRepeatedDevices:true});
   $('stop').disabled=false;note('Escutando. Suba na balança agora.')}
- catch(e){note('Teste A falhou: '+e.name+': '+e.message)}};
+ catch(e){note('Teste A falhou: '+err(e))}};
 $('stop').onclick=function(){try{scan&&scan.stop&&scan.stop()}catch(e){}bt.removeEventListener('advertisementreceived',adv);$('stop').disabled=true;note('Escuta encerrada. Digite o peso do visor e copie o resultado.')};
-$('conn').onclick=async function(){
+async function conectar(opt){
  try{
-  var S=[0xfff0,0xffe0,0xffb0,0xfee7,0x181d,0x181b,0x180f,0x180a];
-  var dev=await bt.requestDevice({acceptAllDevices:true,optionalServices:S});
+  var S=['fff0','ffe0','ffb0','fee7','181d','181b','180f','180a'].map(U),dev;
+  log.push('Abrindo a lista (opção '+opt+')');
+  dev=await bt.requestDevice(opt===1?{acceptAllDevices:true,optionalServices:S}:{acceptAllDevices:true});
   t0=Date.now();var nm=dev.name||'sem nome';
   dev.addEventListener('gattserverdisconnected',function(){note('A balança desconectou.')});
+  log.push('Escolhido: '+nm);
+  if(dev.watchAdvertisements)try{dev.addEventListener('advertisementreceived',adv);await dev.watchAdvertisements();log.push('Escuta do aparelho escolhido ativada')}catch(e){log.push('Escuta do aparelho: '+err(e))}else log.push('Escuta do aparelho: não disponível');
   note('Conectando a '+nm+'…');
   var g=await dev.gatt.connect(),sv=await g.getPrimaryServices(),n=0;
-  for(const s of sv){var cs=[];try{cs=await s.getCharacteristics()}catch(e){log.push('Serviço '+s.uuid+': '+e.message);continue}
+  for(const s of sv){var cs=[];try{cs=await s.getCharacteristics()}catch(e){log.push('Serviço '+s.uuid+': '+err(e));continue}
    for(const c of cs){var p=c.properties;log.push('Serviço '+s.uuid+' / '+c.uuid+' ['+['read','write','writeWithoutResponse','notify','indicate'].filter(function(k){return p[k]}).join(',')+']');
-    if(p.notify||p.indicate)try{c.addEventListener('characteristicvaluechanged',function(e){add(dev.id,nm,null,'conexão '+c.uuid.slice(4,8),bytes(e.target.value))});await c.startNotifications();n++}catch(e){log.push('Sem leitura em '+c.uuid+': '+e.message)}}}
+    if(p.notify||p.indicate)try{c.addEventListener('characteristicvaluechanged',function(e){add(dev.id,nm,null,'conexão '+c.uuid.slice(4,8),bytes(e.target.value))});await c.startNotifications();n++}catch(e){log.push('Sem leitura em '+c.uuid+': '+err(e))}}}
   note('Conectado, com '+n+' canais de leitura. Suba na balança e espere o número travar.')}
- catch(e){note('Teste B falhou: '+e.name+': '+e.message)}};
+ catch(e){note('Teste B falhou: '+err(e))}}
+$('conn').onclick=function(){conectar(1)};$('conn2').onclick=function(){conectar(2)};
 $('copy').onclick=async function(){
  var r=report(),o=$('out');o.value=r;o.hidden=false;
  try{await navigator.clipboard.writeText(r);st('Copiado. Cole na conversa com o Claude.')}
