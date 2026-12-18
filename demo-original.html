@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DEMONSTRAÇÃO_v59_ORIGINAL</title>
+<title>DEMONSTRAÇÃO_v60_ORIGINAL</title>
 <meta name="theme-color" content="#bfe2f7">
 <meta name="claude:search" content="Demonstração do Diário de Aplicações, com dados fictícios: resumo do peso, gráfico, medidas do corpo, calendário, compromissos e registros, com seis estilos visuais à escolha na engrenagem. Nada do que se digita aqui fica guardado.">
 <style>
@@ -758,7 +758,7 @@ body::before{content:"";position:absolute;z-index:-2;inset:0 0 auto;height:calc(
 
 /* v58: caminhada */
 .arvores{z-index:1;top:110px;bottom:auto;pointer-events:none}.pessoa.vivo{pointer-events:auto;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline-offset:3px;border-radius:14px}.pessoa.vivo:active{cursor:grabbing}.pessoa.vivo svg{pointer-events:none;display:block}
-.txt .lcap{display:flex;flex-wrap:wrap;gap:0 .4em;min-height:1.6em}.txt .lcap #sauda::after{content:"."}.txt .vars{max-width:min(60%,22em);transition:opacity .4s}.andando .txt .vars{opacity:0}.andando #sauda{display:none}.andando .aqui{opacity:.35}
+.txt .lcap{display:flex;flex-wrap:wrap;gap:0 .4em;min-height:1.6em}.txt .lcap #sauda::after{content:"."}.txt .vars{max-width:min(60%,22em);transition:opacity .4s}.andando .txt .vars{flex-direction:column;width:fit-content;max-width:48%;padding:7px 13px;border-radius:16px;background:color-mix(in srgb,var(--c1) 62%,transparent);font-size:.96rem;line-height:1.35}.andando .txt .vars.dir{margin-left:auto}.andando .txt .vars.nada{opacity:0;transition:none}.vars .sem{opacity:.62}.trilhaw{display:flex;align-items:flex-start;gap:12px}.trilhaw .trilha{flex:1 1 auto}.trilhab{flex:none;width:40px;height:40px;min-height:40px;margin:0 0 0 auto;padding:0;border:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.14);color:#fff}.trilhab svg{width:21px;height:21px;min-width:0}.trilhab[aria-expanded=true]{background:#fff;color:#10282c}@media(min-width:900px){.trilhaw{grid-column:1}}.andando #sauda{display:none}.andando .aqui{opacity:.35}
 .big{font-variant-numeric:tabular-nums}
 .pessoa.chegou svg{animation:vira .34s ease-out}@keyframes vira{0%{transform:scaleX(.15)}100%{transform:scaleX(1)}}
 .pessoa.pula{animation:pula .46s 4 cubic-bezier(.3,.6,.5,1)}@keyframes pula{50%{transform:translateY(-16px)}}
@@ -889,7 +889,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
 </div>
 </header>
 <p class="demo">Demonstração da versão ORIGINAL, com dados fictícios. O que você digitar some ao recarregar.</p>
-<div class="bkwarn" id="bk-warn" hidden><b>Hora de fazer um backup.</b> Há alterações que ainda não foram salvas em arquivo. <button type="button" class="small" id="bk-warn-btn">Salvar agora</button></div>
+<div class="bkwarn" id="bk-warn" hidden><b>Hora de fazer um backup.</b> Há alterações que ainda não foram salvas em arquivo. <button type="button" class="small" id="bk-warn-btn">Salvar agora</button> <button type="button" class="small" id="bk-warn-nao">Agora não</button></div>
 <main>
 <div class="view" id="v-inicio">
 <div id="falta-topo" hidden></div>
@@ -1160,7 +1160,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
       </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão D_v59_O</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão D_v60_O</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
@@ -1952,6 +1952,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function msg(t, err) { var m = $("bk-msg"); m.textContent = t || ""; m.className = "msg" + (err ? " err" : ""); }
   function fmt(iso) { if (!iso) return ""; var d = new Date(iso); return d.toLocaleDateString("pt-BR") + " " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); }
 
+  function adiado() { try { return Date.now() - Number(localStorage.getItem("demo-diario-bk-adiado") || 0) < 7 * 864e5; } catch (e) { return false; } }
+  function adiar() { try { localStorage.setItem("demo-diario-bk-adiado", String(Date.now())); } catch (e) {} $("bk-warn").hidden = true; if (window.DiarioToast) window.DiarioToast("Tudo bem. Lembro de novo em 7 dias."); }
   function refresh() {
     var n = DB.contar(), alt = DB.alteracoes();
     var s;
@@ -1961,7 +1963,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     $("bk-status").textContent = s;
     var old = lastBackup ? (Date.now() - new Date(lastBackup).getTime()) > 7 * 864e5 : true;
     var precisa = !handle && n > 0 && (alt >= 5 || old);
-    $("bk-warn").hidden = !precisa;
+    $("bk-warn").hidden = !precisa || adiado();
     $("bk-restore-hint").hidden = n > 0 || !!lastBackup;
   }
 
@@ -2043,7 +2045,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if (touch && navigator.share && navigator.canShare) {
       try { if (navigator.canShare({ files: [new File(["{}"], "a.json", { type: "application/json" })] })) { $("bk-share").hidden = false; $("bk-share").addEventListener("click", compartilhar); preparar(); } } catch (e) {}
     }
-    $("bk-warn-btn").addEventListener("click", salvar);
+    $("bk-warn-btn").addEventListener("click", salvar); $("bk-warn-nao").addEventListener("click", adiar);
     $("bk-restore").addEventListener("click", function () { $("bk-file").click(); });
     $("bk-file").addEventListener("change", function (e) { restaurar(e.target.files[0]); e.target.value = ""; });
     if (fsa && !touch) {
@@ -4193,7 +4195,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   window.LocalDB.collection("perfil").onSnapshot(function (s) {
     var d = s.docs.filter(function (x) { return x.id === "dados"; })[0], o = d ? d.data() : {};
     if (okS(o.sexo)) { if (o.sexo !== sexo) poeSexo(o.sexo); } else if (!lido && sexo) grava("sexo", sexo);
-    poeAltura(okA(o.altura) ? o.altura : null); lido = true; dados = o; if (nasc && document.activeElement !== nasc) nasc.value = okN(o.nascimento) ? o.nascimento : ""; subsM.forEach(function (f) { f(); });
+    poeAltura(okA(o.altura) ? o.altura : null); lido = true; dados = o; if (nasc && document.activeElement !== nasc) nasc.value = okN(o.nascimento) ? nascBR(o.nascimento) : ""; subsM.forEach(function (f) { f(); });
   });
   window.DiarioSexo = { get: function () { return sexo; }, onChange: function (f) { subsS.push(f); } };
   window.DiarioPerfil = {
@@ -4219,6 +4221,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   }
   function el(tag, cls, t) { var e = document.createElement(tag); if (cls) e.className = cls; if (t) e.textContent = t; if (tag === "button") e.type = "button"; return e; }
   function titulo(t) { return el("p", "pt", t); }
+  function nascBR(s) { return s.slice(8) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4); }
+  function nascISO(t) { var p = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(t); if (!p) return ""; var d = new Date(+p[3], +p[2] - 1, +p[1]); return d.getDate() === +p[1] && d.getMonth() === +p[2] - 1 ? p[3] + "-" + p[2] + "-" + p[1] : ""; }
   window.DiarioMenuExtra = function (menu) {
     menu.setAttribute("role", "group"); menu.setAttribute("aria-label", "Configurações do diário");
     var topo = el("div", "cfg"), lb = el("label", "pt", "Altura (cm)"), g = el("div", "figs"); lb.htmlFor = "cfg-altura";
@@ -4227,14 +4231,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     inp.addEventListener("input", function () { clearTimeout(tm); aviso.textContent = ""; tm = setTimeout(function () { tenta(false); }, 600); });
     inp.addEventListener("change", function () { clearTimeout(tm); tenta(true); });
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); clearTimeout(tm); tenta(true); } });
-    var ln = el("label", "pt", "Data de Nascimento"); ln.htmlFor = "cfg-nasc"; nasc = el("input"); nasc.type = "date"; nasc.id = "cfg-nasc"; nasc.max = hojeS(); nasc.min = "1900-01-01"; nasc.value = okN(dados.nascimento) ? dados.nascimento : ""; nasc.setAttribute("aria-describedby", "cfg-avison");
+    var ln = el("label", "pt", "Data de Nascimento"); ln.htmlFor = "cfg-nasc"; nasc = el("input"); nasc.type = "text"; nasc.inputMode = "numeric"; nasc.autocomplete = "off"; nasc.maxLength = 10; nasc.placeholder = "DD/MM/AAAA"; nasc.id = "cfg-nasc"; nasc.value = okN(dados.nascimento) ? nascBR(dados.nascimento) : ""; nasc.setAttribute("aria-describedby", "cfg-avison");
     avisoN = el("p", "aviso"); avisoN.id = "cfg-avison"; avisoN.setAttribute("role", "status");
     function salvaN(fim) {
-      var v = nasc.value, ruim = v ? !okN(v) : nasc.validity.badInput; if (ruim) { if (fim) { avisoN.textContent = "Confira a data de nascimento."; avisoN.className = "aviso err"; nasc.setAttribute("aria-invalid", "true"); } return; }
+      var t = nasc.value.trim(), v = nascISO(t), ruim = !!t && !okN(v); if (ruim) { if (fim) { avisoN.textContent = "Confira a data. Digite dia, mês e ano, como 25/08/1970."; avisoN.className = "aviso err"; nasc.setAttribute("aria-invalid", "true"); } return; }
       nasc.removeAttribute("aria-invalid"); avisoN.className = "aviso"; if ((v || null) === (dados.nascimento || null)) return; if (!v && !fim) return;
       grava("nascimento", v || null).then(function () { avisoN.textContent = v ? "Data salva: " + idadeDe(v) + " anos." : "Data apagada."; });
     }
-    nasc.addEventListener("change", function () { salvaN(false); }); nasc.addEventListener("blur", function () { salvaN(true); });
+    nasc.addEventListener("input", function (e) {
+      avisoN.textContent = ""; if (!/^delete/.test(e.inputType || "")) { var n = nasc.value.replace(/\D/g, "").slice(0, 8); nasc.value = n.slice(0, 2) + (n.length >= 2 ? "/" : "") + n.slice(2, 4) + (n.length >= 4 ? "/" : "") + n.slice(4); }
+      if (nasc.value.length === 10) salvaN(true); }); nasc.addEventListener("blur", function () { salvaN(true); });
     topo.appendChild(ln); topo.appendChild(nasc); topo.appendChild(avisoN);
     topo.appendChild(lb); topo.appendChild(inp); topo.appendChild(aviso); topo.appendChild(titulo("Sexo"));
     g.setAttribute("role", "radiogroup"); g.setAttribute("aria-label", "Sexo");
@@ -4631,18 +4637,20 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function dif(n) { n = Math.round(n * 10) / 10; return (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toLocaleString("pt-BR"); }
   function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
 
+  /* quanto mudou até a pesagem r: 30 dias antes e cerca de 7 dias antes (entre 5 e 9; o texto mostra o intervalo real) */
+  function mudou(w, r) {
+    var x = {}, lim = dt(r.data); lim.setDate(lim.getDate() - 30); lim = iso(lim); var ref = w.filter(function (a) { return a.data <= lim; }).pop(), m7 = null;
+    if (ref) x.d30 = r.peso - ref.peso;
+    w.forEach(function (a) { var n = Math.round((dt(r.data) - dt(a.data)) / 864e5); if (n >= 5 && n <= 9 && (!m7 || Math.abs(n - 7) <= Math.abs(m7.n - 7))) m7 = { n: n, p: a.peso }; });
+    if (m7) { x.d7 = r.peso - m7.p; x.t7 = "em " + m7.n + " dias"; } return x;
+  }
   function resumo() {
     var w = P.pes.concat(P.rec).filter(function (r) { return typeof r.peso === "number" && r.data; })
       .sort(function (a, b) { var x = a.data + " " + (a.hora || "00:00"), y = b.data + " " + (b.hora || "00:00"); return x < y ? -1 : x > y ? 1 : 0; });
     var o = { w: w, ult: w[w.length - 1], pri: w[0] };
     if (w.length > 1) {
       o.tot = o.ult.peso - o.pri.peso;
-      var lim = dt(o.ult.data); lim.setDate(lim.getDate() - 30); lim = iso(lim);
-      var ref = w.filter(function (r) { return r.data <= lim; }).pop();
-      if (ref) o.d30 = o.ult.peso - ref.peso;
-      /* semana: o peso mais próximo de 7 dias antes, entre 5 e 9 dias; o texto mostra o intervalo real */
-      var m7 = null; w.forEach(function (r) { var n = Math.round((dt(o.ult.data) - dt(r.data)) / 864e5); if (n >= 5 && n <= 9 && (!m7 || Math.abs(n - 7) <= Math.abs(m7.n - 7))) m7 = { n: n, p: r.peso }; });
-      if (m7) { o.d7 = o.ult.peso - m7.p; o.t7 = "em " + m7.n + " dias"; }
+      var mu = mudou(w, o.ult); o.d30 = mu.d30; o.d7 = mu.d7; o.t7 = mu.t7;
     }
     var n = new Date(), agora = iso(n) + " " + pad(n.getHours()) + ":" + pad(n.getMinutes());
     o.prox = P.ag.filter(function (a) { return !a.feito && a.data + " " + (a.hora || "00:00") >= agora; }).sort(function (a, b) { return a.data + a.hora < b.data + b.hora ? -1 : 1; })[0];
@@ -4877,6 +4885,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     var a = se[0], b = se[se.length - 1]; if (!a.imc || !b.imc || b.imc < 18.5) return false;
     return (a.imc < 18.5 && b.imc > a.imc) || (b.forte && (!a.forte || b.imc > a.imc + .3)) || (a.imc >= 25 && b.imc <= a.imc - .4);
   }
+  function variacao(vr, x, fim) { /* parado: só o que existe; andando: sempre as duas linhas, para o quadro não mudar de tamanho */
+    vr.textContent = ""; vr.classList.toggle("nada", !fim && x.d7 == null && x.d30 == null);
+    [[x.d7, x.t7 || "em 7 dias"], [x.d30, "em 30 dias"]].forEach(function (q) { if (q[0] != null) vr.appendChild(h("span", "", h("b", "num", dif(q[0]) + " kg"), " " + q[1])); else if (!fim) vr.appendChild(h("span", "sem", h("b", "num", "—"), " " + q[1])); });
+  }
+  function explica(t) { /* texto sobre o relevo: o botão redondo esconde e mostra; a escolha fica neste aparelho */
+    var ab = true; try { ab = localStorage.getItem("demo-diario-trilha") !== "0"; } catch (e) {}
+    var p = h("p", "trilha", t), b = h("button", "trilhab"), w = h("div", "trilhaw", p, b); b.type = "button"; p.id = "trilha"; b.setAttribute("aria-controls", "trilha");
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.4M12 7.4v.1"/></svg>';
+    function poe() { p.hidden = !ab; b.setAttribute("aria-expanded", String(ab)); b.setAttribute("aria-label", ab ? "Esconder a explicação do relevo" : "Mostrar a explicação do relevo"); b.title = ab ? "Esconder" : "O que é este relevo?"; }
+    b.addEventListener("click", function () { ab = !ab; try { localStorage.setItem("demo-diario-trilha", ab ? "1" : "0"); } catch (e) {} poe(); }); poe(); return w;
+  }
   function heroD(o, box) {
     var W = 1000, H = 460, X0 = 100, X1 = 900, v = amostra(o.w), pts, n2 = v.length > 1;
     if (n2) {
@@ -4903,10 +4922,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     var sd = h("p", "cap"); sd.id = "sauda"; var sd2 = h("p", "cap"), tx = h("div", "txt", h("div", "lcap", sd, sd2)), gr = null, vr = null;
     if (o.ult) {
       gr = grande(o); tx.appendChild(gr); var hj = dias(o.ult.data) === 0 ? "Peso de hoje" : "Peso registrado " + rel(o.ult.data); sd2.textContent = hj;
-      vr = h("p", "quando vars"); if (o.d7 != null) vr.appendChild(h("span", "", h("b", "num", dif(o.d7) + " kg"), " " + o.t7)); if (o.d30 != null) vr.appendChild(h("span", "", h("b", "num", dif(o.d30) + " kg"), " em 30 dias")); tx.appendChild(vr);
+      vr = h("p", "quando vars"); variacao(vr, o, true); tx.appendChild(vr);
     } else tx.appendChild(h("p", "vaz", "Seu caminho começa com o primeiro registro"));
     box.appendChild(tx); box.appendChild(arv);
-    var ch = h("div", "chao", n2 ? h("p", "trilha", "O relevo é a sua curva de peso, de " + kg(o.pri.peso) + " kg em " + longa(o.pri.data) + (dt(o.pri.data).getFullYear() !== new Date().getFullYear() ? " de " + dt(o.pri.data).getFullYear() : "") + " até hoje. Toque no boneco para ele caminhar de novo, ou segure e arraste para rever outra data.") : null, acoes(), linhas(o)); box.appendChild(ch);
+    var ch = h("div", "chao", n2 ? explica("O relevo é a sua curva de peso, de " + kg(o.pri.peso) + " kg em " + longa(o.pri.data) + (dt(o.pri.data).getFullYear() !== new Date().getFullYear() ? " de " + dt(o.pri.data).getFullYear() : "") + " até hoje. Toque no boneco para ele caminhar de novo, ou segure e arraste para rever outra data.") : null, acoes(), linhas(o)); box.appendChild(ch);
     if (document.querySelector(".demo")) ch.insertBefore(controleCeu(), ch.firstChild);
     cancelAnimationFrame(cam.quadro); cam.cena = null; document.documentElement.classList.remove("andando");
     if (!n2) { ceuEm(ceuFixo == null ? agoraH() : ceuFixo); return; }
@@ -4914,15 +4933,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   }
   function caminha(c) {
     var FG = window.DiarioFigura, N = c.v.length, desceu = c.se[N - 1].vis < c.se[0].vis, festa = avancou(c.se), ant = 0, solta = 0, txt = -1, dedo = null; cam.cena = c;
-    var dur = Math.max(4, Math.min(12, 4 + (c.o.w.length - 2) * .22)) * 1000, chega = 0;
+    var dur = Math.max(4, Math.min(12, 4 + (c.o.w.length - 2) * .22)) * 1600, chega = 0;
     function larg() { return c.arv.clientWidth * (c.X1 - c.X0) / 1000 || 300; }
     function alt() { return c.bo.offsetHeight || 96; }
-    dur = Math.max(dur, Math.min(12000, larg() / (alt() * 1.15) * 1000)); /* em tela larga o caminho é maior: não deixa virar corrida */
+    dur = Math.max(dur, Math.min(19200, larg() / (alt() * .72) * 1000)); /* em tela larga o caminho é maior: não deixa virar corrida */
     function perto(x) { var k = 0, d = 1e9; c.reais.forEach(function (q, i) { var y = Math.abs(q[0] - x); if (y <= d) { d = y; k = i; } }); return k; }
     function corpo(x) { var k = 0; while (k < N - 2 && c.reais[k + 1][0] < x) k++; var a = c.reais[k], b = c.reais[k + 1], u = Math.max(0, Math.min(1, (x - a[0]) / (b[0] - a[0] || 1))), A = c.se[k], B = c.se[k + 1]; u = u * u * (3 - 2 * u); var ps = A.pos + (B.pos - A.pos) * u; return { pos: ps, vis: A.vis + (B.vis - A.vis) * u, forte: A.forte && B.forte || (A.forte !== B.forte && ps > 5.2) }; }
     function ceu() { if (filme) return; var ag = ceuFixo == null ? agoraH() : ceuFixo; ceuEm(cam.modo === "fim" ? ag : (ag + cam.p * 24) % 24); }
     function escreve(k) {
       if (k === txt) return; txt = k; var r = c.v[k], fim = cam.modo === "fim", a = dt(r.data); var nb = grande({ ult: { peso: fim ? c.o.ult.peso : r.peso } }); c.gr.textContent = ""; while (nb.firstChild) c.gr.appendChild(nb.firstChild);
+      variacao(c.vr, fim ? c.o : mudou(c.o.w, r), fim);
       c.sd2.textContent = fim ? c.hj : a.getDate() + " de " + MES[a.getMonth()] + " de " + a.getFullYear();
       c.bo.setAttribute("aria-valuenow", String(k + 1)); c.bo.setAttribute("aria-valuetext", kg(r.peso) + " kg em " + longa(r.data) + " de " + a.getFullYear());
     }
@@ -4931,6 +4951,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       if (cam.modo === "fim") { if (c.frente !== 1) { c.sv.innerHTML = FG.partes(FG.agora(), { item: "agua" }).s; c.frente = 1; } c.sv.style.transform = ""; }
       else { c.sv.innerHTML = FG.anda(corpo(x), cam.ph, cam.v, desceu && cam.p < .18 ? "hamburguer" : "agua"); c.frente = 0; c.sv.style.transform = cam.lado < 0 ? "scaleX(-1)" : ""; }
       escreve(cam.modo === "fim" ? N - 1 : perto(x)); ceu();
+      if (cam.modo === "fim") c.vr.classList.remove("dir"); else { var dr = c.vr.classList.contains("dir"); c.vr.classList.toggle("dir", x < (dr ? 500 : 460)); } /* sempre do lado oposto ao boneco */
     }
     function modo(m) { cam.modo = m; txt = -1; document.documentElement.classList.toggle("andando", m !== "fim"); }
     function mexe(p) { var d = (p - cam.p) * larg(); cam.p = p; cam.ph += Math.abs(d) / (alt() * .52) * Math.PI; if (Math.abs(d) > .05) cam.lado = d < 0 ? -1 : 1; return Math.abs(d); }
@@ -5292,6 +5313,77 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   window.DiarioPerfil.onAltura(function (a) { altura = a; }); altura = window.DiarioPerfil.altura();
   /* a figura avisa quando peso, medida, altura, sexo, idade ou cor da roupa muda */
   FG.onMuda(pintar); pintar();
+})();
+</script>
+<script>/* Datas digitadas em todo o Diário. Cada campo de data ganha uma caixa DD/MM/AAAA e um botão de calendário.
+   O campo original continua guardando o valor (AAAA-MM-DD), então o resto do Diário funciona como antes. */
+(function () {
+  var nativo = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value"), st = document.createElement("style");
+  st.textContent = ".dtw{position:relative;display:block}.dtw>input[type=text]{width:100%;padding-right:46px}.dtw>input[aria-invalid=true]{border-color:var(--danger)}" +
+    ".dtw>.dtc{position:absolute;right:0;top:0;width:46px;height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);pointer-events:none}.dtc svg{width:21px;height:21px}" +
+    ".dtw>input[type=date]{position:absolute!important;right:0;top:0;width:46px!important;min-width:0!important;height:100%;min-height:0;padding:0;margin:0;border:0;opacity:0;cursor:pointer}" +
+    ".dtw>input[type=date]:focus-visible+.dtc{outline:2px solid var(--accent);outline-offset:-4px;border-radius:10px}.dtw>input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}" +
+    ".dterr{margin:4px 0 0;font-size:.8rem;line-height:1.3;color:var(--danger)}";
+  document.head.appendChild(st);
+  function p2(n) { return (n < 10 ? "0" : "") + n; }
+  function br(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s.slice(8) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4) : ""; }
+  function iso(t) { var p = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(t); if (!p || +p[3] < 1900) return ""; var d = new Date(+p[3], +p[2] - 1, +p[1]); return d.getDate() === +p[1] && d.getMonth() === +p[2] - 1 ? p[3] + "-" + p[2] + "-" + p[1] : ""; }
+  function hoje() { var d = new Date(); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); }
+  function mascara(t) { var n = t.replace(/\D/g, "").slice(0, 8); return n.slice(0, 2) + (n.length >= 2 ? "/" : "") + n.slice(2, 4) + (n.length >= 4 ? "/" : "") + n.slice(4); }
+  function liga(c) {
+    var w = document.createElement("span"), t = document.createElement("input"), ic = document.createElement("span"), er = document.createElement("p"), lb = document.querySelector('label[for="' + c.id + '"]');
+    t.type = "text"; t.id = c.id + "-txt"; t.inputMode = "numeric"; t.autocomplete = "off"; t.maxLength = 10; t.placeholder = "DD/MM/AAAA"; t.required = c.required; c.required = false;
+    er.className = "dterr"; er.id = c.id + "-err"; er.hidden = true; er.setAttribute("role", "alert"); t.setAttribute("aria-describedby", er.id);
+    ic.className = "dtc"; ic.setAttribute("aria-hidden", "true"); ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+    w.className = "dtw"; c.parentNode.insertBefore(w, c); w.appendChild(t); w.appendChild(c); w.appendChild(ic); w.parentNode.insertBefore(er, w.nextSibling);
+    if (lb) lb.htmlFor = t.id; c.tabIndex = -1; c.setAttribute("aria-label", "Escolher " + (lb ? lb.textContent.trim().toLowerCase() : "data") + " no calendário");
+    var le = function () { return nativo.get.call(c); }, quem = false;
+    function erro(m) { t.setCustomValidity(m); er.textContent = m; er.hidden = !m; if (m) t.setAttribute("aria-invalid", "true"); else t.removeAttribute("aria-invalid"); }
+    function mostra() { t.value = br(le()); erro(""); }
+    function avisa() { quem = true; ["input", "change"].forEach(function (k) { c.dispatchEvent(new Event(k, { bubbles: true })); }); quem = false; }
+    function guarda(v) { if (le() === v) return; nativo.set.call(c, v); avisa(); }
+    function confere(fim) {
+      var v = iso(t.value);
+      if (!t.value) { erro(""); return guarda(""); }
+      if (!v) { nativo.set.call(c, ""); t.setCustomValidity("Digite a data completa, como 18/12/2026."); if (fim || t.value.length === 10) erro(t.value.length === 10 ? "Essa data não existe. Confira o dia, o mês e o ano." : "Digite a data completa, como 18/12/2026."); return; }
+      if (c.max && v > c.max) { nativo.set.call(c, ""); return erro(c.max === hoje() ? "A data não pode ser depois de hoje." : "A data não pode ser depois de " + br(c.max) + "."); }
+      if (c.min && v < c.min) { nativo.set.call(c, ""); return erro("A data não pode ser antes de " + br(c.min) + "."); }
+      erro(""); guarda(v);
+    }
+    /* só dia e mês: completa o ano. Compromisso vai para a próxima data; registro, para a última. */
+    function ano() {
+      if (!/^\d{2}\/\d{2}\/$/.test(t.value)) return; var a = new Date().getFullYear(), v = iso(t.value + a), fut = c.id === "ag-data"; if (v && fut && v < hoje()) a++; if (v && !fut && v > hoje()) a--; t.value += a;
+    }
+    t.addEventListener("input", function (e) { er.hidden = true; t.removeAttribute("aria-invalid"); if (!/^delete/.test(e.inputType || "")) t.value = mascara(t.value); confere(false); });
+    t.addEventListener("blur", function () { ano(); confere(true); });
+    t.addEventListener("keydown", function (e) { if (e.key === "Enter") { ano(); confere(true); } });
+    t.addEventListener("focus", function () { setTimeout(function () { if (document.activeElement === t) t.select(); }, 0); });
+    c.addEventListener("change", function () { if (!quem) mostra(); });
+    c.addEventListener("click", function () { try { c.showPicker(); } catch (e) {} });
+    Object.defineProperty(c, "value", { configurable: true, get: le, set: function (v) { nativo.set.call(c, v); mostra(); } });
+    c.focus = function () { t.focus(); };
+    if (c.form) c.form.addEventListener("reset", function () { setTimeout(mostra, 0); });
+    mostra();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("input[type=date]"), liga);
+})();
+/* Medidas do corpo: "Salvar" e "Próxima medida" aparecem logo abaixo do campo em uso, e a tecla do teclado vira OK (salva). */
+(function () {
+  var cx = document.getElementById("m-campos"), form = document.getElementById("mform"); if (!cx || !form) return;
+  var st = document.createElement("style"); st.textContent = ".mdupla{grid-column:1/-1;flex:1 0 100%;width:100%;display:flex;gap:10px;margin:8px 0 6px}.mdupla button{flex:1 1 0;min-height:46px;margin:0}"; document.head.appendChild(st);
+  var barra = document.createElement("div"), ok = document.createElement("button"), px = document.createElement("button"), atual = null;
+  barra.className = "mdupla"; ok.type = px.type = "button"; ok.className = "primary"; ok.textContent = "Salvar"; px.textContent = "Próxima medida"; barra.appendChild(ok); barra.appendChild(px);
+  function lista() { return Array.prototype.slice.call(cx.querySelectorAll(".munid input")); }
+  function salva() { form.requestSubmit(); }
+  [ok, px].forEach(function (b) { b.addEventListener("pointerdown", function (e) { e.preventDefault(); }); });   // não fecha o teclado antes do toque
+  ok.addEventListener("click", salva);
+  px.addEventListener("click", function () { var l = lista(), n = l[l.indexOf(atual) + 1]; if (n) { n.focus({ preventScroll: true }); n.closest(".mcampo").scrollIntoView({ block: "center", behavior: "smooth" }); } });
+  cx.addEventListener("focusin", function (e) {
+    var i = e.target, l = lista(); if (l.indexOf(i) < 0) return;
+    atual = i; i.enterKeyHint = "done"; px.hidden = l.indexOf(i) === l.length - 1;
+    var er = document.getElementById(i.getAttribute("aria-describedby")); if (er.nextSibling !== barra) er.parentNode.insertBefore(barra, er.nextSibling);
+  });
+  cx.addEventListener("keydown", function (e) { if (e.key === "Enter" && lista().indexOf(e.target) >= 0) { e.preventDefault(); salva(); } });
 })();
 </script>
 </body>

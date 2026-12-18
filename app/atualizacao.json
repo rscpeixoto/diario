@@ -1,0 +1,4 @@
+{
+ "dados": "{\"seq\":7,\"nome\":\"O_v60-APP7\",\"minBuild\":7,\"novidades\":[\"O aplicativo agora avisa quando há versão nova e atualiza com um toque.\"],\"arquivos\":[{\"nome\":\"index.html\",\"sha256\":\"1baf1d30944ead1255b91c2a0c82a68c7fd7a9c50300143b67f21c7c0fcc5871\"},{\"nome\":\"nativo.js\",\"sha256\":\"53db9fb0476e2926ee6943b10d241bdbd4a3c656d9ef61fa6a953dea6416574b\"},{\"nome\":\"icon-192.png\",\"sha256\":\"5ee34866d8a26ec3512bca5bb310852b8c89e29d5672d6f5c09418a8d3b7f25f\"}]}",
+ "assinatura": "+rRYq1H+UBNb0Twd/CUDzJeCLBWn2esevCCVwqAHGxgHXlNuXL/tzRJLD+ymo1171j9ODMNBncaKIL2jUw6WKw=="
+}
