@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DEMONSTRAÇÃO_v62_ORIGINAL</title>
+<title>DEMONSTRAÇÃO_v63_ORIGINAL</title>
 <meta name="theme-color" content="#bfe2f7">
 <meta name="claude:search" content="Demonstração do Diário de Aplicações, com dados fictícios: resumo do peso, gráfico, medidas do corpo, calendário, compromissos e registros, com seis estilos visuais à escolha na engrenagem. Nada do que se digita aqui fica guardado.">
 <style>
@@ -876,7 +876,12 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
 <meta property="og:image" content="https://rscpeixoto.github.io/diario/demo.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<style>#semjs{box-sizing:border-box;min-height:100vh;padding:72px 24px 40px;background:#14605a;color:#fff;font:400 18px/1.5 -apple-system,system-ui,"Segoe UI",sans-serif;text-align:center}#semjs h2{font-size:27px;line-height:1.2;margin:0 auto 14px;max-width:16em}#semjs p{margin:0 auto 18px;max-width:26em}#semjs a{color:#fff}#semjs a.ab{display:block;max-width:20em;margin:26px auto;padding:17px 20px;border-radius:99px;background:#ffe9a3;color:#14322f;font-weight:700;text-decoration:none}.js #semjs{display:none!important}html:not(.js) body>*:not(#semjs){display:none!important}</style>
+<style>#semjs{box-sizing:border-box;min-height:100vh;padding:72px 24px 40px;background:#14605a;color:#fff;font:400 18px/1.5 -apple-system,system-ui,"Segoe UI",sans-serif;text-align:center}#semjs h2{font-size:27px;line-height:1.2;margin:0 auto 14px;max-width:16em}#semjs p{margin:0 auto 18px;max-width:26em}#semjs a{color:#fff}#semjs a.ab{display:block;max-width:20em;margin:26px auto;padding:17px 20px;border-radius:99px;background:#ffe9a3;color:#14322f;font-weight:700;text-decoration:none}.js #semjs{display:none!important}html:not(.js) body>*:not(#semjs){display:none!important}#f-med{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none}#f-med-w{position:relative}
+#f-med-b{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 36px 8px 14px;text-align:left;justify-content:flex-start;font-weight:500;border:1px solid var(--line);border-radius:14px;color:var(--fg);background:linear-gradient(45deg,transparent 50%,var(--muted) 50%) calc(100% - 19px) 53%/6px 6px no-repeat,linear-gradient(135deg,var(--muted) 50%,transparent 50%) calc(100% - 13px) 53%/6px 6px no-repeat,var(--surface)}
+.mpn{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.mpl{margin-top:6px;max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:4px}.mpo{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 12px;border:0;border-radius:10px;background:transparent;color:var(--fg);text-align:left;justify-content:flex-start;font-weight:500}.mpo[aria-selected=true]{background:var(--surface-2)}
+#f-med-b .left,.mpo .left{flex:none;font-size:.86rem;font-weight:650}#f-med-b .left.tem,.mpo .left.tem{color:var(--vo,#0b7a3b)}#f-med-b .left.zero,.mpo .left.zero{color:var(--muted);font-weight:500}
+.balao{position:absolute;z-index:3;margin:0;width:max-content;max-width:min(230px,52vw);padding:10px 16px;border-radius:18px 18px 4px 18px;background:#fff;color:#14322f;font-weight:700;font-size:1rem;line-height:1.3;text-align:center;box-shadow:0 8px 24px -8px rgba(0,0,0,.45);transform:translate(-100%,-100%);animation:balao .35s cubic-bezier(.3,1.5,.5,1)}@keyframes balao{0%{opacity:0;scale:.6}}
+</style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -1099,6 +1104,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
             <div class="field"><label for="med-qtd" id="med-qtd-l">Quantidade em estoque</label><input type="text" id="med-qtd" inputmode="numeric" placeholder="ex.: 2" aria-describedby="med-qtd-d"></div>
             <div class="field" id="med-dos-w"><label for="med-doses" id="med-dos-l">Doses por unidade</label><input type="text" id="med-doses" inputmode="numeric" placeholder="1" aria-describedby="med-qtd-d"></div>
           </div>
+          <p class="note" id="med-dos-d" style="margin:-4px 0 14px" hidden></p>
           <div class="field" id="med-us-w"><label for="med-usadas" id="med-us-l">Já usado da que está aberta</label><input type="text" id="med-usadas" inputmode="decimal" autocomplete="off" placeholder="0"></div>
           <p class="note" id="med-qtd-d" style="margin:-4px 0 14px"></p>
           <div class="field"><label for="med-validade">Validade (opcional)</label><input type="text" id="med-validade" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="ex.: 08/2027" aria-describedby="med-val-d"></div>
@@ -1175,7 +1181,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
       </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão D_v62_O</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão D_v63_O</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
@@ -1286,12 +1292,13 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
           </div>
           <div class="field">
             <label for="f-med">Medicação</label>
-            <select id="f-med"></select>
+            <div id="f-med-w"><select id="f-med" tabindex="-1" aria-hidden="true"></select><button type="button" id="f-med-b" aria-haspopup="listbox" aria-expanded="false" aria-controls="f-med-l" aria-label="Escolher medicação"></button><div id="f-med-l" class="mpl" role="listbox" aria-label="Medicação" hidden></div></div>
             <input type="text" id="f-med-outra" placeholder="Nome da medicação" style="margin-top:8px" hidden>
             <p class="note" id="f-med-est" style="margin:6px 0 0" hidden></p>
             <p class="aviso" id="f-med-val" role="status" style="margin:8px 0 0" hidden></p>
           </div>
           <div class="calc" id="f-calc" hidden></div>
+          <div class="calc cnota" id="f-ser" hidden></div>
           <div class="row">
             <div class="field"><label for="f-dose">Dose</label><input type="text" id="f-dose" placeholder="ex.: 0,5 mg"></div>
             <div class="field"><label for="f-peso">Peso corporal (kg)</label><input type="text" id="f-peso" inputmode="decimal" placeholder="ex.: 82,45"></div>
@@ -2220,6 +2227,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function medObj(n) { return state.meds.filter(function (m) { return m.nome === n; })[0]; }
   function medTracked(n) { var m = medObj(n); return !!m && typeof m.quantidade === "number"; }
   function updMedEst() {
+    mpPinta();
     updVal();
     var sel = $("f-med").value, p = $("f-med-est");
     var m = sel && sel !== "__outra" ? medObj(sel) : null;
@@ -2248,9 +2256,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     items.forEach(function (it) {
       if (it.grupo !== last) { box.appendChild(el("div", "ig", it.grupo)); last = it.grupo; }
       var avail = it.estoque + origQty(it.k), on = state.insSel[it.k] != null;
-      var row = el("div", "insrow" + (!on && avail <= 0 ? " off" : ""));
+      var row = el("div", "insrow" + "");
       var lb = el("label");
-      var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = on; cb.disabled = !on && avail <= 0;
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = on;
       cb.addEventListener("change", function () {
         if (cb.checked) state.insSel[it.k] = 1; else delete state.insSel[it.k];
         renderInsumos(); saveDraft(); updRep();
@@ -2577,6 +2585,42 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   }
 
   /* ---------- medicações ---------- */
+  /* ===== v63: escolha da medicação com o que resta, e seringa desenhada sempre que houver uma marcada ===== */
+  function restaTxt(m) { /* [texto, tem]; vazio se o estoque não é controlado */
+    if (!m || typeof m.quantidade !== "number") return null; var r = medResta(m), t; if (r <= 0) return ["sem estoque", false];
+    if (m.tipo === "frasco") { var ui = m.unid !== "ml" && r < 1, n = ui ? r4(r * 100) : r; return [(n === 1 ? "resta " : "restam ") + nBR(n, ui ? 1 : 2) + (ui ? " UI" : " mL"), true]; }
+    t = m.tipo === "ampola" || medDoses(m) > 1 ? estTxt(m, r) : plural(r, "unidade", "unidades"); return [(r === 1 ? "resta " : "restam ") + t, true];
+  }
+  /* O <select> continua mandando (rascunho, edição e validação usam ele); o botão e a lista só mostram as opções com a cor do estoque. */
+  function mpLinha(pai, v, rot) { pai.appendChild(el("span", "mpn", rot)); var r = v && v !== "__outra" ? restaTxt(medObj(v)) : null; if (r) pai.appendChild(el("span", "left " + (r[1] ? "tem" : "zero"), r[0])); }
+  function mpAbre(v) { var b = $("f-med-b"), l = $("f-med-l"); b.setAttribute("aria-expanded", v ? "true" : "false"); l.hidden = !v; if (!v) return; l.textContent = "";
+    Array.prototype.forEach.call($("f-med").options, function (o) {
+      var i = el("button", "mpo"); i.type = "button"; i.setAttribute("role", "option"); i.setAttribute("aria-selected", o.value === $("f-med").value ? "true" : "false"); mpLinha(i, o.value, o.textContent);
+      i.addEventListener("click", function () { $("f-med").value = o.value; mpAbre(false); $("f-med").dispatchEvent(new Event("change", { bubbles: true })); if (o.value !== "__outra") b.focus(); }); l.appendChild(i);
+    });
+    var s = l.querySelector("[aria-selected=true]"); if (s) s.focus();
+  }
+  function mpPinta() { var s = $("f-med"), b = $("f-med-b"), o = s.options[s.selectedIndex]; if (!b) return; b.textContent = ""; mpLinha(b, s.value, o ? o.textContent : "Selecione…"); }
+  $("f-med-b").addEventListener("click", function () { mpAbre($("f-med-l").hidden); });
+  $("f-med").addEventListener("focus", function () { $("f-med-b").focus(); });
+  $("f-med-w").addEventListener("keydown", function (e) {
+    var l = $("f-med-l"); if (e.key === "Escape" && !l.hidden) { e.stopPropagation(); e.preventDefault(); mpAbre(false); $("f-med-b").focus(); return; }
+    var d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); if (l.hidden) return mpAbre(true);
+    var a = Array.prototype.slice.call(l.children), i = a.indexOf(document.activeElement) + d; if (a[i]) a[i].focus();
+  });
+  document.addEventListener("pointerdown", function (e) { if (!$("f-med-l").hidden && !$("f-med-w").contains(e.target)) mpAbre(false); });
+  /* Seringa para a dose: a menor que comporta; se nenhuma comporta, a maior (o aviso de que não cabe aparece junto). */
+  function serPara(l, ml, unid) { var a = l.filter(function (s) { return s.ml > 0; }).sort(function (x, y) { return x.ml - y.ml; }), c = a.filter(function (s) { return s.ml >= ml - 1e-6; }); return c.filter(function (s) { return unid === "ml" || s.ui; })[0] || c[0] || a[a.length - 1] || null; }
+  function serVazia(pai, l, ml, unid, t) { var v = serPara(l, ml || 0, unid); if (t) pai.appendChild(el("p", ml ? "cpuxe" : "cconta", t)); if (!v) return; var g = el("div", "cser"); g.innerHTML = desenha(v, ml || 0); pai.appendChild(g); }
+  /* Medicação sem conteúdo em mg e mL (ou "Outra"): a conta não existe, mas a seringa marcada aparece; se a dose for escrita em UI ou mL, o êmbolo vai até ela. */
+  function serSolta() {
+    var bx = $("f-ser"), l = serDe(state.insSel), m = medObj($("f-med").value); bx.textContent = ""; bx.hidden = calcF.ativo() || !l.length || !!(m && m.tipo === "caneta"); if (bx.hidden) return;
+    var d = leTxt($("f-dose").value), ui = /\d\s*UI/i.test($("f-dose").value) && !/mL/i.test($("f-dose").value);
+    if (d.ml > 0) serVazia(bx, l, d.ml, ui ? "ui" : "ml", "Puxe até " + (ui ? nBR(d.ml * 100, 1) + " UI (" + nBR(d.ml, 3) + " mL)" : nBR(d.ml, 3) + " mL"));
+    else serVazia(bx, l, 0, "ml", "Escreva a dose em UI ou mL para ver até onde puxar." + (m ? " Para o diário fazer a conta a partir dos mg, informe o conteúdo em mg e mL em Minhas medicações > Editar." : ""));
+  }
+  $("f-dose").addEventListener("input", serSolta);
+
   /* ===== v62: agulhas por opção, seringa com agulha, sinal de estoque e aviso de medicação vencida ao abrir =====
      O tamanho continua guardado como texto ("25 x 7 (22G)"), então versões antigas leem sem mudança. */
   var AG_INS = [["4 x 0,23 mm (32G)", ""], ["5 x 0,25 mm (31G)", ""], ["6 x 0,25 mm (31G)", ""], ["8 x 0,25 mm (31G)", ""], ["8 x 0,30 mm (30G)", ""], ["12,7 x 0,33 mm (29G)", ""]],
@@ -3773,7 +3817,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
   /* "Marcar as próximas aplicações", dentro de Nova aplicação */
   function updRep() {
-    var w = $("f-rep-wrap"); if (!w) return; calcF.sync(); var cd = calcF.dados(); w.hidden = !!state.editing || !!state.agLink; if (w.hidden) return;
+    var w = $("f-rep-wrap"); if (!w) return; calcF.sync(); mpPinta(); serSolta(); var cd = calcF.dados(); w.hidden = !!state.editing || !!state.agLink; if (w.hidden) return;
     var med = $("f-med").value, ins = Object.keys(state.insSel).map(function (k) { return { t: k.split(":")[0], id: k.slice(k.indexOf(":") + 1), qtd: parseInt(state.insSel[k], 10) || 1 }; }), c = capacidade(precisa(med && med !== "__outra" ? med : "", ins, cd && cd.ml), {}), s = $("f-rep-cap");
     if (!isFinite(c.n)) s.textContent = "Depois de registrar, você escolhe o intervalo e quantas vezes.";
     else { var n = Math.max(0, c.n - 1); s.textContent = n ? "Depois desta, o estoque dá para mais " + plural(n, "aplicação", "aplicações") + ". O que acaba primeiro: " + c.nome + "." : "Depois desta, não sobra estoque livre de " + c.nome + " para outra aplicação."; }
@@ -3862,10 +3906,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     function nota() {
       var m = o.med(), c = conc(m); nt.textContent = ""; if (d && d.erro) { nt.appendChild(el("p", "aviso", d.erro)); return; }
       if (c) nt.appendChild(el("p", "cconta", nBR(m.mg) + " mg em " + nBR(m.ml, 3) + " mL: " + (m.unid === "ml" ? "1 mL = " + nBR(c) + " mg." : "10 UI = " + nBR(c / 10) + " mg.")));
+      if (!d && c && o.ser && o.ser().length) serVazia(nt, o.ser(), 0, m.unid, "Informe a dose e o desenho mostra até onde puxar.");
       if (!d || !c) { if (d && o.alerta) al(m); return; }
       nt.insertBefore(el("p", "cpuxe", "Puxe até " + (m.unid === "ml" ? nBR(d.ml) + " mL" : nBR(r4(d.ml * 100), 1) + " UI (" + nBR(d.ml, 3) + " mL)") + " = " + nBR(d.mg) + " mg"), nt.firstChild);
       if (dig) nt.appendChild(el("p", "cconta", nBR(dig.mg) + " mg dariam " + (m.unid === "ml" ? nBR(dig.ml, 4) + " mL" : nBR(dig.ui, 1) + " UI") + ". Arredondado para " + (m.unid === "ml" ? nBR(d.ml) + " mL" : nBR(d.ml * 100) + " UI") + ", a dose real é " + nBR(d.mg) + " mg."));
-      if (o.ser) { var ss = o.ser().filter(function (s) { return s.ml > 0; }).sort(function (a, b) { return a.ml - b.ml; }), v = ss.filter(function (s) { return s.ml >= d.ml - 1e-6 && (m.unid === "ml" || s.ui); })[0]; if (v) { var g = el("div", "cser"); g.innerHTML = desenha(v, d.ml); nt.appendChild(g); } }
+      if (o.ser) { var v = serPara(o.ser(), d.ml, m.unid); if (v) { var g = el("div", "cser"); g.innerHTML = desenha(v, d.ml); nt.appendChild(g); } }
       if (o.alerta) al(m);
     }
     function al(m) { alertas(m, d, o.ser ? o.ser() : [], o.orig ? o.orig() : null).forEach(function (t) { nt.appendChild(el("p", "aviso", t)); }); }
@@ -3906,10 +3951,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function medTela() {
     var t = $("med-tipo").value, v = t === "frasco" || t === "ampola";
     $("med-ap-o").hidden = !!t; $("med-cv").hidden = v || t === "?"; $("med-cont").hidden = !v; $("med-dos-w").hidden = v; $("med-us-w").hidden = t === "ampola";
-    $("med-us-l").textContent = t === "frasco" ? "Já usado do frasco aberto (mL)" : "Doses já usadas da que está aberta";
-    $("med-qtd-l").textContent = t === "frasco" ? "Frascos em estoque" : t === "ampola" ? "Ampolas em estoque" : t === "caneta" ? "Canetas em estoque" : "Quantidade em estoque"; $("med-dos-l").textContent = t === "caneta" ? "Doses por caneta" : "Doses por unidade";
+    if (ultTipo !== null && (ultTipo === "frasco") !== (t === "frasco")) $("med-usadas").value = ""; ultTipo = t;
+    $("med-us-l").textContent = t === "frasco" ? "Frasco aberto em uso (mL)" : "Doses já usadas da que está aberta";
+    $("med-qtd-l").textContent = t === "frasco" ? "Frasco novo em estoque" : t === "ampola" ? "Ampolas em estoque" : t === "caneta" ? "Canetas em estoque" : "Quantidade em estoque"; $("med-dos-l").textContent = t === "caneta" ? "Doses por caneta" : "Doses por unidade";
+    $("med-dos-d").hidden = v || t === "?"; $("med-dos-d").textContent = t === "caneta" ? "Doses por caneta: quantas aplicações uma caneta cheia faz. Na caneta, você gira o botão até a dose e ela aplica a dose marcada. Exemplo: se a sua caneta faz 4 aplicações, digite 4." : "Doses por unidade: quantas doses vêm em cada embalagem. Exemplo: caixa com 30 cápsulas, digite 30. Se cada unidade é uma dose só, deixe vazio.";
     if (!unidMao) $("med-unid").value = t === "ampola" || $("med-via").value === "IM" ? "ml" : "ui";
-    $("med-qtd-d").textContent = (t === "frasco" ? "Conte também o frasco aberto. O diário desconta a quantidade usada em cada aplicação." : t === "ampola" ? "Cada aplicação usa a ampola inteira." : t === "caneta" ? "Conte também a caneta em uso. Exemplo: 2 canetas com 4 doses rendem 8 aplicações." : "Conte também a que está em uso.") + " Sem quantidade, o estoque não é controlado.";
+    $("med-qtd-d").textContent = (t === "frasco" ? "Frasco novo é o que ainda está fechado. No frasco aberto, informe quantos mL ainda restam nele, por exemplo 1,8. O diário desconta cada aplicação." : t === "ampola" ? "Cada aplicação usa a ampola inteira." : t === "caneta" ? "Conte também a caneta em uso. Exemplo: 2 canetas com 4 doses rendem 8 aplicações." : "Conte também a que está em uso.") + " Sem quantidade, o estoque não é controlado.";
     calcM.sync();
   }
   function medSugere(x) { /* cadastro antigo: tenta ler mg e mL do texto; a pessoa confere antes de salvar */
@@ -3920,7 +3967,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   ["med-mg", "med-ml"].forEach(function (i) { $(i).addEventListener("input", medTela); }); $("med-via").addEventListener("change", medTela);
   $("med-unid").addEventListener("change", function () { unidMao = true; medTela(); });
   $("med-tipo").addEventListener("change", function () { if (conc({ tipo: "frasco", mg: 1, ml: 1 }) && ($("med-tipo").value === "frasco" || $("med-tipo").value === "ampola")) medSugere({ concentracao: $("med-conc").value, volume: $("med-vol").value, nome: $("med-nome").value }); medTela(); });
-  function medAbre(x) { unidMao = !!(x && x.unid); calcM.limpa(); if (x) { $("med-tipo").value = tipoDe(x); if (tipoDe(x) !== "caneta") medSugere(x); if (x.unid) $("med-unid").value = x.unid; } medTela(); if (x && x.ind) calcM.le({ mg: x.ind }); $("med-validade").value = x ? valTxt(x.validade) : ""; valTela(); }
+  var ultTipo = null;
+  function medAbre(x) { ultTipo = null; unidMao = !!(x && x.unid); calcM.limpa(); if (x) { $("med-tipo").value = tipoDe(x); if (tipoDe(x) !== "caneta") medSugere(x); if (x.unid) $("med-unid").value = x.unid; } medTela(); if (x && tipoDe(x) === "frasco" && x.ml > 0 && typeof x.quantidade === "number") { var us = x.quantidade > 0 && x.usadas > 0 ? x.usadas : 0; $("med-qtd").value = String(us ? x.quantidade - 1 : x.quantidade); $("med-usadas").value = us ? nBR(r4(x.ml - us), 4) : ""; } if (x && x.ind) calcM.le({ mg: x.ind }); $("med-validade").value = x ? valTxt(x.validade) : ""; valTela(); }
   /* ===== v61: validade da medicação (opcional). Só avisa, nunca impede.
      Guarda AAAA-MM (vale até o último dia do mês, como nos rótulos) ou AAAA-MM-DD. ===== */
   function valLe(t) { /* aceita 08/2027, 08/27, 15/08/2027 e 15/08/27; devolve "" se não for uma data */
@@ -3969,6 +4017,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if (d.doses === 0) return "As doses por unidade devem ser 1 ou mais (ou deixe vazio).";
     if (v) { delete d.doses; if (d.mg > 0) { d.concentracao = nBR(d.mg, 4) + " mg/" + nBR(d.ml, 4) + " mL"; d.volume = nBR(d.ml, 4) + " mL"; } } else { delete d.mg; delete d.ml; delete d.unid; }
     if (!d.tipo) { delete d.tipo; delete d.ind; } else d.apresentacao = N[d.tipo]; if (!d.ind) delete d.ind;
+    /* na tela: frascos fechados + mL que restam no aberto; guardado como sempre: total de frascos e mL já usados do aberto */
+    if (d.tipo === "frasco" && d.usadas != null) { var ab = d.usadas; if (ab > d.ml + 1e-6) return "O frasco aberto não pode ter mais que o conteúdo do frasco (" + nBR(d.ml, 4) + " mL)."; if (ab > 0) { d.quantidade = (d.quantidade || 0) + 1; d.usadas = r4(Math.max(0, d.ml - ab)); } else delete d.usadas; }
     var D = medDoses(d); if (d.tipo === "ampola" || !d.quantidade) delete d.usadas;
     if (d.usadas >= D) return d.tipo === "frasco" ? "O já usado deve ser menor que o conteúdo do frasco (" + nBR(D, 4) + " mL)." : "As doses já usadas devem ser menos que as doses por unidade (" + D + ")."; if (!d.usadas) delete d.usadas;
     return null;
@@ -3979,7 +4029,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if (c) { o.push(["Conteúdo", nBR(m.mg, 4) + " mg em " + nBR(m.ml, 4) + " mL"]); o.push(["Conta", m.unid === "ml" ? "1 mL = " + nBR(c) + " mg" : "10 UI = " + nBR(c / 10) + " mg"]); } else { o.push(["Concentração", m.concentracao || "—"]); o.push(["Volume", m.volume || "—"]); }
     if (m.ind) o.push(["Dose indicada", doseTxt(m, m.ind, indMl(m))]); o.push(["Via", m.via ? viaNome(m.via) : "—"]);
     if (D > 1 && m.tipo !== "frasco") o.push(["Doses por unidade", String(D)]);
-    o.push(["Quantidade", !q ? "não controlada" : m.tipo ? uniNome(m, m.quantidade) + (m.tipo === "frasco" ? ", restam " + estTxt(m, medResta(m)) : "") + (m.usadas ? " (" + (m.tipo === "frasco" ? "o aberto já teve " + nBR(m.usadas) + " mL usados" : "a aberta já teve " + plural(m.usadas, "dose usada", "doses usadas")) + ")" : "") : String(m.quantidade) + (m.usadas ? " (a aberta já teve " + plural(m.usadas, "dose usada", "doses usadas") + ")" : "")]);
+    if (q && m.tipo === "frasco") { var nv = m.usadas > 0 && m.quantidade > 0 ? m.quantidade - 1 : m.quantidade; o.push(["Frasco novo em estoque", String(nv)]); o.push(["Frasco aberto em uso", nv < m.quantidade ? "restam " + nBR(r4(medDoses(m) - m.usadas)) + " mL" : "nenhum"]); if (nv && nv < m.quantidade) o.push(["Total", estTxt(m, medResta(m))]); }
+    else o.push(["Quantidade", !q ? "não controlada" : m.tipo ? uniNome(m, m.quantidade) + (m.tipo === "frasco" ? ", restam " + estTxt(m, medResta(m)) : "") + (m.usadas ? " (" + (m.tipo === "frasco" ? "o aberto já teve " + nBR(m.usadas) + " mL usados" : "a aberta já teve " + plural(m.usadas, "dose usada", "doses usadas")) + ")" : "") : String(m.quantidade) + (m.usadas ? " (a aberta já teve " + plural(m.usadas, "dose usada", "doses usadas") + ")" : "")]);
     if (rn != null) o.push(["Rende", plural(rn, "aplicação", "aplicações") + (m.tipo === "frasco" ? " de " + (m.unid === "ml" ? nBR(mlPad(m)) + " mL" : nBR(mlPad(m) * 100, 1) + " UI") : "")]);
     if (m.validade) o.push(["Validade", valLinha(m)]); if (rv) o.push(["Reservado", estTxt(m, rv)]); o.push(["Anotações", m.obs || "—"]); return o;
   }
@@ -4598,7 +4649,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     }
     if (o.cima) p.cor[0] = o.cima; if (o.baixo) { p.cor[1] = o.baixo; p.cor[2] = parseInt(o.baixo.substr(1, 2), 16) + parseInt(o.baixo.substr(3, 2), 16) + parseInt(o.baixo.substr(5, 2), 16) > 560 ? "#5b6875" : "#ffffff"; }
     p.item = o.item || null; if (o.mapa) p.rE = p.rD = 0;
-    if (p.item && p.rD > .4) p.rD = 1; if (o.festa) p.rE = 1;
+    if (p.item && p.rD > .4) p.rD = 1; if (o.festa) p.rE = 1; if (o.tchau != null) { p.rE = o.tchau; p.halter = 0; }
     return p;
   }
   function desenha(o) { var p = param(o), z = fig(o.sexo, p, "fg" + (++cont)); z.roupa = p.roupa; return z; }
@@ -5058,6 +5109,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if (!n2) { ceuEm(ceuFixo == null ? agoraH() : ceuFixo); return; }
     caminha({ o: o, v: v, se: FG.serie(v), reais: reais, chao: chaoEm, bo: bo, sv: bo.firstChild, arv: arv, tx: tx, gr: gr, sd2: sd2, hj: hj, vr: vr, H: H, X0: X0, X1: X1 });
   }
+  var FRASE = "Parabéns! Olha até onde você chegou!"; /* texto do balão no fim da caminhada */
   function caminha(c) {
     var FG = window.DiarioFigura, N = c.v.length, desceu = c.se[N - 1].vis < c.se[0].vis, festa = avancou(c.se), ant = 0, solta = 0, txt = -1, dedo = null; cam.cena = c;
     var dur = Math.max(4, Math.min(12, 4 + (c.o.w.length - 2) * .22)) * 1600, chega = 0;
@@ -5076,11 +5128,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     function desenha() {
       var x = c.X0 + cam.p * (c.X1 - c.X0); c.bo.style.left = x / 10 + "%"; c.bo.style.top = c.chao(x) / c.H * 100 + "%";
       if (cam.modo === "fim") { if (c.frente !== 1) { c.sv.innerHTML = FG.partes(FG.agora(), { item: "agua" }).s; c.frente = 1; } c.sv.style.transform = ""; }
-      else { c.sv.innerHTML = FG.anda(corpo(x), cam.ph, cam.v, desceu && cam.p < .18 ? "hamburguer" : "agua"); c.frente = 0; c.sv.style.transform = cam.lado < 0 ? "scaleX(-1)" : ""; }
+      else if (cam.tchau > 0 && cam.v === 0) { /* vira para a frente e acena */
+        var cp = corpo(x), vira = !c.acena; c.acena = true; c.sv.innerHTML = FG.partes(cp, { pos: cp.pos, item: desceu && cam.p < .18 ? "hamburguer" : "agua", tchau: .9 + .1 * Math.cos(cam.tchau / 95) }).s; c.frente = 0; c.sv.style.transform = ""; if (vira) giro();
+      }
+      else { if (c.acena) { c.acena = false; giro(); } c.sv.innerHTML = FG.anda(corpo(x), cam.ph, cam.v, desceu && cam.p < .18 ? "hamburguer" : "agua"); c.frente = 0; c.sv.style.transform = cam.lado < 0 ? "scaleX(-1)" : ""; }
       escreve(cam.modo === "fim" ? N - 1 : perto(x)); ceu();
       if (cam.modo === "fim") c.vr.classList.remove("dir"); else { var dr = c.vr.classList.contains("dir"); c.vr.classList.toggle("dir", x < (dr ? 500 : 460)); } /* sempre do lado oposto ao boneco */
     }
-    function modo(m) { cam.modo = m; txt = -1; document.documentElement.classList.toggle("andando", m !== "fim"); }
+    function giro() { c.bo.classList.remove("chegou"); void c.bo.offsetWidth; c.bo.classList.add("chegou"); }
+    function modo(m) { if (m !== "anda") cam.tchau = 0; if (m !== "fim" && c.balao) { c.balao.remove(); c.balao = null; } cam.modo = m; txt = -1; document.documentElement.classList.toggle("andando", m !== "fim"); }
     function mexe(p) { var d = (p - cam.p) * larg(); cam.p = p; cam.ph += Math.abs(d) / (alt() * .52) * Math.PI; if (Math.abs(d) > .05) cam.lado = d < 0 ? -1 : 1; return Math.abs(d); }
     function fim() {
       cam.p = 1; cam.v = 0; cam.lado = 1; modo("fim"); desenha(); c.bo.classList.remove("chegou"); void c.bo.offsetWidth; c.bo.classList.add("chegou");
@@ -5089,6 +5145,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     function comemora() {
       var f = h("div", "confete"), cs = ["#ffd34d", "#ff6f61", "#4dd0b1", "#6aa9ff", "#ffffff", "#c58bff"]; f.setAttribute("aria-hidden", "true"); f.style.left = c.bo.style.left; f.style.top = c.bo.style.top;
       for (var i = 0; i < 36; i++) { var q = h("i"), an = -Math.PI * (.12 + .86 * ((i * 7) % 36) / 36), d = 34 + (i * 53 % 101); q.style.cssText = "--x:" + (Math.cos(an) * d - 26).toFixed(0) + "px;--y:" + (Math.sin(an) * d).toFixed(0) + "px;--g:" + (i * 83 % 720) + "deg;background:" + cs[i % 6] + ";animation-delay:" + (i % 6) * 35 + "ms"; f.appendChild(q); }
+      var bl = h("p", "balao", FRASE); bl.setAttribute("role", "status"); bl.style.left = "calc(" + c.bo.style.left + " - " + Math.round(alt() * .33) + "px)"; bl.style.top = "calc(" + c.bo.style.top + " - " + Math.round(alt() * .52) + "px)"; if (c.balao) c.balao.remove(); c.balao = bl; c.arv.appendChild(bl); setTimeout(function () { bl.remove(); if (c.balao === bl) c.balao = null; }, 6000);
       c.arv.appendChild(f); c.sv.innerHTML = FG.partes(FG.agora(), { item: "agua", festa: true }).s; c.bo.classList.add("pula");
       setTimeout(function () { f.remove(); if (cam.cena !== c) return; c.bo.classList.remove("pula"); if (cam.modo === "fim") { c.frente = 0; desenha(); } }, 2300);
     }
@@ -5096,13 +5153,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       if (cam.cena !== c || !document.contains(c.bo)) return; var dtm = Math.min(50, ant ? t - ant : 16); ant = t;
       if (document.hidden || !c.bo.offsetParent) { ant = 0; if (cam.modo === "anda") { cam.quadro = 0; return; } }
       if (cam.modo === "anda") {
-        if (solta > 0) { solta -= dtm; cam.v = Math.max(0, cam.v - dtm / 180); }
+        if (!cam.acenou && cam.p >= .5) { cam.acenou = true; if (cam.p < .6) cam.tchau = 2900; }
+        if (cam.tchau > 0) { cam.tchau -= dtm; cam.v = Math.max(0, cam.v - dtm / 220); }
+        else if (solta > 0) { solta -= dtm; cam.v = Math.max(0, cam.v - dtm / 180); }
         else { cam.lado = 1; cam.v = Math.min(1, cam.v + dtm / 250); mexe(Math.min(1, cam.p + dtm / dur * (.35 + .65 * cam.v))); if (cam.p >= 1) return fim(); }
       } else if (cam.modo === "mao") { var d = dedo == null ? 0 : mexe(cam.p + (dedo - cam.p) * Math.min(1, dtm / 70)); cam.v += ((d > .25 ? 1 : 0) - cam.v) * Math.min(1, dtm / 120); }
       desenha(); if (cam.modo !== "fim") cam.quadro = requestAnimationFrame(quadro);
     }
     function liga() { cancelAnimationFrame(cam.quadro); ant = 0; cam.quadro = requestAnimationFrame(quadro); }
-    c.anda = function (p) { if (p != null) { cam.p = p; cam.v = 0; cam.ph = 0; } solta = 0; modo("anda"); liga(); }; c.segue = function () { if (cam.modo === "anda" && !cam.quadro) liga(); };
+    c.anda = function (p) { if (p != null) { cam.p = p; cam.v = 0; cam.ph = 0; cam.acenou = false; cam.tchau = 0; } solta = 0; modo("anda"); liga(); }; c.segue = function () { if (cam.modo === "anda" && !cam.quadro) liga(); };
     /* dedo ou mouse: segurar para o boneco, arrastar leva para outra data, soltar faz continuar até hoje; toque simples repete */
     var ini = null;
     c.bo.addEventListener("pointerdown", function (e) { if (e.button) return; ini = { x: e.clientX, p: cam.p, fim: cam.modo === "fim", mexeu: false, id: e.pointerId }; try { c.bo.setPointerCapture(e.pointerId); } catch (x) { } if (!ini.fim) { dedo = cam.p; modo("mao"); liga(); } });
