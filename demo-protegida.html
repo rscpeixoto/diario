@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DEMONSTRAÇÃO_v60_PROTEGIDA</title>
+<title>DEMONSTRAÇÃO_v62_PROTEGIDA</title>
 <meta name="theme-color" content="#bfe2f7">
 <meta name="claude:search" content="Demonstração do Diário de Aplicações, com dados fictícios: resumo do peso, gráfico, medidas do corpo, calendário, compromissos e registros, com seis estilos visuais à escolha na engrenagem. Nada do que se digita aqui fica guardado.">
 <style>
@@ -469,7 +469,7 @@ body.lock .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}
 /* v56: calculadora de dose, Em falta e pedidos */
 .calc{margin:0 0 16px;padding:14px 16px 12px;border-radius:var(--ri);background:var(--soft);color:var(--fg)}.calc .ctit{margin:0 0 8px;font-weight:750}.calc .crow{display:flex;gap:10px}.calc .crow .field{flex:1 1 0;min-width:0;margin:0}.calc .crow{align-items:flex-end}.calc .crow label{font-size:.84rem;letter-spacing:-.01em}.calc input{width:100%;min-width:0;box-sizing:border-box;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .cnota p{margin:8px 0 0;line-height:1.4}.cnota .cpuxe{font-weight:750;font-size:1.06rem;margin-top:12px}.cnota .cconta{font-size:.9rem}.cser{margin:8px 0 0}.cser svg{display:block;width:100%;max-width:420px;height:auto;color:var(--fg)}.cser text{font-size:10.500px;fill:currentColor;font-weight:600}.cser .liqd{fill:var(--accent);opacity:.45}.cser .embo{fill:var(--muted)}.cser .marcad{stroke:#e3001b;stroke-width:2.500;fill:none}
-.aviso{padding:8px 12px;border-radius:12px;background:#ffe45c;color:#2a2100;font-weight:650;font-size:.92rem}
+p.aviso{color:#2a2100!important}.selo{flex:none;padding:3px 10px;border-radius:99px;background:#ffe45c;color:#2a2100;font-size:.8rem;font-weight:650}.aviso{padding:8px 12px;border-radius:12px;background:#ffe45c;color:#2a2100;font-weight:650;font-size:.92rem}
 #e-txt{white-space:pre-line}#e-ops:empty{display:none}
 button.nx.emfalta{background:#ffc400;color:#241a00;border-radius:18px;border:0;box-shadow:0 4px 14px rgba(120,80,0,.25)}button.nx.emfalta b,button.nx.emfalta span.s,button.nx.emfalta .ic{color:#241a00!important}button.nx.emfalta .nxi{background:#241a00;color:#ffc400}button.nx.emfalta .nxi .ic{color:#ffc400!important}
 .fnum{display:inline-block;min-width:26px;margin-left:6px;padding:2px 8px;box-sizing:border-box;border-radius:99px;background:#ffc400;color:#241a00;font-size:.86rem;text-align:center}.fgr{margin:18px 0 8px;font-size:1rem}.agitem.fit,.agitem.pedit{border-left-color:#ffc400!important}.agitem.pedit.past{border-left-color:var(--line)!important}.fit .qty{width:64px;text-align:center}
@@ -860,6 +860,13 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
 .gop{box-shadow:var(--up)}.gop[aria-disabled=true]{box-shadow:none}
 
 </style>
+<style>.medit .mdobs{margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}
+.est{flex:none;display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:.8rem;font-weight:650;white-space:nowrap}.est::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}.est.tem{background:#0b7a3b;color:#fff}.est.zero,.est.nc{background:#d5d8da;color:#42494d}.est.nc{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.medit.tem{border-left:6px solid #12a150}.medit.zero{border-left:6px solid #9aa1a5}.agitem.tem{border-left:6px solid #12a150!important}.agitem.zero{border-left:6px solid #9aa1a5!important}.medit.zero .medhead>span:first-child,.agitem.zero .t{color:var(--muted)}.medit.zero,.agitem.zero{filter:saturate(.15)}
+.medhead{flex-wrap:wrap}.medhead>span:first-child{flex:1 1 130px;min-width:0}.agitem .tl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.agitem .tl .t{flex:1 1 130px;min-width:0}
+.insrow .left.tem{color:var(--vo,#0b7a3b);font-weight:650}.insrow .left.zero{color:var(--muted)}
+#venc{box-sizing:border-box;width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;border:0;border-radius:28px;padding:22px;background:var(--surface);color:var(--fg);box-shadow:0 24px 60px -12px rgba(0,0,0,.5)}#venc::backdrop{background:rgba(0,0,0,.5)}#venc h2{margin:0 0 6px;font-size:1.3rem}#venc>p{margin:0 0 14px;color:var(--muted)}.vcit{padding:14px;margin-bottom:10px;border-radius:16px;background:var(--surface-2);border-left:6px solid #ffc400;overflow-wrap:anywhere}.vcit .agact{display:flex;flex-wrap:wrap;gap:8px;margin:0}.vcit p{margin:4px 0 10px;font-size:.95rem}#venc-fecha{width:100%;margin-top:4px}
+</style>
 <script>(function () { var k = "D"; try { var s = localStorage.getItem("demo-diario-estilo"); if (/^[A-F]$/.test(s)) k = s; } catch (e) {} document.documentElement.setAttribute("data-v", k); Array.prototype.forEach.call(document.querySelectorAll("style[data-e]"), function (x) { x.media = x.dataset.e === k ? "all" : "not all"; }); })();</script>
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
@@ -1044,6 +1051,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
         <form id="mdform" autocomplete="off" novalidate>
           <p class="agmode" id="md-mode">Novo médico</p>
           <div class="field"><label for="md-nome">Nome do médico</label><input type="text" id="md-nome" autocomplete="off" placeholder="ex.: Dra. Ana Souza"></div>
+          <div class="field"><label for="md-obs">Informações (opcional)</label><textarea id="md-obs" rows="2" placeholder="ex.: especialidade, convênio, horário de atendimento"></textarea></div>
           <div class="field"><label for="md-end">Endereço</label><input type="text" id="md-end" autocomplete="off" placeholder="Rua, número, bairro, cidade"></div>
           <div class="field"><label for="md-maps">Link do Google Maps (opcional)</label><input type="text" id="md-maps" autocomplete="off" inputmode="url" placeholder="Cole o link do local no Maps"></div>
           <div class="row">
@@ -1093,6 +1101,8 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
           </div>
           <div class="field" id="med-us-w"><label for="med-usadas" id="med-us-l">Já usado da que está aberta</label><input type="text" id="med-usadas" inputmode="decimal" autocomplete="off" placeholder="0"></div>
           <p class="note" id="med-qtd-d" style="margin:-4px 0 14px"></p>
+          <div class="field"><label for="med-validade">Validade (opcional)</label><input type="text" id="med-validade" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="ex.: 08/2027" aria-describedby="med-val-d"></div>
+          <p class="note" id="med-val-d" style="margin:-4px 0 14px"></p>
           <div class="field"><label for="med-obs">Anotações</label><textarea id="med-obs" placeholder="ex.: nome do princípio ativo, cuidados"></textarea></div>
           <div class="btns">
             <button type="submit" class="primary" id="med-save">Cadastrar</button>
@@ -1122,8 +1132,12 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
             </div>
             <p class="note" style="margin:-4px 0 14px">UI só existe na seringa de insulina: 30 UI = 0,3 mL, 50 UI = 0,5 mL, 100 UI = 1 mL. Nas outras, preencha só mL.</p>
             <div class="row">
-              <div class="field"><label for="ser-tam">Descrição do tamanho</label><input type="text" id="ser-tam" placeholder="opcional"></div>
+              <div class="field"><label for="ser-temag">Vem com agulha?</label><select id="ser-temag"><option value="">Não informar</option><option value="sim">Sim, com agulha</option><option value="nao">Não, sem agulha</option></select></div>
               <div class="field"><label for="ser-qtd">Quantidade</label><input type="text" id="ser-qtd" inputmode="numeric" placeholder="ex.: 20"></div>
+            </div>
+            <div id="ser-ag-w" hidden>
+              <div class="field"><label for="ser-agulha-sel">Qual agulha?</label><select id="ser-agulha-sel"></select></div>
+              <div class="field" id="ser-agulha-outra" hidden><label for="ser-agulha">Descreva a agulha</label><input type="text" id="ser-agulha" autocomplete="off" placeholder="ex.: 10 x 0,30 mm (30G)"></div>
             </div>
             <div class="btns">
               <button type="submit" class="primary" id="ser-save">Cadastrar</button>
@@ -1144,9 +1158,10 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
             <p class="agmode" id="agu-mode">Nova agulha</p>
             <div class="field"><label for="agu-nome">Nome</label><input type="text" id="agu-nome" placeholder="ex.: Agulha hipodérmica"></div>
             <div class="row">
-              <div class="field"><label for="agu-tam">Tamanho</label><input type="text" id="agu-tam" placeholder="ex.: 25 x 7 (calibre 22G)"></div>
+              <div class="field"><label for="agu-tam-sel">Tamanho</label><select id="agu-tam-sel"></select></div>
               <div class="field"><label for="agu-qtd">Quantidade</label><input type="text" id="agu-qtd" inputmode="numeric" placeholder="ex.: 50"></div>
             </div>
+            <div class="field" id="agu-tam-outra" hidden><label for="agu-tam">Descreva a agulha</label><input type="text" id="agu-tam" autocomplete="off" placeholder="ex.: 20 x 7 (22G)"></div>
             <div class="btns">
               <button type="submit" class="primary" id="agu-save">Cadastrar</button>
               <button type="button" id="agu-cancel" hidden>Cancelar</button>
@@ -1160,7 +1175,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
       </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão D_v60_P</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão D_v62_P</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
@@ -1176,6 +1191,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
 <button type="button" data-novo="ag" data-ic="ag"><span>Agendar consulta ou aplicação</span></button>
 </div>
 <div class="sheet-bg" id="sheet-bg" hidden></div>
+<dialog id="venc" aria-labelledby="venc-tit"><h2 id="venc-tit">Medicação vencida</h2><p>É só um aviso. Você decide o que fazer.</p><div id="venc-l"></div><button type="button" id="venc-fecha" class="primary">Ocultar aviso</button></dialog>
 <div class="addwrap sheet" id="aw-ag" role="dialog" aria-modal="true" aria-labelledby="ag-mode" tabindex="-1" hidden>
 <div class="sheet-h"><p class="agmode" id="ag-mode">Novo compromisso</p><button type="button" data-close aria-label="Fechar" data-ic="x"></button></div>
         
@@ -1201,6 +1217,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
             <label for="ag-medic">Medicação</label>
             <select id="ag-medic"></select>
             <input type="text" id="ag-medic-outra" placeholder="Nome da medicação" style="margin-top:8px" hidden>
+            <p class="aviso" id="ag-medic-val" role="status" style="margin:8px 0 0" hidden></p>
           </div>
           <div id="ag-apl" hidden>
           <div class="row">
@@ -1272,6 +1289,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
             <select id="f-med"></select>
             <input type="text" id="f-med-outra" placeholder="Nome da medicação" style="margin-top:8px" hidden>
             <p class="note" id="f-med-est" style="margin:6px 0 0" hidden></p>
+            <p class="aviso" id="f-med-val" role="status" style="margin:8px 0 0" hidden></p>
           </div>
           <div class="calc" id="f-calc" hidden></div>
           <div class="row">
@@ -2202,6 +2220,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function medObj(n) { return state.meds.filter(function (m) { return m.nome === n; })[0]; }
   function medTracked(n) { var m = medObj(n); return !!m && typeof m.quantidade === "number"; }
   function updMedEst() {
+    updVal();
     var sel = $("f-med").value, p = $("f-med-est");
     var m = sel && sel !== "__outra" ? medObj(sel) : null;
     if (m && typeof m.quantidade === "number") {
@@ -2215,7 +2234,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     var out = [];
     [["ser", "Seringas"], ["agu", "Agulhas"]].forEach(function (g) {
       state[g[0]].slice().sort(function (a, b) { return String(a.nome).localeCompare(String(b.nome), "pt-BR"); }).forEach(function (x) {
-        out.push({ k: insKey(g[0], x.id), t: g[0], id: x.id, grupo: g[1], nome: x.nome, tam: x.tamanho || "", estoque: typeof x.quantidade === "number" ? x.quantidade : 0 });
+        out.push({ k: insKey(g[0], x.id), t: g[0], id: x.id, grupo: g[1], nome: x.nome, tam: g[0] === "ser" ? serTam(x) : x.tamanho || "", estoque: typeof x.quantidade === "number" ? x.quantidade : 0 });
       });
     });
     return out;
@@ -2238,7 +2257,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       });
       lb.appendChild(cb);
       var tx = el("span", null, it.nome + (it.tam ? " (" + it.tam + ")" : "") + " ");
-      var rv = reservado(it.k); tx.appendChild(el("span", "left", "· restam " + avail + (rv ? ", " + plural(rv, "reservada", "reservadas") : "")));
+      var rv = reservado(it.k); tx.appendChild(el("span", "left " + (avail > 0 ? "tem" : "zero"), "· restam " + avail + (rv ? ", " + plural(rv, "reservada", "reservadas") : "")));
       lb.appendChild(tx); row.appendChild(lb);
       if (on) {
         var q = document.createElement("input"); q.type = "text"; q.inputMode = "numeric"; q.className = "qty"; q.value = String(state.insSel[it.k]);
@@ -2558,6 +2577,61 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   }
 
   /* ---------- medicações ---------- */
+  /* ===== v62: agulhas por opção, seringa com agulha, sinal de estoque e aviso de medicação vencida ao abrir =====
+     O tamanho continua guardado como texto ("25 x 7 (22G)"), então versões antigas leem sem mudança. */
+  var AG_INS = [["4 x 0,23 mm (32G)", ""], ["5 x 0,25 mm (31G)", ""], ["6 x 0,25 mm (31G)", ""], ["8 x 0,25 mm (31G)", ""], ["8 x 0,30 mm (30G)", ""], ["12,7 x 0,33 mm (29G)", ""]],
+    AG_HIP = [["13 x 3 (30G)", "amarela"], ["13 x 4 (27G)", "cinza"], ["13 x 4,5 (26G)", "marrom"], ["20 x 5,5 (24G)", "violeta"], ["25 x 6 (23G)", "azul"], ["30 x 6 (23G)", "azul"], ["25 x 7 (22G)", "preta"], ["30 x 7 (22G)", "preta"],
+      ["25 x 8 (21G)", "verde"], ["30 x 8 (21G)", "verde"], ["40 x 8 (21G)", "verde"], ["25 x 10 (19G)", "creme"], ["30 x 10 (19G)", "creme"], ["25 x 12 (18G)", "rosa"], ["40 x 12 (18G)", "rosa"], ["40 x 16 (16G)", "branca"]];
+  function agNum(t) { /* "25 x 0,70 mm (22G)" e "25 x 7 (calibre 22G)" são a mesma agulha; se houver outro texto junto, devolve null */
+    var s = String(t || "").toLowerCase().replace(/(\d)\.(\d)/g, "$1,$2"), m = /(\d+(?:,\d+)?)\s*(?:mm)?\s*[x×]\s*(\d+(?:,\d+)?)\s*(?:mm)?/.exec(s), g = /(\d+(?:,\d+)?)\s*g\b/.exec(s); if (!m) return null;
+    if (s.replace(m[0], "").replace(g ? g[0] : "", "").replace(/calibre|agulha|[\s(),.;-]/g, "")) return null;
+    var c = lerN(m[1]), d = lerN(m[2]); if (d > 2) d = d / 10; return { c: c, d: d, g: g ? g[1] : "" };
+  }
+  function agAcha(t) { /* opção da lista que corresponde ao texto; "" vazio; "__outra" se não for da lista */
+    if (!String(t || "").trim()) return ""; var a = agNum(t), r = "__outra";
+    AG_INS.concat(AG_HIP).forEach(function (o) { var b = agNum(o[0]); if (o[0] === t || (a && Math.abs(a.c - b.c) < .01 && Math.abs(a.d - b.d) < .001 && (!a.g || a.g === b.g))) r = o[0]; }); return r;
+  }
+  function agEscolha(p, insPrimeiro) { /* liga a lista ao campo de texto, que só aparece em "Outra" */
+    var s = $(p + "-sel"), tx = $(p), w = $(p + "-outra"), gr = [["Seringa de insulina ou caneta", AG_INS], ["Hipodérmicas (comprimento x diâmetro)", AG_HIP]]; if (!insPrimeiro) gr.reverse();
+    function op(v, t, pai) { var o = el("option", null, t); o.value = v; pai.appendChild(o); }
+    op("", "Não informar", s); gr.forEach(function (g) { var og = document.createElement("optgroup"); og.label = g[0]; g[1].forEach(function (o) { op(o[0], o[0] + (o[1] ? " · " + o[1] : ""), og); }); s.appendChild(og); }); op("__outra", "Outra…", s);
+    s.addEventListener("change", function () { w.hidden = s.value !== "__outra"; tx.value = w.hidden ? s.value : ""; if (!w.hidden) tx.focus(); });
+    return function () { s.value = agAcha(tx.value); w.hidden = s.value !== "__outra"; };
+  }
+  var aguSync = agEscolha("agu-tam", false), serAgSync = agEscolha("ser-agulha", true);
+  function serAgVe() { $("ser-ag-w").hidden = $("ser-temag").value !== "sim"; }
+  $("ser-temag").addEventListener("change", serAgVe);
+  function serAgTxt(x) { return x.comAgulha === "sim" ? (x.agulha ? "agulha " + x.agulha : "com agulha") : x.comAgulha === "nao" ? "sem agulha" : ""; }
+  function serTam(x) { return [x.tamanho, x.comAgulha === "sim" ? serAgTxt(x) : ""].filter(Boolean).join(", "); }
+  function serTamAuto(d) { return d.ml ? nBR(d.ml, 3) + " mL" + (d.ui ? ", " + d.ui + " UI" : "") : ""; }
+  /* estoque: 1 tem, 0 zerado, -1 não controlado */
+  function estq(x, med) { return typeof x.quantidade !== "number" ? (med ? -1 : 0) : (med ? medResta(x) : x.quantidade) > 0 ? 1 : 0; }
+  function estSelo(n) { return el("span", "est " + (n > 0 ? "tem" : n ? "nc" : "zero"), n > 0 ? "Em estoque" : n ? "Não controlado" : "Sem estoque"); }
+
+  /* Ao abrir o Diário: avisa das medicações vencidas que ainda estão no estoque. Só fecha, zera ou desfaz; nunca apaga o cadastro. */
+  var vcSaiu = 0, vcJa = false;
+  function vcAbre() {
+    var dlg = $("venc"), l = state.meds.filter(function (m) { return vencida(m) && m.quantidade !== 0; }).sort(function (a, b) { return String(a.nome).localeCompare(String(b.nome), "pt-BR"); });
+    if (!l.length || dlg.open || !dlg.showModal) return;
+    $("venc-tit").textContent = l.length === 1 ? "Medicação vencida" : "Medicações vencidas"; var cx = $("venc-l"); cx.textContent = ""; $("venc-fecha").textContent = "Ocultar aviso";
+    l.forEach(function (m) {
+      var it = el("div", "vcit"), q0 = typeof m.quantidade === "number" ? m.quantidade : null, u0 = m.usadas || 0; cx.appendChild(it);
+      function grava(q, u, f) { db.doc("medicacoes/" + m.id).update({ quantidade: q, usadas: u }).then(f).catch(function (e) { showToast("Não foi possível mudar o estoque" + errText(e) + ".", true); }); }
+      function pinta(passo) {
+        it.textContent = ""; it.appendChild(el("b", null, m.nome)); var p = el("p"), b = el("div", "agact"); it.appendChild(p); it.appendChild(b);
+        if (passo === "feito") { p.textContent = "Estoque zerado. O cadastro e os registros continuam guardados."; b.appendChild(botao("Desfazer", "small", function () { grava(q0, u0, function () { pinta(""); }); }, "Desfazer: voltar o estoque de " + m.nome)); $("venc-fecha").textContent = "Fechar"; }
+        else if (passo === "certeza") { p.textContent = "Zerar o estoque? O cadastro e os registros não são apagados."; b.appendChild(botao("Sim, zerar", "small primary", function () { grava(0, 0, function () { pinta("feito"); }); }, "Sim, zerar o estoque de " + m.nome)); b.appendChild(botao("Não", "small", function () { pinta(""); })); }
+        else { p.textContent = "Venceu em " + valTxt(m.validade) + ". " + (q0 == null ? "Estoque não controlado." : "Estoque: " + estTxt(m, medResta(Object.assign({}, m, { quantidade: q0, usadas: u0 }))) + "."); b.appendChild(botao("Descartei: zerar estoque", "small", function () { pinta("certeza"); }, "Descartei " + m.nome + ": zerar estoque")); }
+        if (passo) { var f = b.querySelector("button"); if (f) f.focus(); }
+      }
+      pinta("");
+    });
+    dlg.showModal(); $("venc-fecha").focus();
+  }
+  $("venc-fecha").addEventListener("click", function () { $("venc").close(); });
+  /* no celular o aplicativo costuma voltar sem recarregar: depois de 5 minutos fora, conta como abrir de novo */
+  document.addEventListener("visibilitychange", function () { if (document.hidden) vcSaiu = Date.now(); else if (vcSaiu && Date.now() - vcSaiu > 3e5 && vcJa) { vcSaiu = 0; vcAbre(); } });
+
   /* Cadastro com lista, edição e exclusão (medicações e seringas). */
   function registry(cfg) {
     var editing = null, confirmId = null;
@@ -2591,21 +2665,22 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       $(cfg.cntId).textContent = "(" + list.length + ")";
       if (!list.length) { box.appendChild(el("div", "empty", cfg.empty)); return; }
       list.forEach(function (x) {
-        var it = el("div", cfg.accordion ? "medit" : "agitem");
+        var ne = cfg.estoque ? cfg.estoque(x) : null, it = el("div", (cfg.accordion ? "medit" : "agitem") + (ne > 0 ? " tem" : ne === 0 ? " zero" : ""));
         var isOpen = !!openIds[x.id], body = it;
         if (cfg.accordion) {
           var hb = el("button", "medhead"); hb.type = "button"; hb.setAttribute("aria-expanded", isOpen ? "true" : "false");
-          hb.appendChild(el("span", null, x.nome)); hb.appendChild(el("span", "chev", "▾"));
+          hb.appendChild(el("span", null, x.nome)); var sl = cfg.selo && cfg.selo(x); if (sl) hb.appendChild(el("span", "selo", sl)); if (ne != null) hb.appendChild(estSelo(ne)); hb.appendChild(el("span", "chev", "▾"));
           hb.addEventListener("click", function () { openIds[x.id] = !openIds[x.id]; if (!openIds[x.id]) confirmId = null; render(); });
           it.appendChild(hb);
           if (!isOpen) { box.appendChild(it); return; }
           body = el("div", "mdbody"); it.appendChild(body);
+          var nt = cfg.nota && cfg.nota(x); if (nt) body.appendChild(el("p", "mdobs", nt));
           var dl = el("dl");
           cfg.rows(x).forEach(function (r) { dl.appendChild(el("dt", null, r[0])); dl.appendChild(el("dd", null, r[1])); });
           body.appendChild(dl);
           if (cfg.links) { var lk = cfg.links(x); if (lk) body.appendChild(lk); }
         } else {
-          it.appendChild(el("div", "t", x.nome));
+          var tl = el("div", "tl"); tl.appendChild(el("div", "t", x.nome)); if (ne != null) tl.appendChild(estSelo(ne)); it.appendChild(tl);
           var d = cfg.detail(x); if (d) it.appendChild(el("div", "d", d));
         }
         var act = el("div", "agact");
@@ -2670,7 +2745,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         } else data[k.key] = v;
       });
       if (!data.nome) err = "Informe o nome.";
-      if (!err && cfg.validate) err = cfg.validate(data);
+      if (!err && cfg.validate) err = cfg.validate(data, editing ? cur() : null);
       if (err) { msg(err, true); return; }
       var dupe = state[cfg.key].some(function (x) { return x.id !== editing && nk(x.nome) === nk(data.nome); });
       if (dupe) { msg("Já existe um item com esse nome.", true); return; }
@@ -2679,6 +2754,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       var ref = editing ? db.doc(cfg.col + "/" + editing)
         : (cfg.slugId && !state[cfg.key].some(function (x) { return x.id === slug(data.nome); }) ? db.doc(cfg.col + "/" + slug(data.nome)) : db.collection(cfg.col).doc());
       if (old && cfg.keep) cfg.keep(data, old);
+      /* compatibilidade: campos que esta versão não conhece (de uma versão mais nova) continuam guardados */
+      if (old) Object.keys(old).forEach(function (k) { if (k !== "id" && !(k in data) && !cfg.fields.some(function (c) { return c.key === k; })) data[k] = old[k]; });
       var p = ref.set(data), renamed = 0;
       if (old && cfg.onRename && old.nome !== data.nome) {
         p = p.then(function () { return cfg.onRename(old.nome, data.nome, false); }).then(function (r) { renamed = r.n; if (r.fail) throw { message: r.fail + " registro(s) não foram atualizados com o novo nome" }; });
@@ -2707,7 +2784,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     key: "meds", col: "medicacoes", slugId: true, prefix: "med", formId: "medform", listId: "meds", cntId: "cnt-m",
     accordion: true,
     fields: [{ id: "nome", key: "nome" }, { id: "apres", key: "apresentacao" }, { id: "conc", key: "concentracao" }, { id: "vol", key: "volume" },
-      { id: "via", key: "via" }, { id: "obs", key: "obs" }, { id: "qtd", key: "quantidade", optNum: true }, { id: "doses", key: "doses", optNum: true }, { id: "tipo", key: "tipo" }, { id: "unid", key: "unid" }, { id: "mg", key: "mg", optDec: true }, { id: "ml", key: "ml", optDec: true }, { id: "ind", key: "ind", optDec: true }, { id: "usadas", key: "usadas", optDec: true }],
+      { id: "via", key: "via" }, { id: "obs", key: "obs" }, { id: "qtd", key: "quantidade", optNum: true }, { id: "doses", key: "doses", optNum: true }, { id: "tipo", key: "tipo" }, { id: "unid", key: "unid" }, { id: "mg", key: "mg", optDec: true }, { id: "ml", key: "ml", optDec: true }, { id: "ind", key: "ind", optDec: true }, { id: "usadas", key: "usadas", optDec: true }, { id: "validade", key: "validade" }],
+    estoque: function (m) { return estq(m, true); },
+    selo: function (m) { return vencida(m) && m.quantidade !== 0 ? "Vencida" : ""; },
     validate: medValida, abre: medAbre,
     newLabel: "Nova medicação", editLabel: "Editando", empty: "Nenhuma cadastrada. Cadastre abaixo ou digite ao registrar.",
     rows: function (m) {
@@ -2718,14 +2797,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   });
   var serReg = registry({
     key: "ser", col: "seringas", prefix: "ser", formId: "serform", listId: "serlist", cntId: "cnt-s",
-    fields: [{ id: "nome", key: "nome" }, { id: "tam", key: "tamanho" }, { id: "ui", key: "ui", optNum: true }, { id: "ml", key: "ml", optDec: true }, { id: "qtd", key: "quantidade", num: true }],
-    validate: serValida, abre: function (x) { if (x && !x.ml) { var c = capSer(x); if (c.ml) $("ser-ml").value = nBR(c.ml, 3); if (c.ui) $("ser-ui").value = String(c.ui); } },
+    estoque: function (x) { return estq(x); },
+    fields: [{ id: "nome", key: "nome" }, { id: "temag", key: "comAgulha" }, { id: "agulha", key: "agulha" }, { id: "ui", key: "ui", optNum: true }, { id: "ml", key: "ml", optDec: true }, { id: "qtd", key: "quantidade", num: true }],
+    validate: serValida, abre: function (x) { serAgSync(); serAgVe(); if (x && !x.ml) { var c = capSer(x); if (c.ml) $("ser-ml").value = nBR(c.ml, 3); if (c.ui) $("ser-ui").value = String(c.ui); } },
     newLabel: "Nova seringa", editLabel: "Editando", empty: "Nenhuma seringa cadastrada ainda.",
-    detail: function (x) { return [x.tamanho, x.quantidade != null ? x.quantidade + (x.quantidade === 1 ? " unidade" : " unidades") : "", reservado(insKey("ser", x.id)) ? plural(reservado(insKey("ser", x.id)), "reservada", "reservadas") : ""].filter(Boolean).join(" · "); },
+    detail: function (x) { return [x.tamanho, serAgTxt(x), x.quantidade != null ? x.quantidade + (x.quantidade === 1 ? " unidade" : " unidades") : "", reservado(insKey("ser", x.id)) ? plural(reservado(insKey("ser", x.id)), "reservada", "reservadas") : ""].filter(Boolean).join(" · "); },
     delOk: "Seringa excluída."
   });
   var aguReg = registry({
     key: "agu", col: "agulhas", prefix: "agu", formId: "aguform", listId: "agulist", cntId: "cnt-a",
+    estoque: function (x) { return estq(x); }, abre: function () { aguSync(); },
     fields: [{ id: "nome", key: "nome" }, { id: "tam", key: "tamanho" }, { id: "qtd", key: "quantidade", num: true }],
     newLabel: "Nova agulha", editLabel: "Editando", empty: "Nenhuma agulha cadastrada ainda.",
     detail: function (x) { return [x.tamanho, x.quantidade != null ? x.quantidade + (x.quantidade === 1 ? " unidade" : " unidades") : "", reservado(insKey("agu", x.id)) ? plural(reservado(insKey("agu", x.id)), "reservada", "reservadas") : ""].filter(Boolean).join(" · "); },
@@ -2774,11 +2855,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   var mdReg = registry({
     key: "medicos", col: "medicos", slugId: true, protectedIds: ["dr-joao-luiz-peixoto"], prefix: "md", formId: "mdform", listId: "mdlist", cntId: "cnt-md",
     accordion: true,
-    fields: [{ id: "nome", key: "nome" }, { id: "end", key: "endereco" }, { id: "maps", key: "maps" }, { id: "tel", key: "telefone" }, { id: "ig", key: "instagram" }],
+    nota: function (m) { return m.obs; },
+    fields: [{ id: "nome", key: "nome" }, { id: "obs", key: "obs" }, { id: "end", key: "endereco" }, { id: "maps", key: "maps" }, { id: "tel", key: "telefone" }, { id: "ig", key: "instagram" }],
     newLabel: "Novo médico", editLabel: "Editando", empty: "Nenhum médico cadastrado ainda.",
     rows: function (m) {
-      var vz = "—", ig = igUser(m.instagram);
-      return [["Endereço", m.endereco || vz], ["Link do Maps", m.maps ? "informado" : vz], ["Telefone", m.telefone || vz], ["Instagram", m.instagram ? (ig ? "@" + ig : m.instagram) : vz]];
+      var vz = "—";
+      return [["Endereço", m.endereco || vz], ["Telefone", m.telefone || vz]];
     },
     links: mdLinks,
     validate: function (d) {
@@ -3159,7 +3241,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function changed(k, v) { var s = JSON.stringify(v); if (sigs[k] === s) return false; sigs[k] = s; return true; }
   function render() {
     var rows = filtered();
-    if (changed("meds", [state.meds, state.ag])) renderMeds();
+    if (changed("meds", [state.meds, state.ag, todayStr()])) renderMeds();
     if (changed("ser", [state.ser, state.ag])) renderSer();
     if (changed("agu", [state.agu, state.ag])) renderAgu();
     if (changed("ins", [state.ser, state.agu, state.ag])) renderInsumos();
@@ -3448,6 +3530,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if (a.tipo === "aplicacao" && a.insumos && a.insumos.length && !a.feito) box.appendChild(el("div", "d", "Reservado: " + insResumo(a.insumos)));
     var pds = state.ped.filter(function (p) { return p.ag === a.id; }); if (pds.length) box.appendChild(el("div", "d", "Pedidos: " + pds.map(function (p) { return p.nome + (p.tem && !p.feito ? " (já tenho)" : ""); }).join(", ")));
     var fl = !a.feito && state.faltas && state.faltas[a.id]; if (fl) box.appendChild(el("div", "falta", "Falta comprar: " + fl.join(", ")));
+    var vl = !a.feito && a.tipo === "aplicacao" && a.med ? valAviso(medObj(a.med), a.data) : ""; if (vl) box.appendChild(el("div", "falta", vl));
     if (a.endereco) box.appendChild(el("div", "d", a.endereco));
     if (a.obs) box.appendChild(el("div", "d", a.obs));
     var act = el("div", "agact");
@@ -3583,7 +3666,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       if (it.grupo !== last) { box.appendChild(el("div", "ig", it.grupo)); last = it.grupo; }
       var on = state.agIns[it.k] != null, livre = Math.max(0, it.estoque - reservado(it.k, fora)), row = el("div", "insrow"), lb = el("label"), cb = document.createElement("input");
       cb.type = "checkbox"; cb.checked = on; cb.addEventListener("change", function () { if (cb.checked) state.agIns[it.k] = 1; else delete state.agIns[it.k]; renderAgIns(); agConta(); var n = box.querySelectorAll("input[type=checkbox]")[items.indexOf(it)]; if (n) n.focus(); });
-      lb.appendChild(cb); var tx = el("span", null, it.nome + (it.tam ? " (" + it.tam + ")" : "") + " "); tx.appendChild(el("span", "left", "· " + plural(livre, "livre", "livres"))); lb.appendChild(tx); row.appendChild(lb);
+      lb.appendChild(cb); var tx = el("span", null, it.nome + (it.tam ? " (" + it.tam + ")" : "") + " "); tx.appendChild(el("span", "left " + (livre > 0 ? "tem" : "zero"), "· " + plural(livre, "livre", "livres"))); lb.appendChild(tx); row.appendChild(lb);
       if (on) {
         var q = document.createElement("input"); q.type = "text"; q.inputMode = "numeric"; q.className = "qty"; q.value = String(state.agIns[it.k]); q.setAttribute("aria-label", "Quantidade por aplicação de " + it.nome);
         q.addEventListener("input", function () { var n = /^\d+$/.test(q.value.trim()) ? parseInt(q.value, 10) : NaN; state.agIns[it.k] = n >= 1 ? n : NaN; agConta(); }); row.appendChild(q);
@@ -3593,6 +3676,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   }
   function agNeed() { var l = agInsLista().filter(function (i) { return i.qtd >= 1; }); var d = calcA.dados(); return precisa(agMed(), l, d && d.ml); }
   function agConta() {
+    agVal();
     calcA.sync(); var apl = agTipo() === "aplicacao", cx = $("ag-cap"), cada = agRep(), outro = $("ag-rep").value === "outro";
     $("ag-apl").hidden = !apl; $("ag-rep-wrap").hidden = !!state.agEditing; $("ag-rep-op").hidden = $("ag-rep").value === "0"; $("ag-int-wrap").hidden = !outro;
     cx.textContent = ""; cx.hidden = true; var vezes = cada ? parseInt($("ag-vezes").value, 10) || 0 : 1, c = null;
@@ -3841,8 +3925,47 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   ["med-mg", "med-ml"].forEach(function (i) { $(i).addEventListener("input", medTela); }); $("med-via").addEventListener("change", medTela);
   $("med-unid").addEventListener("change", function () { unidMao = true; medTela(); });
   $("med-tipo").addEventListener("change", function () { if (conc({ tipo: "frasco", mg: 1, ml: 1 }) && ($("med-tipo").value === "frasco" || $("med-tipo").value === "ampola")) medSugere({ concentracao: $("med-conc").value, volume: $("med-vol").value, nome: $("med-nome").value }); medTela(); });
-  function medAbre(x) { unidMao = !!(x && x.unid); calcM.limpa(); if (x) { $("med-tipo").value = tipoDe(x); if (tipoDe(x) !== "caneta") medSugere(x); if (x.unid) $("med-unid").value = x.unid; } medTela(); if (x && x.ind) calcM.le({ mg: x.ind }); }
+  function medAbre(x) { unidMao = !!(x && x.unid); calcM.limpa(); if (x) { $("med-tipo").value = tipoDe(x); if (tipoDe(x) !== "caneta") medSugere(x); if (x.unid) $("med-unid").value = x.unid; } medTela(); if (x && x.ind) calcM.le({ mg: x.ind }); $("med-validade").value = x ? valTxt(x.validade) : ""; valTela(); }
+  /* ===== v61: validade da medicação (opcional). Só avisa, nunca impede.
+     Guarda AAAA-MM (vale até o último dia do mês, como nos rótulos) ou AAAA-MM-DD. ===== */
+  function valLe(t) { /* aceita 08/2027, 08/27, 15/08/2027 e 15/08/27; devolve "" se não for uma data */
+    var n = String(t || "").replace(/\D/g, ""), d = 0, m, a;
+    if (n.length === 6 && /^(0[1-9]|1[0-2])20\d\d$/.test(n)) { m = +n.slice(0, 2); a = +n.slice(2); }
+    else if (n.length === 4) { m = +n.slice(0, 2); a = 2000 + +n.slice(2); }
+    else if (n.length === 6 || n.length === 8) { d = +n.slice(0, 2); m = +n.slice(2, 4); a = +n.slice(4) + (n.length === 6 ? 2000 : 0); if (!d) return ""; }
+    else return "";
+    if (m < 1 || m > 12 || a < 2000 || a > 2099) return ""; if (d && new Date(a, m - 1, d).getMonth() !== m - 1) return "";
+    return a + "-" + pad(m) + (d ? "-" + pad(d) : "");
+  }
+  function valFim(v) { if (!v) return ""; if (v.length > 7) return v; var p = v.split("-"); return v + "-" + pad(new Date(+p[0], +p[1], 0).getDate()); }
+  function valTxt(v) { return !v ? "" : v.length > 7 ? fmtDate(v) : v.slice(5) + "/" + v.slice(0, 4); }
+  function vencida(m, dia) { return !!(m && m.validade && (dia || todayStr()) > valFim(m.validade)); }
+  function valLinha(m) {
+    var f = valFim(m.validade), n = Math.round((new Date(f + "T12:00") - new Date(todayStr() + "T12:00")) / 864e5);
+    return valTxt(m.validade) + (n < 0 ? " (vencida)" : n === 0 ? " (último dia hoje)" : n <= 30 ? " (vence em " + plural(n, "dia", "dias") + ")" : "");
+  }
+  function valAviso(m, dia) { return !vencida(m, dia) ? "" : vencida(m) ? "Esta medicação venceu em " + valTxt(m.validade) + "." : "Em " + fmtDate(dia) + ", esta medicação já estará vencida (validade " + valTxt(m.validade) + ")."; }
+  function updVal() {
+    var s = $("f-med").value, t = valAviso(s && s !== "__outra" ? medObj(s) : null, $("f-data").value || todayStr()), p = $("f-med-val"); p.textContent = t ? t + " É só um aviso: você pode registrar mesmo assim." : ""; p.hidden = !t;
+  }
+  function agVal() {
+    var p = $("ag-medic-val"), m = agTipo() === "aplicacao" ? medObj(agMed()) : null, ini = $("ag-data").value, cada = agRep(), vezes = cada && !state.agEditing ? Math.min(60, parseInt($("ag-vezes").value, 10) || 1) : 1, t = "";
+    if (m && m.validade) { if (!ini) t = valAviso(m); else for (var i = 0; i < vezes && !t; i++) { var d = somaDias(ini, i * cada); if (vencida(m, d)) t = i ? "A partir de " + fmtDate(d) + ", esta medicação já estará vencida (validade " + valTxt(m.validade) + ")." : valAviso(m, d); } }
+    p.textContent = t ? t + " É só um aviso: você pode agendar mesmo assim." : ""; p.hidden = !t;
+  }
+  function valTela() {
+    var t = $("med-validade").value, v = valLe(t), p = $("med-val-d"), ruim = !!t && !v, ve = v && vencida({ validade: v });
+    p.className = ve ? "aviso" : "note"; p.textContent = ruim ? "Digite mês e ano, como 08/2027, ou a data completa." : ve ? "Esta validade já passou. Você pode salvar mesmo assim." : v ? "Vale até " + fmtDate(valFim(v)) + "." : "Copie do rótulo: mês e ano, ou a data completa. Se tiver mais de uma unidade, use a validade mais próxima.";
+  }
+  $("med-validade").addEventListener("input", function (e) {
+    if (!/^delete/.test(e.inputType || "")) { var n = this.value.replace(/\D/g, "").slice(0, 8); this.value = n.length < 3 ? n : n.length <= 6 ? n.slice(0, 2) + "/" + n.slice(2) : n.slice(0, 2) + "/" + n.slice(2, 4) + "/" + n.slice(4); }
+    var n2 = this.value.replace(/\D/g, "").length; if (n2 === 6 || n2 === 8 || !n2) valTela(); else { $("med-val-d").className = "note"; $("med-val-d").textContent = "Digite mês e ano, como 08/2027, ou a data completa."; }
+  });
+  $("med-validade").addEventListener("blur", function () { var v = valLe(this.value); if (v) this.value = valTxt(v); valTela(); });
+  $("f-data").addEventListener("change", updVal);
+
   function medValida(d) {
+    if (d.validade) { var vd = valLe(d.validade); if (!vd) return "Confira a validade: mês e ano, como 08/2027, ou a data completa. Se preferir, deixe vazio."; d.validade = vd; } else delete d.validade;
     var v = d.tipo === "frasco" || d.tipo === "ampola", N = { frasco: "Frasco", ampola: "Ampola", caneta: "Caneta" };
     if (d.tipo === "?") return "Escolha a apresentação: frasco, ampola, caneta ou outra.";
     if (d.tipo === "frasco" && !(d.mg > 0 && d.ml > 0)) return "Informe o conteúdo do frasco em mg e em mL. Está no rótulo.";
@@ -3863,13 +3986,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if (D > 1 && m.tipo !== "frasco") o.push(["Doses por unidade", String(D)]);
     o.push(["Quantidade", !q ? "não controlada" : m.tipo ? uniNome(m, m.quantidade) + (m.tipo === "frasco" ? ", restam " + estTxt(m, medResta(m)) : "") + (m.usadas ? " (" + (m.tipo === "frasco" ? "o aberto já teve " + nBR(m.usadas) + " mL usados" : "a aberta já teve " + plural(m.usadas, "dose usada", "doses usadas")) + ")" : "") : String(m.quantidade) + (m.usadas ? " (a aberta já teve " + plural(m.usadas, "dose usada", "doses usadas") + ")" : "")]);
     if (rn != null) o.push(["Rende", plural(rn, "aplicação", "aplicações") + (m.tipo === "frasco" ? " de " + (m.unid === "ml" ? nBR(mlPad(m)) + " mL" : nBR(mlPad(m) * 100, 1) + " UI") : "")]);
-    if (rv) o.push(["Reservado", estTxt(m, rv)]); o.push(["Anotações", m.obs || "—"]); return o;
+    if (m.validade) o.push(["Validade", valLinha(m)]); if (rv) o.push(["Reservado", estTxt(m, rv)]); o.push(["Anotações", m.obs || "—"]); return o;
   }
   /* seringa: 100 UI = 1 mL */
   $("ser-ui").addEventListener("input", function () { var n = lerN($("ser-ui").value); if (n > 0) $("ser-ml").value = nBR(n / 100, 3); });
-  function serValida(d) {
+  function serValida(d, old) {
     if (d.ui && d.ml && Math.abs(d.ui - d.ml * 100) > .5) return "Na seringa de insulina, 100 UI são 1 mL. Então " + d.ui + " UI são " + nBR(d.ui / 100, 3) + " mL. Confira a capacidade.";
-    if (d.ui && !d.ml) d.ml = d.ui / 100; if (!d.tamanho && d.ml) d.tamanho = nBR(d.ml, 3) + " mL" + (d.ui ? ", " + d.ui + " UI" : ""); return null;
+    if (d.ui && !d.ml) d.ml = d.ui / 100; if (d.comAgulha !== "sim" || !d.agulha) delete d.agulha; if (!d.comAgulha) delete d.comAgulha;
+    /* descrição digitada nas versões antigas: fica enquanto a capacidade e a agulha não mudam; depois sai da tela, mas continua guardada */
+    var c0 = old ? capSer(old) : {}, muda = !old || !old.tamanho || Math.abs((c0.ml || 0) - (d.ml || 0)) > 1e-6 || (d.comAgulha || "") !== (old.comAgulha || "") || (d.agulha || "") !== (old.agulha || "");
+    d.tamanho = muda ? serTamAuto(d) || (old && old.tamanho) || "" : old.tamanho; if (old && old.tamanho && old.tamanho !== d.tamanho && old.tamanho !== serTamAuto(old)) d.tamanhoAntigo = old.tamanho; return null;
   }
 
   /* ---------- Em falta: o que será preciso nos próximos 15 dias ---------- */
@@ -4145,6 +4271,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       state.meds = snap.docs.map(function (x) { var o = Object.assign({}, x.data() || {}, { id: x.id }); o.nome = o.nome || x.id; return o; });
       render();
       got.m = true; tryRestore();
+      if (!vcJa && state.meds.length) { vcJa = true; setTimeout(vcAbre, 600); } vcJa = true;
     }, fail);
   });
 })();
