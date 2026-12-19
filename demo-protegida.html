@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DEMONSTRAÇÃO_v63_PROTEGIDA</title>
+<title>DEMONSTRAÇÃO_v64_PROTEGIDA</title>
 <meta name="theme-color" content="#bfe2f7">
 <meta name="claude:search" content="Demonstração do Diário de Aplicações, com dados fictícios: resumo do peso, gráfico, medidas do corpo, calendário, compromissos e registros, com seis estilos visuais à escolha na engrenagem. Nada do que se digita aqui fica guardado.">
 <style>
@@ -1181,7 +1181,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
       </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão D_v63_P</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão D_v64_P</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
@@ -1970,7 +1970,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function $(id) { return document.getElementById(id); }
   var touch = (navigator.maxTouchPoints || 0) > 0 && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   var fsa = typeof window.showSaveFilePicker === "function";
-  var handle = null, timer = null, lastBackup = null;
+  var handle = null, timer = null, lastBackup = null, perdido = false; /* perdido: o arquivo escolhido foi movido, renomeado ou apagado */
 
   function stamp() { var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
     return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()); }
@@ -1982,12 +1982,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function refresh() {
     var n = DB.contar(), alt = DB.alteracoes();
     var s;
-    if (handle) s = "Backup automático ligado. Último: " + (lastBackup ? fmt(lastBackup) : "ainda não gravado") + ".";
+    if (handle && perdido) s = "Backup automático parado." + (lastBackup ? " Último backup: " + fmt(lastBackup) + "." : "");
+    else if (handle) s = "Backup automático ligado. Último: " + (lastBackup ? fmt(lastBackup) : "ainda não gravado") + ".";
     else if (lastBackup) s = "Último backup: " + fmt(lastBackup) + (alt ? " (" + alt + " alteração(ões) depois)." : ".");
     else s = n ? "Você ainda não fez backup." : "Nenhum registro ainda.";
     $("bk-status").textContent = s;
     var old = lastBackup ? (Date.now() - new Date(lastBackup).getTime()) > 7 * 864e5 : true;
-    var precisa = !handle && n > 0 && (alt >= 5 || old);
+    var precisa = (!handle || perdido) && n > 0 && (alt >= 5 || old);
     $("bk-warn").hidden = !precisa || adiado();
     $("bk-restore-hint").hidden = n > 0 || !!lastBackup;
   }
@@ -2037,32 +2038,38 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   }
 
   /* Backup automático (Chrome/Edge no computador): regrava um arquivo escolhido a cada mudança. */
-  function gravarAuto() {
+  function botaoAuto(v) { $("bk-auto-resume").hidden = !v; $("bk-auto-resume").textContent = perdido ? "Escolher o arquivo de novo" : "Reativar backup automático"; }
+  function falhou(e) {
+    var n = e && e.name; perdido = n === "NotFoundError"; botaoAuto(true);
+    if (perdido) msg("O arquivo do backup automático não foi encontrado. Ele pode ter sido movido, renomeado ou apagado. Seus registros continuam guardados aqui. Clique em “Escolher o arquivo de novo” e mostre onde ele está agora.", true);
+    else if (n === "NotAllowedError" || n === "SecurityError") msg("O navegador precisa da sua permissão para gravar. Clique em “Reativar backup automático”.", true);
+    else msg("Não foi possível gravar o backup automático agora. O arquivo pode estar em uso. O diário tenta de novo no próximo registro, ou clique em “Reativar backup automático”.", true);
+    refresh();
+  }
+  function gravarAuto(feito) {
     if (!handle) return;
     clearTimeout(timer);
     timer = setTimeout(function () {
       criar().then(function (txt) {
-        return handle.createWritable().then(function (w) { return w.write(txt).then(function () { return w.close(); }); });
-      }).then(marcar).catch(function () {
-        $("bk-auto-resume").hidden = false;
-        msg("O backup automático precisa ser reativado (botão abaixo).", true);
-      });
-    }, 1500);
+        return handle.getFile().then(function () { return handle.createWritable(); }).then(function (w) { return w.write(txt).then(function () { return w.close(); }); });
+      }).then(function () { var volta = perdido || !$("bk-auto-resume").hidden; perdido = false; botaoAuto(false); if (feito || volta) msg(feito || "Backup automático funcionando de novo."); return marcar(); }).catch(falhou);
+    }, feito ? 0 : 1500);
   }
   function ligarAuto() {
     window.showSaveFilePicker({ suggestedName: "diario-backup.json", types: [{ description: "Backup do Diário", accept: { "application/json": [".json"] } }] })
       .then(function (h) { handle = h; return DB.meta.set("fileHandle", h); })
-      .then(function () { $("bk-auto-resume").hidden = true; $("bk-auto").textContent = "Desligar backup automático"; msg("Ligado. A cada registro, o arquivo escolhido é atualizado sozinho."); gravarAuto(); refresh(); })
+      .then(function () { perdido = false; botaoAuto(false); $("bk-auto").textContent = "Desligar backup automático"; msg("Gravando…"); gravarAuto("Ligado. A cada registro, o arquivo escolhido é atualizado sozinho. Se mudar o arquivo de pasta, escolha de novo aqui."); refresh(); })
       .catch(function (e) { if (!e || e.name !== "AbortError") msg("Não foi possível ligar o backup automático neste navegador.", true); });
   }
   function desligarAuto() {
-    handle = null; DB.meta.set("fileHandle", null);
+    handle = null; perdido = false; clearTimeout(timer); DB.meta.set("fileHandle", null);
     $("bk-auto").textContent = "Ligar backup automático"; $("bk-auto-resume").hidden = true; msg("Backup automático desligado."); refresh();
   }
   function reativar() {
+    if (perdido) return ligarAuto();
     handle.requestPermission({ mode: "readwrite" }).then(function (p) {
-      if (p === "granted") { $("bk-auto-resume").hidden = true; msg("Reativado."); gravarAuto(); }
-    }).catch(function () {});
+      if (p === "granted") { msg("Gravando…"); gravarAuto("Reativado. Backup gravado."); } else msg("Sem a permissão, o backup automático fica parado.", true);
+    }).catch(falhou);
   }
 
   function init() {
@@ -2082,7 +2089,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       lastBackup = v[0];
       if (v[1] && fsa && !touch) {
         handle = v[1]; $("bk-auto").textContent = "Desligar backup automático";
-        return handle.queryPermission({ mode: "readwrite" }).then(function (p) { if (p !== "granted") $("bk-auto-resume").hidden = false; });
+        return handle.queryPermission({ mode: "readwrite" }).then(function (p) { if (p !== "granted") return botaoAuto(true); return handle.getFile().then(function () {}, function (e) { if (e && e.name === "NotFoundError") falhou(e); }); });
       }
     }).catch(function () {}).then(refresh);
     DB.onChange(function () { refresh(); gravarAuto(); if (!$("bk-share").hidden) preparar(); });
