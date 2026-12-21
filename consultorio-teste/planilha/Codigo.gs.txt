@@ -1,0 +1,92 @@
+/**
+ * Planilha do consultório — Diário de Aplicações
+ * Recebe os registros que os computadores do consultório enviam e anota nas abas.
+ * Só aceita registros assinados por pessoas convidadas pelo administrador.
+ * Ninguém nos computadores do consultório precisa de acesso a esta conta do Google.
+ *
+ * Como instalar: veja o arquivo LEIA-ME.txt.
+ */
+var ADMIN_PUB = "BDliI2qvPoIfrObeuNZMG844iSUov3BRYHWT0DCclfD5vK0c4atQR5K8H0LFYZ7-FIM1jI5VRPps8J_9MjZVG5U";   // chave pública do administrador (vem pronta)
+var LIMITE_PADRAO = 60;            // dias a mais acima disto aparecem como "acima do padrão"
+
+var ABAS = {
+  prazos: ["Registrado em", "Tipo", "Quem", "Função", "Paciente", "Prontuário", "Data do atendimento", "Retorno", "Dias a mais", "Pode registrar até", "Dias liberados", "Acima do padrão", "ID"],
+  atend: ["Registrado em", "Data", "Quem", "Função", "Médico responsável", "Medicação", "Dose", "Via", "Situação", "Bloco", "ID"],
+  listas: ["Tipo", "Nome", "Quem", "Quando"],
+  revog: ["ID do acesso", "Nome", "Revogado em"]
+};
+var NOMES = { prazos: "Prazos", atend: "Atendimentos", listas: "Listas", revog: "Acessos revogados", resumo: "Resumo", graf: "Gráficos" };
+
+function doGet(e) {
+  try {
+    var l = { ok: true, medico: [], med: [] };
+    var sh = aba_("listas"), v = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues() : [];
+    v.forEach(function (r) { if (r[0] === "Médico") l.medico.push(r[1]); if (r[0] === "Medicação") l.med.push(r[1]); });
+    return json_(l);
+  } catch (err) { return json_({ ok: false, erro: String(err) }); }
+}
+
+function doPost(e) {
+  var trava = LockService.getScriptLock(); trava.waitLock(20000);
+  try {
+    var o = JSON.parse(e.postData.contents);
+    if (!NOBLE_P256.verify(o.a, o.c, ADMIN_PUB)) return json_({ ok: false, erro: "credencial não é deste consultório" });
+    var cred = JSON.parse(o.c);
+    if (!NOBLE_P256.verify(o.s, o.d, cred.k)) return json_({ ok: false, erro: "assinatura inválida" });
+    if (revogado_(cred.i)) return json_({ ok: false, erro: "acesso revogado" });
+    var d = JSON.parse(o.d);
+    if (jaTem_(d.id)) return json_({ ok: true, repetido: true });
+    var quando = new Date(), papel = cred.f === "adm" ? "Administrador" : cred.f === "med" ? "Médico" : "Funcionário";
+    if (d.t === "lista") {
+      aba_("listas").appendRow([d.lista === "medico" ? "Médico" : "Medicação", d.nome, cred.n, quando]);
+    } else if (d.t === "revogar") {
+      if (cred.f !== "adm") return json_({ ok: false, erro: "só o administrador revoga" });
+      aba_("revog").appendRow([d.alvo, d.nome, quando]);
+    } else if (d.t === "at" || d.t === "pr" || d.t === "del") {
+      var tipo = d.t === "at" ? "Atendimento" : d.t === "pr" ? "Prorrogação" : "Exclusão de atendimento";
+      var liberados = d.ate ? Math.round((dia_(d.ate) - dia_(d.dt)) / 864e5) : "";
+      aba_("prazos").appendRow([quando, tipo, cred.n, papel, d.p.n, d.p.r || "", d.t === "pr" ? "" : data_(d.dt), d.ret ? data_(d.ret) : "", d.t === "del" ? "" : d.mais, d.ate ? data_(d.ate) : "", liberados, d.mais > LIMITE_PADRAO ? "SIM" : "", d.id]);
+      if (d.t === "at" || d.t === "del") marca_(o.b, d.t === "at" ? "substituído" : "excluído");
+      if (d.t === "at") (d.ap || []).forEach(function (a) { aba_("atend").appendRow([quando, data_(d.dt), cred.n, papel, d.med || "", a.n, a.dose || "", a.via || "", "ativo", o.b || "", d.id]); });
+    } else return json_({ ok: false, erro: "tipo desconhecido" });
+    return json_({ ok: true });
+  } catch (err) { return json_({ ok: false, erro: String(err) }); }
+  finally { trava.releaseLock(); }
+}
+
+/* Rode esta função uma vez (menu Executar) para criar as abas, as contas e os gráficos. */
+function configurar() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  Object.keys(ABAS).forEach(function (k) { var sh = aba_(k); sh.getRange(1, 1, 1, ABAS[k].length).setValues([ABAS[k]]).setFontWeight("bold").setBackground("#d9eef0"); sh.setFrozenRows(1); });
+  aba_("prazos").hideColumns(13); aba_("atend").hideColumns(10, 2);
+  var r = ss.getSheetByName(NOMES.resumo) || ss.insertSheet(NOMES.resumo); r.clear();
+  r.getRange("A1").setValue("Atendimentos e prazos por pessoa").setFontWeight("bold");
+  r.getRange("A2").setFormula('=QUERY(Prazos!A:L,"select C, count(B), avg(I), max(I), count(L) where B is not null group by C label count(B) \'Registros\', avg(I) \'Média de dias a mais\', max(I) \'Maior prazo extra\', count(L) \'Acima do padrão\'",1)');
+  r.getRange("G1").setValue("Medicações mais aplicadas").setFontWeight("bold");
+  r.getRange("G2").setFormula('=QUERY(Atendimentos!A:I,"select F, count(F) where I = \'ativo\' group by F order by count(F) desc label count(F) \'Aplicações\'",1)');
+  r.getRange("J1").setValue("Aplicações por pessoa").setFontWeight("bold");
+  r.getRange("J2").setFormula('=QUERY(Atendimentos!A:I,"select C, count(F) where I = \'ativo\' group by C label count(F) \'Aplicações\'",1)');
+  r.getRange("M1").setValue("Atendimentos por mês e pessoa").setFontWeight("bold");
+  r.getRange("M2").setFormula('=QUERY({ARRAYFORMULA(IF(Prazos!A2:A="","",TEXT(Prazos!A2:A,"yyyy-mm"))),Prazos!C2:C,Prazos!B2:B},"select Col1, count(Col3) where Col3 = \'Atendimento\' group by Col1 pivot Col2",0)');
+  var g = ss.getSheetByName(NOMES.graf) || ss.insertSheet(NOMES.graf); g.getCharts().forEach(function (c) { g.removeChart(c); });
+  function graf(tipo, faixas, titulo, lin, col) { var b = g.newChart().setChartType(tipo); faixas.forEach(function (f) { b.addRange(r.getRange(f)); }); g.insertChart(b.setPosition(lin, col, 0, 0).setOption("title", titulo).setOption("width", 560).setOption("height", 320).build()); }
+  graf(Charts.ChartType.BAR, ["A2:B30"], "Registros por pessoa", 1, 1);
+  graf(Charts.ChartType.BAR, ["A2:A30", "C2:C30"], "Média de dias a mais por pessoa", 1, 8);
+  graf(Charts.ChartType.PIE, ["G2:H30"], "Medicações mais aplicadas", 18, 1);
+  graf(Charts.ChartType.COLUMN, ["J2:K30"], "Aplicações por pessoa", 18, 8);
+  graf(Charts.ChartType.LINE, ["M2:R40"], "Atendimentos por mês (comparação entre pessoas)", 35, 1);
+  var p = ss.getSheetByName("Página1") || ss.getSheetByName("Sheet1"); if (p && ss.getSheets().length > 1) ss.deleteSheet(p);
+  SpreadsheetApp.flush();
+}
+
+function aba_(k) { var ss = SpreadsheetApp.getActiveSpreadsheet(), n = NOMES[k], sh = ss.getSheetByName(n); if (!sh) { sh = ss.insertSheet(n); if (ABAS[k]) sh.appendRow(ABAS[k]); } return sh; }
+function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function dia_(s) { var p = String(s).split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2], 12); }
+function data_(s) { var p = String(s).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function jaTem_(id) { if (!id) return false; return ["prazos", "atend", "listas"].some(function (k) { var sh = aba_(k); return !!sh.createTextFinder(id).matchEntireCell(true).findNext(); }); }
+function revogado_(id) { var sh = aba_("revog"); return !!sh.createTextFinder(id).matchEntireCell(true).findNext(); }
+function marca_(bloco, sit) {
+  if (!bloco) return; var sh = aba_("atend"), n = sh.getLastRow(); if (n < 2) return;
+  var v = sh.getRange(2, 9, n - 1, 2).getValues();
+  v.forEach(function (r, i) { if (r[1] === bloco && r[0] === "ativo") sh.getRange(i + 2, 9).setValue(sit); });
+}
