@@ -1,0 +1,33 @@
+PLANILHA DO CONSULTÓRIO — como instalar (uma vez só, uns 10 minutos)
+Versão C_v2 (teste)
+
+Faça tudo logado na conta diariodeaplicacoes@gmail.com, num computador ou no iPad pelo navegador.
+
+1. Abra https://sheets.new  (cria uma planilha nova). Dê o nome: Consultório - Diário de Aplicações.
+2. Menu Extensões > Apps Script. Abre uma aba nova com um arquivo chamado Código.gs.
+3. Apague tudo o que estiver em Código.gs e cole o conteúdo do arquivo Codigo.gs.
+4. Clique no "+" ao lado de "Arquivos" > Script. Dê o nome Assinatura e cole o conteúdo de Assinatura.gs.
+5. Clique no disquete (Salvar).
+6. No alto, escolha a função "configurar" e clique em Executar.
+   O Google pede autorização: Revisar permissões > escolha a conta > Avançado > Acessar (não seguro) > Permitir.
+   (Aparece "não seguro" porque o script é seu e não passou por verificação do Google. É normal.)
+   Volte à planilha: as abas Prazos, Atendimentos, Listas, Acessos revogados, Resumo e Gráficos foram criadas.
+7. No Apps Script: Implantar > Nova implantação > engrenagem > App da Web.
+   Executar como: Eu (diariodeaplicacoes@gmail.com)
+   Quem pode acessar: Qualquer pessoa
+   Implantar. Copie o endereço que termina em /exec.
+8. Na página do consultório, entre como Administrador > Administração > Planilha do responsável,
+   cole o endereço e toque em "Salvar e testar". Os convites gerados depois disso já levam o endereço.
+9. Compartilhe a planilha com o médico responsável como LEITOR (Compartilhar > e-mail dele > Leitor).
+
+Segurança
+- Os computadores dos funcionários NÃO precisam entrar nesta conta do Google. Eles só enviam registros
+  para o endereço /exec, e a planilha só aceita registros assinados por pessoas convidadas pelo administrador.
+- A aba Atendimentos não tem o nome do paciente (só medicação, dose e via). O nome fica só em Prazos,
+  para conferir quem deu quantos dias a quem.
+- Para bloquear alguém na planilha na hora: Administração > Revogar (vai sozinho) ou escreva o ID na aba
+  "Acessos revogados".
+
+Se algo der errado no passo 8 ("não consegui falar com a planilha"):
+- confira se a implantação está como "Qualquer pessoa";
+- se mudou o código, faça Implantar > Gerenciar implantações > lápis > Versão: Nova versão > Implantar.
