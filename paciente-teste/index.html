@@ -908,6 +908,11 @@ html.dc-bloq body{overflow:hidden}
 /* período encerrado: estoque oculto */
 html.dc-vencido #card-falta,html.dc-vencido section[aria-labelledby="h-meds"],html.dc-vencido section[aria-labelledby="h-ins"],html.dc-vencido #f-med-l .resta{display:none!important}
 html.dc-vencido .dc-card{border:2px solid #e0a39d}
+.dc-hcab{background:color-mix(in srgb,var(--accent,#0f7c82) 12%,transparent);border-radius:14px;padding:10px 14px;margin:0 0 12px}.dc-hn{font-weight:800;font-size:1.1rem;margin:0!important}.dc-hp{margin:2px 0 0!important}
+.dc-hit{border-top:1px solid color-mix(in srgb,currentColor 15%,transparent);padding:10px 2px}.dc-hd{font-weight:800;margin:0 0 4px!important}.dc-hit ul{margin:0;padding-left:18px}.dc-hit li{margin:2px 0;line-height:1.4}
+.dc-inicio{display:block;width:100%;text-align:left;margin:12px 0;padding:12px 16px;border-radius:16px;border:1.5px solid #e0b24d;background:#fff6dc;color:#4a3500;font:inherit;font-weight:700}.dc-inicio.dc-v{border-color:#e0a39d;background:#fff1ef;color:#7a1d15}
+.nav{grid-template-columns:1fr 1fr 58px 1fr 1fr 1fr!important}.nav button{font-size:.7rem!important;padding:4px 0!important}
+@media(min-width:900px){.nav{width:600px!important}}
 </style>
 </head>
 <body>
@@ -966,6 +971,7 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
 <section class="card" id="card-med" aria-labelledby="h-med">
 <div class="comphead"><h2 id="h-med">Medidas do corpo</h2><button type="button" class="corbtn" id="med-cor" aria-label="Cores das roupas" title="Cores das roupas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.2 4.8 11l2.2-.8V20.500h10V10.200l2.200.8L21 6.200 15.500 3.500C14.800 5.300 13.600 6 12 6S9.200 5.300 8.500 3.500Z"/></svg></button><button type="button" class="addbtn inline" id="med-novo">＋ Registrar medidas</button></div>
 <div class="medgrid"><div class="mapa" id="med-mapa"></div><div class="medlado"><p class="note" id="med-dica"></p><div id="med-razao"></div></div></div>
+<div class="mhbar"><button type="button" id="med-hist" class="mhbtn">Histórico de Medidas</button></div>
 </section>
 
 </div>
@@ -1008,6 +1014,7 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
         <div id="plist" hidden></div>
       </section>
 </div>
+<div class="view" id="v-consultorio"><div id="dc-lugar"></div></div>
 <div class="view" id="v-cadastros">
 <section class="card" id="backup-card" aria-labelledby="h-bk">
     <button type="button" class="bkhead" id="bk-toggle" aria-expanded="false" aria-controls="bk-body">
@@ -1205,13 +1212,14 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
       </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão C_v1 TESTE · consultório (base O_v64)</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão C_v2 TESTE · consultório (base O_v65)</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
 <button type="button" data-ir="agenda" data-ic="cal"><span>Agenda</span></button>
 <button type="button" class="plus" id="plus" data-ic="plus" aria-label="Novo registro" aria-expanded="false" aria-controls="pmenu"></button>
 <button type="button" data-ir="registros" data-ic="list"><span>Registros</span></button>
+<button type="button" data-ir="consultorio" data-ic="qr"><span>Consultório</span></button>
 <button type="button" data-ir="cadastros" data-ic="more"><span>Cadastros</span></button>
 </nav>
 <div class="pmenu" id="pmenu" role="group" aria-label="Novo registro" hidden>
@@ -1385,6 +1393,15 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
 <div class="sheet" id="m-tab" role="dialog" aria-modal="true" aria-labelledby="mt-tit" tabindex="-1" hidden>
 <div class="sheet-h"><h2 id="mt-tit"></h2><button type="button" data-mx aria-label="Fechar" data-ic="x"></button></div>
 <div id="mt-corpo"></div>
+</div>
+<div class="sheet" id="m-hist" role="dialog" aria-modal="true" aria-labelledby="mh-tit" tabindex="-1" hidden>
+<div class="sheet-h"><h2 id="mh-tit">Histórico de Medidas</h2><button type="button" data-mx aria-label="Fechar" data-ic="x"></button></div>
+<div id="mh-corpo"></div>
+<button type="button" class="primary larga" id="mh-pdf">Exportar histórico de medidas (PDF)</button>
+</div>
+<div class="sheet" id="m-ix" role="dialog" aria-modal="true" aria-labelledby="mi-tit" tabindex="-1" hidden>
+<div class="sheet-h"><h2 id="mi-tit"></h2><button type="button" data-mx aria-label="Fechar" data-ic="x"></button></div>
+<div id="mi-corpo"></div>
 </div>
 <div class="sheet" id="m-cor" role="dialog" aria-modal="true" aria-labelledby="mc-tit" tabindex="-1" hidden>
 <div class="sheet-h"><h2 id="mc-tit">Cores das roupas</h2><button type="button" data-mx aria-label="Fechar" data-ic="x"></button></div>
@@ -4434,7 +4451,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     nasc.addEventListener("input", function (e) {
       avisoN.textContent = ""; if (!/^delete/.test(e.inputType || "")) { var n = nasc.value.replace(/\D/g, "").slice(0, 8); nasc.value = n.slice(0, 2) + (n.length >= 2 ? "/" : "") + n.slice(2, 4) + (n.length >= 4 ? "/" : "") + n.slice(4); }
       if (nasc.value.length === 10) salvaN(true); }); nasc.addEventListener("blur", function () { salvaN(true); });
-    topo.appendChild(ln); topo.appendChild(nasc); topo.appendChild(avisoN);
+    var nw = el("span", "dtw"), nb = el("button", "dtc"); nb.type = "button"; nb.setAttribute("aria-label", "Escolher a data de nascimento no calendário"); nb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+    nb.addEventListener("click", function () { var d = new Date(), hj = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); Calendario.abrir({ valor: nascISO(nasc.value.trim()), min: "1900-01-01", max: hj, titulo: "Data de Nascimento", ano: true, ok: function (v) { nasc.value = nascBR(v); salvaN(true); nasc.focus(); } }); });
+    nw.appendChild(nasc); nw.appendChild(nb); topo.appendChild(ln); topo.appendChild(nw); topo.appendChild(avisoN);
     topo.appendChild(lb); topo.appendChild(inp); topo.appendChild(aviso); topo.appendChild(titulo("Sexo"));
     g.setAttribute("role", "radiogroup"); g.setAttribute("aria-label", "Sexo");
     [["feminino", "Feminino"], ["masculino", "Masculino"]].forEach(function (o) {
@@ -4795,6 +4814,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   var T = document.documentElement.getAttribute("data-v"), $ = function (i) { return document.getElementById(i); };
   var P = { pes: [], rec: [], ag: [] }, carregou = {};
   var IC = {
+    qr: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
     peso: '<path d="M5 20h14a1 1 0 0 0 1-1.1L18.600 6.900A1 1 0 0 0 17.600 6H6.400a1 1 0 0 0-1 .9L4 18.900A1 1 0 0 0 5 20z"/><path d="M8.500 12a3.600 3.600 0 0 1 7 0z"/><path d="M12 12l1.300-2"/>',
     rec: '<path d="M17 3l4 4M19 5l-3 3M14 6l4 4-8.500 8.500H5.500v-4z"/><path d="M5.500 18.500L3 21M11 9l2 2M8.500 11.500l2 2"/>',
     ag: '<rect x="3.500" y="5" width="17" height="15.500" rx="3.500"/><path d="M3.500 10h17M8 3v4M16 3v4M12 13v4.500M9.750 15.250h4.500"/>',
@@ -4935,7 +4955,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   Array.prototype.forEach.call(document.querySelectorAll("[data-novo]"), function (b) { b.addEventListener("click", function () { abrir(b.dataset.novo); }); });
 
   /* ---------- telas ---------- */
-  var VS = ["inicio", "agenda", "registros", "cadastros"], rola = T === "B", atual = "inicio";
+  var VS = ["inicio", "agenda", "registros", "consultorio", "cadastros"], rola = T === "B", atual = "inicio";
   function marca(v) { atual = v; Array.prototype.forEach.call(nav.querySelectorAll("[data-ir]"), function (b) { b.setAttribute("aria-current", String(b.dataset.ir === v)); }); }
   function ir(v, alvo) {
     fecharMenu(); marca(v);
@@ -5381,7 +5401,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   /* classificação da relação cintura-quadril por sexo e idade: limites de baixo, moderado e alto */
   var RCQ = { m: [[20, .83, .88, .94], [30, .84, .91, .96], [40, .88, .95, 1.00], [50, .90, .96, 1.02], [60, .91, .98, 1.03]], f: [[20, .71, .77, .82], [30, .72, .78, .84], [40, .73, .79, .87], [50, .74, .81, .88], [60, .76, .83, .90]] };
   function rcq() {
-    var T = "Relação cintura-quadril (RCQ)", id = "ix-rcq", r = regs.filter(function (x) { return typeof x.cintura === "number" && typeof x.quadril === "number"; }).pop();
+    var T = "Relação Cintura-Quadril (RCQ)", id = "ix-rcq", r = regs.filter(function (x) { return typeof x.cintura === "number" && typeof x.quadril === "number"; }).pop();
     if (!r) { var c = serie("cintura").pop(), q = serie("quadril").pop(); if (!c && !q) return null; return quadro(id, null, T, "Meça a cintura e o quadril no mesmo dia para ver este cálculo.", null, ["Registrar medidas", function () { novo(null, c ? "mi-quadril" : "mi-cintura"); }]); }
     var v = Math.round(r.cintura / r.quadril * 100) / 100, sexo = window.DiarioSexo.get(), id2 = PF.idade();
     if (!sexo) return quadro(id, dois(v), T, "Informe o sexo para ver a classificação.", null, ["Informar sexo", PF.pedirSexo]);
@@ -5392,7 +5412,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   }
   function indices(e) {
     var z = $("med-razao"), c = serie("cintura"); z.textContent = "";
-    if (c.length) z.appendChild(altura ? quadro("ix-rca", dois(c[c.length - 1].cintura / altura), "Cintura dividida pela altura", "Para adultos, a referência geral é ficar abaixo de 0,50. Converse com seu médico sobre o seu valor.") : quadro("ix-rca", null, "Cintura dividida pela altura", "Informe sua altura para ver este cálculo.", null, ["Informar altura", PF.pedirAltura]));
+    if (c.length) z.appendChild(altura ? quadro("ix-rca", dois(c[c.length - 1].cintura / altura), "Relação Cintura-Altura", "Para adultos, a referência geral é ficar abaixo de 0,50. Converse com seu médico sobre o seu valor.") : quadro("ix-rca", null, "Relação Cintura-Altura", "Informe sua altura para ver este cálculo.", null, ["Informar altura", PF.pedirAltura]));
     if (e) {
       var T = "IMC", jovem = PF.idade() != null && PF.idade() < 20, medir = ["Medir cintura", function () { novo(null, "mi-cintura"); }];
       if (e.imc == null) z.appendChild(quadro("ix-imc", null, T, "Informe sua altura para ver este cálculo.", null, ["Informar altura", PF.pedirAltura]));
@@ -5404,7 +5424,122 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
     }
     var r = rcq(); if (r) z.appendChild(r);
+    ligaIx(z);
   }
+
+  /* ---------- v65: o que significa cada índice, histórico de medidas e exportação em PDF ---------- */
+  var FONTES_IX = '<p class="ixf">Fontes: Organização Mundial da Saúde (classificação do IMC; relatório sobre circunferência da cintura e relação cintura-quadril, 2008) e NICE, Reino Unido (diretriz NG246 sobre a relação cintura-altura, 2022).<br><i>Texto em revisão pelo médico responsável.</i></p>';
+  var MEDICO_IX = '<p class="ixdoc"><b>Converse com seu médico.</b> Este número é um sinal de alerta, não um diagnóstico. Leve o resultado à próxima consulta: só o seu médico pode dizer o que ele significa para você, pedir os exames certos e orientar o que fazer.</p>';
+  function faixasIx(l, k) {
+    return '<ul class="ixfx">' + l.map(function (x, i) { return '<li class="' + (i === k ? "aqui" : "") + '"><span class="ixc" style="background:' + x[2] + '"></span><b>' + x[0] + "</b> " + x[1] + (i === k ? ' <em>← você está aqui</em>' : "") + "</li>"; }).join("") + "</ul>";
+  }
+  function ultRca() { var c = serie("cintura").pop(); return c && altura ? Math.round(c.cintura / altura * 100) / 100 : null; }
+  function ultRcq() { var r = regs.filter(function (x) { return typeof x.cintura === "number" && typeof x.quadril === "number"; }).pop(); return r ? Math.round(r.cintura / r.quadril * 100) / 100 : null; }
+  function infoIx(id) {
+    var t = "", s = "", e = FG.agora();
+    if (id === "ix-imc") {
+      var v = e && e.imc != null ? e.imc : null, F = [["Abaixo de 18,5:", "baixo peso", "#4f8fd8"], ["18,5 a 24,9:", "peso adequado", "#1f9d4d"], ["25 a 29,9:", "sobrepeso", "#ffd21f"], ["30 a 34,9:", "obesidade grau 1", "#f2762e"], ["35 a 39,9:", "obesidade grau 2", "#d3202f"], ["40 ou mais:", "obesidade grau 3", "#8e1020"]];
+      var k = v == null ? -1 : v < 18.5 ? 0 : v < 25 ? 1 : v < 30 ? 2 : v < 35 ? 3 : v < 40 ? 4 : 5;
+      t = "IMC: Índice de Massa Corporal";
+      s = (v != null ? '<p class="ixv">Seu IMC: <b>' + v.toLocaleString("pt-BR", { minimumFractionDigits: 1 }) + "</b></p>" : "") +
+        "<p><b>O que é.</b> O peso (em kg) dividido pela altura (em metros) ao quadrado. É a conta mais usada no mundo para saber se o peso está proporcional à altura.</p>" +
+        "<p><b>Faixas para adultos (OMS):</b></p>" + faixasIx(F, k) +
+        "<p><b>Por que importa.</b> Quanto mais o IMC passa da faixa adequada, maior o risco de diabetes tipo 2, pressão alta, doenças do coração, AVC, apneia do sono, problemas nas articulações e alguns tipos de câncer. Abaixo da faixa, pode indicar falta de nutrientes ou outra doença.</p>" +
+        "<p><b>Atenção.</b> O IMC não separa músculo de gordura e não mostra onde a gordura está. Por isso o diário mostra também as relações com a cintura. Antes dos 20 anos e a partir dos 60, a avaliação usa outros critérios.</p>";
+    } else if (id === "ix-rca") {
+      var r = ultRca(), F2 = [["Abaixo de 0,40:", "cintura bem fina para a altura; vale comentar com o médico", "#4f8fd8"], ["0,40 a 0,49:", "saudável, sem aumento de risco", "#1f9d4d"], ["0,50 a 0,59:", "gordura na barriga aumentada: risco à saúde aumentado", "#ffd21f"], ["0,60 ou mais:", "gordura na barriga alta: risco ainda maior", "#d3202f"]];
+      var k2 = r == null ? -1 : r < .4 ? 0 : r < .5 ? 1 : r < .6 ? 2 : 3;
+      t = "Relação Cintura-Altura";
+      s = (r != null ? '<p class="ixv">Sua relação: <b>' + dois(r) + "</b></p>" : "<p>Registre a cintura e informe a altura para ver o seu valor.</p>") +
+        "<p><b>O que é.</b> A medida da cintura dividida pela altura. Mostra quanta gordura se acumula na barriga, a chamada gordura central, que é a que mais faz mal.</p>" +
+        "<p><b>A regra simples:</b> manter a cintura menor que a metade da altura (relação abaixo de 0,50).</p>" + faixasIx(F2, k2) +
+        "<p><b>Por que importa.</b> A gordura de dentro da barriga envolve órgãos como fígado e intestino e está ligada a diabetes tipo 2, colesterol alto, pressão alta, infarto e AVC, mesmo em quem tem o IMC normal.</p>" +
+        "<p><b>Atenção.</b> Estas faixas valem para adultos com IMC abaixo de 35, homens e mulheres.</p>";
+    } else {
+      var q = ultRcq(), sexo = window.DiarioSexo && window.DiarioSexo.get(), lim = sexo ? (sx() === "m" ? .90 : .85) : null;
+      var F3 = [["Homens: abaixo de 0,90 · Mulheres: abaixo de 0,85", "", "#1f9d4d"], ["Homens: 0,90 ou mais · Mulheres: 0,85 ou mais", "risco bem maior de complicações metabólicas", "#d3202f"]];
+      var k3 = q == null || lim == null ? -1 : q < lim ? 0 : 1;
+      t = "Relação Cintura-Quadril";
+      s = (q != null ? '<p class="ixv">Sua relação: <b>' + dois(q) + "</b></p>" : "<p>Meça a cintura e o quadril no mesmo dia para ver o seu valor.</p>") +
+        "<p><b>O que é.</b> A cintura dividida pelo quadril. Mostra se a gordura se concentra mais na barriga (formato de “maçã”) ou no quadril (formato de “pera”). Na barriga, ela faz mais mal.</p>" +
+        "<p><b>Referência da OMS:</b></p>" + faixasIx(F3, k3) +
+        "<p><b>Por que importa.</b> Relação alta indica gordura acumulada na barriga e está ligada a diabetes tipo 2, alterações do colesterol, pressão alta e doenças do coração.</p>" +
+        "<p><b>Atenção.</b> Se cintura e quadril aumentam juntos, a relação pode ficar igual mesmo com ganho de gordura. Por isso vale acompanhar também a cintura e a Relação Cintura-Altura. O quadro do diário usa uma tabela por sexo e idade, um pouco mais detalhada.</p>";
+    }
+    $("mi-tit").textContent = t; $("mi-corpo").innerHTML = s + MEDICO_IX + FONTES_IX; abre("m-ix");
+  }
+  function ligaIx(z) {
+    Array.prototype.forEach.call(z.querySelectorAll(".razao[id^=ix-]"), function (q) {
+      q.tabIndex = 0; q.classList.add("ixq"); q.appendChild(h("span", "rmais", "O que significa? ›"));
+      q.setAttribute("aria-label", (q.querySelector("strong") ? q.querySelector("strong").textContent : "Índice") + ". Toque para saber o que significa");
+      q.addEventListener("click", function () { infoIx(q.id); });
+      q.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target === q) { e.preventDefault(); infoIx(q.id); } });
+    });
+  }
+  /* histórico: uma linha por medida, uma coluna por data (mais nova primeiro) */
+  function dadosHist() {
+    var datas = [], por = {}; regs.forEach(function (r) { if (!por[r.data]) { datas.push(r.data); por[r.data] = r; } });
+    datas.sort().reverse();
+    var lin = [];
+    R.forEach(function (r) { if (serie(r[0]).length) lin.push([r[1], function (d) { var x = por[d]; return x && typeof x[r[0]] === "number" ? cm(x[r[0]]) + " cm" : ""; }]); });
+    if (altura && serie("cintura").length) lin.push(["Relação Cintura-Altura", function (d) { var x = por[d]; return x && typeof x.cintura === "number" ? dois(x.cintura / altura) : ""; }]);
+    if (regs.some(function (x) { return typeof x.cintura === "number" && typeof x.quadril === "number"; })) lin.push(["Relação Cintura-Quadril", function (d) { var x = por[d]; return x && typeof x.cintura === "number" && typeof x.quadril === "number" ? dois(x.cintura / x.quadril) : ""; }]);
+    return { datas: datas, lin: lin };
+  }
+  function historicoMed() {
+    var c = $("mh-corpo"), o = dadosHist(); c.textContent = "";
+    if (!o.datas.length) { c.appendChild(h("p", "", "Ainda não há medidas registradas.")); $("mh-pdf").hidden = true; abre("m-hist"); return; }
+    $("mh-pdf").hidden = false;
+    var w = h("div", "mhwrap"), t = h("table", "mhtab"), hd = h("tr"), th0 = h("th", "", "Medida"); th0.scope = "col"; hd.appendChild(th0);
+    o.datas.forEach(function (d) { var th = h("th", "", fd(d)); th.scope = "col"; hd.appendChild(th); });
+    t.appendChild(h("thead", "", hd)); var tb = h("tbody");
+    o.lin.forEach(function (l) { var tr = h("tr"), th = h("th", "", l[0]); th.scope = "row"; tr.appendChild(th); o.datas.forEach(function (d) { tr.appendChild(h("td", "", l[1](d) || "—")); }); tb.appendChild(tr); });
+    t.appendChild(tb); w.appendChild(t); c.appendChild(w);
+    c.appendChild(h("p", "note", o.datas.length > 2 ? "Arraste a tabela para o lado para ver as datas mais antigas." : "Medidas em centímetros. As relações não têm unidade."));
+    abre("m-hist");
+  }
+  function pdfMed() {
+    var J = window.jspdf && window.jspdf.jsPDF, b = $("mh-pdf"), aviso = function (t) { if (window.DiarioToast) window.DiarioToast(t); else alert(t); };
+    if (!J) return aviso("Não foi possível gerar o PDF neste aparelho.");
+    var o = dadosHist(); if (!o.datas.length) return;
+    b.disabled = true;
+    try {
+      var doc = new J({ unit: "pt", format: "a4" }), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 40, c0 = 150, N = 6, cw = (W - 2 * M - c0) / N, ag = new Date();
+      var info = []; if (altura) info.push("Altura: " + (altura / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2 }) + " m"); var sxx = window.DiarioSexo && window.DiarioSexo.get(); if (sxx) info.push("Sexo: " + (sx() === "m" ? "masculino" : "feminino")); if (PF.idade() != null) info.push("Idade: " + PF.idade() + " anos");
+      for (var p = 0; p < o.datas.length; p += N) {
+        if (p) doc.addPage();
+        var ds = o.datas.slice(p, p + N), y = M + 10; cw = (W - 2 * M - c0) / Math.max(ds.length, 4);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.setTextColor(15, 60, 66); doc.text("Histórico de Medidas", M, y);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(90, 105, 110);
+        y += 18; doc.text("Diário de Aplicações · gerado em " + pad(ag.getDate()) + "/" + pad(ag.getMonth() + 1) + "/" + ag.getFullYear() + " às " + pad(ag.getHours()) + ":" + pad(ag.getMinutes()), M, y);
+        if (info.length) { y += 14; doc.text(info.join("   ·   "), M, y); }
+        if (o.datas.length > N) { y += 14; doc.text("Página " + (p / N + 1) + " de " + Math.ceil(o.datas.length / N) + " (datas da mais recente para a mais antiga)", M, y); }
+        y += 22; var rh = 24;
+        doc.setFillColor(15, 124, 130); doc.rect(M, y, W - 2 * M, rh, "F"); doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(10.5);
+        doc.text("Medida", M + 8, y + 16); ds.forEach(function (d, i) { doc.text(fd(d), M + c0 + cw * i + cw / 2, y + 16, { align: "center" }); });
+        y += rh; doc.setFontSize(10.5);
+        o.lin.forEach(function (l, li) {
+          if (li % 2) { doc.setFillColor(238, 245, 245); doc.rect(M, y, W - 2 * M, rh, "F"); }
+          doc.setTextColor(20, 48, 58); doc.setFont("helvetica", "bold"); doc.text(l[0], M + 8, y + 16); doc.setFont("helvetica", "normal");
+          ds.forEach(function (d, i) { doc.text(l[1](d) || "-", M + c0 + cw * i + cw / 2, y + 16, { align: "center" }); }); y += rh;
+        });
+        doc.setDrawColor(190, 210, 212); doc.rect(M, y - rh * (o.lin.length + 1), W - 2 * M, rh * (o.lin.length + 1));
+        doc.setFontSize(9); doc.setTextColor(110, 120, 125);
+        doc.text("Medidas em centímetros. As relações não têm unidade. Referências: Relação Cintura-Altura abaixo de 0,50 (NICE);", M, H - 44);
+        doc.text("Relação Cintura-Quadril abaixo de 0,90 em homens e 0,85 em mulheres (OMS). Leve estes dados ao seu médico.", M, H - 32);
+      }
+      var buf = doc.output("arraybuffer"), nome = "historico-medidas-" + hoje() + ".pdf", f = null;
+      try { f = new File([buf], nome, { type: "application/pdf" }); } catch (e) {}
+      var toque = (navigator.maxTouchPoints || 0) > 0 && /Android|iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
+      var p2 = toque && f && navigator.share && navigator.canShare && navigator.canShare({ files: [f] })
+        ? navigator.share({ files: [f], title: "Histórico de Medidas" }).catch(function (e) { if (!e || e.name !== "AbortError") return window.LocalDownloads.save({ filename: nome, data: buf }).then(function () { aviso("PDF salvo."); }); })
+        : window.LocalDownloads.save({ filename: nome, data: buf }).then(function () { aviso("PDF salvo. Envie o arquivo ao seu médico por WhatsApp ou e-mail."); });
+      Promise.resolve(p2).catch(function (e) { aviso(e && e.code === "demonstracao" ? "Na demonstração o PDF não é salvo. Na versão instalada, funciona normalmente." : "Não foi possível salvar o PDF."); }).then(function () { b.disabled = false; });
+    } catch (e) { b.disabled = false; aviso("Não foi possível gerar o PDF."); }
+  }
+  $("med-hist").addEventListener("click", historicoMed);
+  $("mh-pdf").addEventListener("click", pdfMed);
+  window.DiarioMedidasHist = { dados: dadosHist, abrir: historicoMed, pdf: pdfMed, info: infoIx };
 
   /* ---------- cores das roupas ---------- */
   var CORES = [["#ffffff", "Branco"], ["#20242b", "Preto"], ["#8a94a0", "Cinza"], ["#d7263d", "Vermelho"], ["#f2762e", "Laranja"], ["#f4c430", "Amarelo"], ["#2f9e4f", "Verde"], ["#12a5a5", "Turquesa"], ["#2f7de1", "Azul"], ["#24386b", "Azul-marinho"], ["#7d55c7", "Roxo"], ["#ea5c9a", "Rosa"]];
@@ -5525,9 +5660,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 (function () {
   var nativo = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value"), st = document.createElement("style");
   st.textContent = ".dtw{position:relative;display:block}.dtw>input[type=text]{width:100%;padding-right:46px}.dtw>input[aria-invalid=true]{border-color:var(--danger)}" +
-    ".dtw>.dtc{position:absolute;right:0;top:0;width:46px;height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);pointer-events:none}.dtc svg{width:21px;height:21px}" +
-    ".dtw>input[type=date]{position:absolute!important;right:0;top:0;width:46px!important;min-width:0!important;height:100%;min-height:0;padding:0;margin:0;border:0;opacity:0;cursor:pointer}" +
-    ".dtw>input[type=date]:focus-visible+.dtc{outline:2px solid var(--accent);outline-offset:-4px;border-radius:10px}.dtw>input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}" +
+    ".dtw>button.dtc{position:absolute;right:0;top:0;width:46px;height:100%;min-height:0;margin:0;padding:0;border:0;background:transparent;box-shadow:none;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer}.dtc svg{width:21px;height:21px}" +
+    ".dtw>input[type=date]{display:none!important}" +
+    ".dtw>button.dtc:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:10px}.dtw>input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}" +
     ".dterr{margin:4px 0 0;font-size:.8rem;line-height:1.3;color:var(--danger)}";
   document.head.appendChild(st);
   function p2(n) { return (n < 10 ? "0" : "") + n; }
@@ -5536,12 +5671,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function hoje() { var d = new Date(); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); }
   function mascara(t) { var n = t.replace(/\D/g, "").slice(0, 8); return n.slice(0, 2) + (n.length >= 2 ? "/" : "") + n.slice(2, 4) + (n.length >= 4 ? "/" : "") + n.slice(4); }
   function liga(c) {
-    var w = document.createElement("span"), t = document.createElement("input"), ic = document.createElement("span"), er = document.createElement("p"), lb = document.querySelector('label[for="' + c.id + '"]');
+    var w = document.createElement("span"), t = document.createElement("input"), ic = document.createElement("button"), er = document.createElement("p"), lb = document.querySelector('label[for="' + c.id + '"]');
     t.type = "text"; t.id = c.id + "-txt"; t.inputMode = "numeric"; t.autocomplete = "off"; t.maxLength = 10; t.placeholder = "DD/MM/AAAA"; t.required = c.required; c.required = false;
     er.className = "dterr"; er.id = c.id + "-err"; er.hidden = true; er.setAttribute("role", "alert"); t.setAttribute("aria-describedby", er.id);
-    ic.className = "dtc"; ic.setAttribute("aria-hidden", "true"); ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+    ic.className = "dtc"; ic.type = "button"; ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
     w.className = "dtw"; c.parentNode.insertBefore(w, c); w.appendChild(t); w.appendChild(c); w.appendChild(ic); w.parentNode.insertBefore(er, w.nextSibling);
-    if (lb) lb.htmlFor = t.id; c.tabIndex = -1; c.setAttribute("aria-label", "Escolher " + (lb ? lb.textContent.trim().toLowerCase() : "data") + " no calendário");
+    if (lb) lb.htmlFor = t.id; c.tabIndex = -1; ic.setAttribute("aria-label", "Escolher " + (lb ? lb.textContent.trim().toLowerCase() : "data") + " no calendário");
     var le = function () { return nativo.get.call(c); }, quem = false;
     function erro(m) { t.setCustomValidity(m); er.textContent = m; er.hidden = !m; if (m) t.setAttribute("aria-invalid", "true"); else t.removeAttribute("aria-invalid"); }
     function mostra() { t.value = br(le()); erro(""); }
@@ -5564,7 +5699,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     t.addEventListener("keydown", function (e) { if (e.key === "Enter") { ano(); confere(true); } });
     t.addEventListener("focus", function () { setTimeout(function () { if (document.activeElement === t) t.select(); }, 0); });
     c.addEventListener("change", function () { if (!quem) mostra(); });
-    c.addEventListener("click", function () { try { c.showPicker(); } catch (e) {} });
+    ic.addEventListener("click", function () { Calendario.abrir({ valor: le(), min: c.min, max: c.max, titulo: lb ? lb.textContent.trim() : "", ok: function (v) { guarda(v); mostra(); t.focus(); } }); });
     Object.defineProperty(c, "value", { configurable: true, get: le, set: function (v) { nativo.set.call(c, v); mostra(); } });
     c.focus = function () { t.focus(); };
     if (c.form) c.form.addEventListener("reset", function () { setTimeout(mostra, 0); });
@@ -5821,8 +5956,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         ac = { p: { n: d.p.n }, entradas: [] }; if (d.p.r) ac.p.r = d.p.r;
       }
       if (!ac.p.r && d.p.r) ac.p.r = d.p.r;
+      if (!ac.historico) ac.historico = (ac.entradas || []).map(function (e) { return { id: e.id, em: e.em, t: e.t, dt: e.dt, cod: e.cod }; });
+      if (!ac.historico.some(function (e) { return e.id === d.id; })) ac.historico.push({ id: d.id, em: d.em, t: d.t, dt: d.dt, cod: info.codigo, rec: Date.now() });
       if (ac.entradas.some(function (e) { return e.id === d.id; })) return { msg: "Este código já tinha sido lido. Está tudo certo.", ja: true };
-      if (d.t === "pr") { ac.entradas.push({ id: d.id, em: d.em, t: "pr", dt: d.dt, ate: d.ate, cod: info.codigo }); return put("acesso", ac).then(function () { return { msg: "Prazo atualizado! Você pode registrar até " + DC.br(d.ate) + "." }; }); }
+      if (d.t === "pr") { ac.entradas.push({ id: d.id, em: d.em, t: "pr", dt: d.dt, ate: d.ate, cod: info.codigo }); return put("acesso", ac).then(function () { return { msg: "Prazo do aplicativo prorrogado pelo consultório." + " Você poderá continuar usando o aplicativo até " + DC.br(d.ate) + " e registrar qualquer dado: peso, medidas, aplicações, agenda e o que mais precisar." }; }); }
       return Promise.all([get("b-" + d.dt), get("x-" + d.dt)]).then(function (r) {
         var b = r[0], x = r[1];
         if (d.t === "del") {
@@ -5839,7 +5976,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         var troca = !!b;
         return (b ? apagaBloco(b) : Promise.resolve()).then(function () { return gravaBloco(d, info.codigo); }).then(function (res) { return put("acesso", ac).then(function () { return res; }); }).then(function (res) {
           var p = []; if (d.peso != null) p.push("peso"); if (res.nm) p.push(res.nm === 1 ? "1 medida" : res.nm + " medidas"); if (d.ap && d.ap.length) p.push(d.ap.length === 1 ? "1 aplicação" : d.ap.length + " aplicações");
-          return { msg: (troca ? "Atendimento de " + DC.br(d.dt) + " atualizado pelo consultório" : "Atendimento de " + DC.br(d.dt) + " recebido") + (p.length ? ": " + p.join(", ") : "") + ". Você pode registrar até " + DC.br(d.ate) + "." };
+          return { msg: (troca ? "Atendimento de " + DC.br(d.dt) + " atualizado pelo consultório" : "Atendimento de " + DC.br(d.dt) + " recebido") + (p.length ? ": " + p.join(", ") : "") + "." + " Você poderá continuar usando o aplicativo até " + DC.br(d.ate) + " e registrar qualquer dado: peso, medidas, aplicações, agenda e o que mais precisar." };
         });
       });
     }).then(function (res) { return maxDia(diaDe(info.d.em)).then(recalcula).then(function () { return res; }); });
@@ -5904,6 +6041,36 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       fecha(); Promise.all(sel.map(function (x) { return apagaBloco(x[1]); })).then(recalcula).then(function () { aviso(sel.length === 1 ? "Dados do atendimento apagados." : sel.length + " atendimentos apagados."); });
     } }, { t: "Cancelar" }]);
   }
+  var NMED = { cintura: "cintura", quadril: "quadril", braco: "braço", coxa: "coxa", panturrilha: "panturrilha", pescoco: "pescoço", torax: "tórax" };
+  function num(v) { return String(v).replace(".", ","); }
+  function historico() {
+    var ac = estado.acesso, lista = ac ? (ac.historico || ac.entradas || []).slice() : [];
+    if (!lista.length) return aviso("Ainda não há nada recebido do consultório.");
+    Promise.all(lista.map(function (e) { return DC.ler(e.cod, ADMIN).then(function (x) { return { e: e, d: x.d }; }, function () { return null; }); })).then(function (r) {
+      r = r.filter(Boolean).sort(function (a, b) { return b.d.em - a.d.em; });
+      var w = el("div", "dc-hist"), cab = el("div", "dc-hcab");
+      cab.appendChild(el("p", "dc-hn", ac.p.n)); if (ac.p.r) cab.appendChild(el("p", "dc-hp", "Prontuário: " + ac.p.r)); w.appendChild(cab);
+      r.forEach(function (x) {
+        var d = x.d, it = el("div", "dc-hit"), quando = new Date(d.em), rec = quando.toLocaleDateString("pt-BR"), ul = el("ul");
+        var tit = d.t === "at" ? "Atendimento de " + DC.br(d.dt) : d.t === "pr" ? "Recebido em " + rec : "Recebido em " + rec;
+        it.appendChild(el("p", "dc-hd", tit));
+        function li(a, b) { var l = el("li"); l.appendChild(el("b", "", a + ": ")); l.appendChild(document.createTextNode(b)); ul.appendChild(l); }
+        if (d.t === "at") {
+          if (d.med) li("Médico", d.med);
+          if (d.peso != null) li("Peso", num(d.peso) + " kg");
+          if (d.m) li("Medidas antropométricas", Object.keys(d.m).map(function (k) { return (NMED[k] || k) + " " + num(d.m[k]) + " cm"; }).join(", "));
+          (d.ap || []).forEach(function (a) { li("Aplicação", a.n + (a.dose ? " " + a.dose : "") + (a.lote ? " · lote " + a.lote : "") + (a.val ? " · validade " + DC.br(a.val) : "") + (a.obs ? " · " + a.obs : "")); });
+          li("Prazo do aplicativo", "até " + DC.br(d.ate) + " (retorno em " + DC.br(d.ret) + ")");
+          if (lista.some(function (o) { return o.t === "at" && o.dt === d.dt && o.em > d.em; })) li("Situação", "substituído por um QR mais novo do mesmo atendimento");
+          else if (lista.some(function (o) { return o.t === "del" && o.dt === d.dt && o.em > d.em; })) li("Situação", "excluído pelo consultório");
+          else if (!estado.blocos.some(function (b) { return b.id === d.id; })) li("Situação", "dados apagados por você neste diário");
+        } else if (d.t === "pr") li("Prorrogação de prazo do aplicativo", "até " + DC.br(d.ate) + (d.ret ? " (retorno em " + DC.br(d.ret) + ")" : ""));
+        else li("Correção", "exclusão do atendimento de " + DC.br(d.dt));
+        it.appendChild(ul); w.appendChild(it);
+      });
+      janela("Histórico – recebido por QR code", w, [{ t: "Fechar", pri: true }]);
+    });
+  }
   /* textos de segurança: rascunho para aprovação do médico responsável */
   var SEG = '<p><b>Ficar sem acompanhamento médico não é seguro.</b> Dose, efeitos colaterais, exames e o próprio tratamento precisam ser revistos pelo seu médico ao longo do caminho.</p>' +
     '<p><b>Tirzepatida e outras “canetas” (agonistas de GLP-1)</b> só podem ser vendidas com receita, que fica retida na farmácia (regra da Anvisa em vigor desde junho de 2025). Produtos oferecidos sem receita, pela internet ou por redes sociais podem ser falsificados ou de origem desconhecida, e a Anvisa já proibiu vários deles. O uso sem indicação também aumenta o risco de efeitos graves, como a pancreatite aguda, alvo de alerta da Anvisa.</p>' +
@@ -5934,16 +6101,23 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     else { var f = DC.entre(estado.hojeEf, estado.ate); st.innerHTML = "Pode registrar até <b>" + DC.br(estado.ate) + "</b> (" + (f === 0 ? "hoje é o último dia" : f === 1 ? "falta 1 dia" : "faltam " + f + " dias") + ")."; }
     $("dc-quem").textContent = ac && ac.p ? ac.p.n + (ac.p.r ? " · prontuário " + ac.p.r : "") : "";
     $("dc-apaga").hidden = !estado.blocos.length;
+    var av = $("dc-inicio"); if (av) { var falta = estado.liberado && !estado.vencido ? DC.entre(estado.hojeEf, estado.ate) : null;
+      av.hidden = !estado.liberado || (!estado.vencido && falta > 7);
+      av.textContent = estado.vencido ? "Período de registros encerrado em " + DC.br(estado.ate) + ". Toque para ver como voltar a registrar." : "Seu período de registros termina em " + DC.br(estado.ate) + (falta === 0 ? " (hoje)" : "") + ". Toque para ver.";
+      av.classList.toggle("dc-v", !!estado.vencido); }
     if (!estado.liberado && !$("dc-gate")) portao(); if (estado.liberado && $("dc-gate")) $("dc-gate").remove();
   }
   function card() {
     var c = el("section", "card dc-card"); c.id = "dc-card"; c.setAttribute("aria-labelledby", "dc-h");
     c.innerHTML = '<div class="comphead"><h2 id="dc-h">Consultório</h2></div><p class="dc-quem" id="dc-quem"></p><p class="dc-st" id="dc-st"></p>' +
       '<div class="dc-bts"><button type="button" class="primary" id="dc-ler">Ler QR code</button><button type="button" id="dc-img">QR de uma imagem</button></div>' +
+      '<div class="dc-bts"><button type="button" id="dc-hist">Histórico – recebido por QR code</button></div>' +
       '<label class="dc-lb" for="dc-pr">Prorrogar prazo</label><div class="dc-pr"><input id="dc-pr" type="text" placeholder="Cole aqui o código recebido por WhatsApp" autocomplete="off"><button type="button" id="dc-pr-ok">Usar</button></div>' +
       '<div class="dc-bts"><button type="button" id="dc-apaga" class="dc-sec">Apagar dados recebidos em atendimento</button><button type="button" id="dc-seg" class="dc-sec">Por que o acompanhamento importa</button></div>';
-    var hero = $("hero"); hero.parentNode.insertBefore(c, hero.nextSibling);
-    $("dc-ler").onclick = lerCamera; $("dc-img").onclick = lerImagem; $("dc-apaga").onclick = apagarRecebidos; $("dc-seg").onclick = seguranca;
+    var lugar = $("dc-lugar"); if (lugar) lugar.appendChild(c); else { var hero = $("hero"); hero.parentNode.insertBefore(c, hero.nextSibling); }
+    var av = el("button", "dc-inicio"); av.type = "button"; av.id = "dc-inicio"; av.hidden = true; av.onclick = function () { var b = document.querySelector('[data-ir="consultorio"]'); if (b) b.click(); };
+    var hero2 = $("hero"); hero2.parentNode.insertBefore(av, hero2.nextSibling);
+    $("dc-ler").onclick = lerCamera; $("dc-hist").onclick = historico; $("dc-img").onclick = lerImagem; $("dc-apaga").onclick = apagarRecebidos; $("dc-seg").onclick = seguranca;
     $("dc-pr-ok").onclick = function () { var v = $("dc-pr").value; if (!DC.extrai(v)) return colar(); $("dc-pr").value = ""; processa(v); };
   }
   function portao() {
@@ -5972,9 +6146,156 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   var esp = 0; function depois() { clearTimeout(esp); esp = setTimeout(recalcula, 120); }
   DB.ready.then(function () { card(); return carregaRevog(); }).then(recalcula).then(function () { DB.collection(COL).onSnapshot(depois); doLink(); lembrete(); });
   window.addEventListener("hashchange", doLink);
-  window.DiarioConsultorio = { estado: estado, receber: receber, recalcula: recalcula };
+  window.DiarioConsultorio = { estado: estado, receber: receber, recalcula: recalcula, historico: historico };
 })();
 </script>
 <script>if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) { navigator.serviceWorker.register("sw.js").catch(function () {}); }</script>
+<style>.razao.ixq{cursor:pointer;transition:box-shadow .15s}.razao.ixq:hover,.razao.ixq:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}.razao .rmais{flex:1 0 100%;font-size:.86rem;font-weight:700;color:var(--accent);margin-top:-2px}.mhbar{display:flex;justify-content:center;margin:14px 0 2px}.mhbar button{min-height:46px;padding:10px 22px;border-radius:999px;font-weight:700}.mhwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 10px;border-radius:var(--ri,12px);border:1px solid var(--panelline,#d5e3e5)}.mhtab{border-collapse:collapse;width:max-content;min-width:100%;font-variant-numeric:tabular-nums}.mhtab th,.mhtab td{padding:10px 14px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--panelline,#e1ecee)}.mhtab thead th{font-size:.85rem;background:var(--row,#eef5f5)}.mhtab th[scope=row],.mhtab thead th:first-child{position:sticky;left:0;z-index:1;text-align:left;background:var(--surface,#fff);box-shadow:1px 0 0 var(--panelline,#e1ecee)}.mhtab thead th:first-child{background:var(--row,#eef5f5)}#mi-corpo p{line-height:1.5;margin:0 0 12px}#mi-corpo .ixv{font-size:1.15rem}#mi-corpo .ixv b{font-size:1.6rem}.ixfx{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}.ixfx li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--row,#eef5f5);line-height:1.35}.ixfx li.aqui{outline:2px solid var(--accent);font-weight:600}.ixfx em{font-style:normal;font-weight:800;color:var(--accent);white-space:nowrap}.ixc{flex:none;width:14px;height:14px;border-radius:50%}.ixdoc{background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:14px;padding:12px 14px}.ixf{font-size:.82rem;opacity:.8}</style>
+<script>/* Calendário do Diário: botões Ano e Mês lado a lado, dia escolhido na grade (mostra o dia da semana). */
+(function () {
+  "use strict";
+  if (window.Calendario) return;
+  var MES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  var SEM = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"], INI = ["D", "S", "T", "Q", "Q", "S", "S"];
+  function p2(n) { return (n < 10 ? "0" : "") + n; }
+  function iso(y, m, d) { return y + "-" + p2(m + 1) + "-" + p2(d); }
+  function hoje() { var d = new Date(); return iso(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function longa(v) { var d = new Date(+v.slice(0, 4), +v.slice(5, 7) - 1, +v.slice(8, 10)); return cap(SEM[d.getDay()]) + ", " + d.getDate() + " de " + MES[d.getMonth()] + " de " + d.getFullYear(); }
+  var css = ".cal-bg{position:fixed;inset:0;z-index:2147483100;background:rgba(5,25,30,.55);display:flex;align-items:center;justify-content:center;padding:14px}" +
+    ".cal-box{background:var(--surface,var(--card,#fff));color:var(--fg,var(--ink,#14303a));border-radius:22px;width:min(100%,380px);padding:16px 16px 12px;box-shadow:0 16px 50px rgba(0,0,0,.35);font:inherit;font-family:inherit}" +
+    ".cal-box *{box-sizing:border-box}.cal-tit{margin:0 0 10px;font-size:1rem;font-weight:700;opacity:.8}" +
+    ".cal-top{display:grid;grid-template-columns:1fr 1fr;gap:10px}" +
+    ".cal-box button{font:inherit;color:inherit;cursor:pointer;margin:0;min-height:0;box-shadow:none}" +
+    ".cal-top button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 14px;border-radius:14px;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent);background:transparent;text-align:left}" +
+    ".cal-top button small{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.7}.cal-top button b{font-size:1.15rem}" +
+    ".cal-top button[aria-pressed=true]{border-color:var(--accent,#0f7c82);background:color-mix(in srgb,var(--accent,#0f7c82) 14%,transparent)}" +
+    ".cal-esc{margin:12px 2px 8px;font-weight:700;min-height:1.4em;color:var(--accent,#0b5f64)}" +
+    ".cal-nav{display:flex;align-items:center;justify-content:space-between;margin:4px 0 6px}.cal-nav span{font-weight:700}" +
+    ".cal-nav button{width:42px;height:42px;border-radius:50%;border:0;background:color-mix(in srgb,currentColor 9%,transparent);font-size:1.3rem;line-height:1;padding:0}" +
+    ".cal-g{display:grid;gap:4px}.cal-d{grid-template-columns:repeat(7,1fr)}.cal-m{grid-template-columns:repeat(3,1fr)}.cal-a{grid-template-columns:repeat(4,1fr)}" +
+    ".cal-g .cal-s{text-align:center;font-size:.78rem;font-weight:700;opacity:.65;padding:4px 0}" +
+    ".cal-g button{border:0;background:transparent;border-radius:12px;padding:0;height:42px;font-size:1rem;font-variant-numeric:tabular-nums}" +
+    ".cal-m button,.cal-a button{height:48px;background:color-mix(in srgb,currentColor 6%,transparent)}" +
+    ".cal-g button:hover:not(:disabled){background:color-mix(in srgb,var(--accent,#0f7c82) 16%,transparent)}" +
+    ".cal-g button.hj{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent,#0f7c82) 70%,transparent)}" +
+    ".cal-g button[aria-pressed=true]{background:var(--accent,#0f7c82);color:var(--accent-fg,#fff);font-weight:800}" +
+    ".cal-g button:disabled{opacity:.28;cursor:default}.cal-g .fds{color:var(--danger,#b3261e)}" +
+    ".cal-pe{display:flex;justify-content:space-between;gap:10px;margin-top:12px}.cal-pe button{border:0;background:transparent;padding:10px 12px;border-radius:999px;font-weight:700;color:var(--accent,#0b5f64)}" +
+    ".cal-box button:focus-visible{outline:3px solid var(--accent,#0f7c82);outline-offset:2px}" +
+    /* campo de data com digitação e ícone (página do consultório) */
+    ".cdtw{position:relative;display:block}.cdtw>input[type=text]{width:100%;padding-right:48px}.cdtw>button{position:absolute;right:2px;top:2px;bottom:2px;width:44px;border:0;background:transparent;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:inherit;padding:0}.cdtw>button svg{width:22px;height:22px}.cdterr{margin:4px 0 0;font-size:.85rem;color:#b3261e}";
+  var st = document.createElement("style"); st.textContent = css; (document.head || document.documentElement).appendChild(st);
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === "button") e.type = "button"; return e; }
+
+  /* o = { valor, min, max, titulo, ano (abre já na escolha do ano), ok(valor) } */
+  function abrir(o) {
+    o = o || {}; var sel = /^\d{4}-\d{2}-\d{2}$/.test(o.valor || "") ? o.valor : "", min = o.min || "", max = o.max || "";
+    var base = sel || hoje(); if (max && base > max) base = max; if (min && base < min) base = min;
+    var y = +base.slice(0, 4), m = +base.slice(5, 7) - 1, modo = o.ano && !sel ? "anos" : "dias", pag = null;
+    var volta = document.activeElement, bg = el("div", "cal-bg"), bx = el("div", "cal-box");
+    bx.setAttribute("role", "dialog"); bx.setAttribute("aria-modal", "true"); bx.setAttribute("aria-label", o.titulo || "Escolher data");
+    bg.appendChild(bx); document.body.appendChild(bg);
+    var yMin = min ? +min.slice(0, 4) : y - 120, yMax = max ? +max.slice(0, 4) : y + 30;
+    function fecha() { bg.remove(); document.removeEventListener("keydown", tecla, true); if (volta && volta.focus) try { volta.focus({ preventScroll: true }); } catch (e) {} }
+    function tecla(e) { if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); fecha(); } }
+    document.addEventListener("keydown", tecla, true);
+    bg.addEventListener("click", function (e) { if (e.target === bg) fecha(); });
+    function pode(v) { return !(min && v < min) && !(max && v > max); }
+    function mesPode(yy, mm) { var a = iso(yy, mm, 1), b = iso(yy, mm, new Date(yy, mm + 1, 0).getDate()); return !(min && b < min) && !(max && a > max); }
+    function pinta() {
+      bx.textContent = ""; if (o.titulo) bx.appendChild(el("p", "cal-tit", o.titulo));
+      var top = el("div", "cal-top"), ba = el("button"), bm = el("button");
+      ba.appendChild(el("small", "", "Ano")); ba.appendChild(el("b", "", String(y))); bm.appendChild(el("small", "", "Mês")); bm.appendChild(el("b", "", cap(MES[m])));
+      ba.setAttribute("aria-pressed", String(modo === "anos")); bm.setAttribute("aria-pressed", String(modo === "meses"));
+      ba.setAttribute("aria-label", "Ano: " + y + ". Trocar o ano"); bm.setAttribute("aria-label", "Mês: " + MES[m] + ". Trocar o mês");
+      ba.onclick = function () { modo = modo === "anos" ? "dias" : "anos"; pag = null; pinta(); }; bm.onclick = function () { modo = modo === "meses" ? "dias" : "meses"; pinta(); };
+      top.appendChild(ba); top.appendChild(bm); bx.appendChild(top);
+      var esc = el("p", "cal-esc", sel ? longa(sel) : modo === "anos" ? "Escolha o ano" : modo === "meses" ? "Escolha o mês" : "Escolha o dia"); esc.setAttribute("aria-live", "polite"); bx.appendChild(esc);
+      var foco = null;
+      if (modo === "dias") {
+        var nv = el("div", "cal-nav"), a = el("button", "", "‹"), b = el("button", "", "›");
+        a.setAttribute("aria-label", "Mês anterior"); b.setAttribute("aria-label", "Próximo mês");
+        a.disabled = !mesPode(m ? y : y - 1, m ? m - 1 : 11); b.disabled = !mesPode(m < 11 ? y : y + 1, m < 11 ? m + 1 : 0);
+        a.onclick = function () { if (--m < 0) { m = 11; y--; } pinta(); }; b.onclick = function () { if (++m > 11) { m = 0; y++; } pinta(); };
+        nv.appendChild(a); nv.appendChild(el("span", "", cap(MES[m]) + " de " + y)); nv.appendChild(b); bx.appendChild(nv);
+        var g = el("div", "cal-g cal-d"); g.setAttribute("role", "grid");
+        INI.forEach(function (s, i) { var c = el("div", "cal-s", s); c.setAttribute("aria-hidden", "true"); if (!i) c.classList.add("fds"); g.appendChild(c); });
+        var p1 = new Date(y, m, 1).getDay(), nd = new Date(y, m + 1, 0).getDate(), hj = hoje();
+        for (var i = 0; i < p1; i++) g.appendChild(el("div"));
+        for (var d = 1; d <= nd; d++) (function (d) {
+          var v = iso(y, m, d), bt = el("button", "", String(d)), w = new Date(y, m, d).getDay();
+          if (w === 0) bt.classList.add("fds"); if (v === hj) bt.classList.add("hj");
+          bt.setAttribute("aria-pressed", String(v === sel)); bt.setAttribute("aria-label", longa(v) + (v === hj ? ", hoje" : ""));
+          bt.disabled = !pode(v); bt.onclick = function () { fecha(); if (o.ok) o.ok(v); };
+          if (v === sel || (!sel && v === hj)) foco = bt; g.appendChild(bt);
+        })(d);
+        bx.appendChild(g);
+      } else if (modo === "meses") {
+        var gm = el("div", "cal-g cal-m");
+        MES.forEach(function (n, i) { var bt = el("button", "", cap(n.slice(0, 3))); bt.setAttribute("aria-label", n + " de " + y); bt.setAttribute("aria-pressed", String(i === m)); bt.disabled = !mesPode(y, i); bt.onclick = function () { m = i; modo = "dias"; pinta(); }; if (i === m) foco = bt; gm.appendChild(bt); });
+        bx.appendChild(gm);
+      } else {
+        if (pag == null) pag = Math.max(yMin, Math.min(y - 12, yMax - 19));
+        var na = el("div", "cal-nav"), a2 = el("button", "", "‹"), b2 = el("button", "", "›");
+        a2.setAttribute("aria-label", "Anos anteriores"); b2.setAttribute("aria-label", "Próximos anos"); a2.disabled = pag <= yMin; b2.disabled = pag + 20 > yMax;
+        a2.onclick = function () { pag -= 20; pinta(); }; b2.onclick = function () { pag += 20; pinta(); };
+        na.appendChild(a2); na.appendChild(el("span", "", pag + " a " + Math.min(pag + 19, yMax))); na.appendChild(b2); bx.appendChild(na);
+        var ga = el("div", "cal-g cal-a");
+        for (var k = pag; k < pag + 20 && k <= yMax; k++) (function (k) {
+          var bt = el("button", "", String(k)); bt.setAttribute("aria-pressed", String(k === y)); bt.disabled = k < yMin;
+          bt.onclick = function () { y = k; if (!mesPode(y, m)) { for (var j = 0; j < 12; j++) if (mesPode(y, j)) { m = j; break; } } modo = sel ? "dias" : "meses"; pinta(); }; if (k === y) foco = bt; ga.appendChild(bt);
+        })(k);
+        bx.appendChild(ga);
+      }
+      var pe = el("div", "cal-pe"), bh = el("button", "", "Hoje"), bc = el("button", "", "Cancelar");
+      bh.disabled = !pode(hoje()); bh.onclick = function () { fecha(); if (o.ok) o.ok(hoje()); }; bc.onclick = fecha;
+      pe.appendChild(bh); pe.appendChild(bc); bx.appendChild(pe);
+      (foco || bx.querySelector("button")).focus({ preventScroll: true });
+    }
+    pinta();
+    return { fecha: fecha };
+  }
+
+  /* para páginas sem o campo de data do diário: digitar dd/mm/aaaa ou tocar no ícone do calendário */
+  var nativo = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+  var ICONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+  function br(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s.slice(8) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4) : ""; }
+  function isoDe(t) { var p = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(t); if (!p || +p[3] < 1900) return ""; var d = new Date(+p[3], +p[2] - 1, +p[1]); return d.getDate() === +p[1] && d.getMonth() === +p[2] - 1 ? p[3] + "-" + p[2] + "-" + p[1] : ""; }
+  function mascara(t) { var n = t.replace(/\D/g, "").slice(0, 8); return n.slice(0, 2) + (n.length >= 2 ? "/" : "") + n.slice(2, 4) + (n.length >= 4 ? "/" : "") + n.slice(4); }
+  function ligar(c, opc) {
+    opc = opc || {}; if (c.dataset.cal) return; c.dataset.cal = "1";
+    var w = el("span", "cdtw"), t = el("input"), b = el("button"), er = el("p", "cdterr"), lb = document.querySelector('label[for="' + c.id + '"]');
+    t.type = "text"; t.id = c.id + "-txt"; t.inputMode = "numeric"; t.autocomplete = "off"; t.maxLength = 10; t.placeholder = "DD/MM/AAAA";
+    b.innerHTML = ICONE; b.setAttribute("aria-label", "Escolher " + (lb ? lb.textContent.trim().toLowerCase() : "data") + " no calendário");
+    er.hidden = true; er.setAttribute("role", "alert");
+    c.parentNode.insertBefore(w, c); w.appendChild(t); w.appendChild(b); w.appendChild(c); w.parentNode.insertBefore(er, w.nextSibling); c.hidden = true; c.tabIndex = -1;
+    if (lb) lb.htmlFor = t.id;
+    var le = function () { return nativo.get.call(c); };
+    function erro(m) { er.textContent = m || ""; er.hidden = !m; if (m) t.setAttribute("aria-invalid", "true"); else t.removeAttribute("aria-invalid"); }
+    function mostra() { t.value = br(le()); erro(""); }
+    function guarda(v) { if (le() === v) return; nativo.set.call(c, v); ["input", "change"].forEach(function (k) { c.dispatchEvent(new Event(k, { bubbles: true })); }); }
+    function confere(fim) {
+      if (!t.value) { erro(""); return guarda(""); }
+      var v = isoDe(t.value);
+      if (!v) { nativo.set.call(c, ""); if (fim || t.value.length === 10) erro(t.value.length === 10 ? "Essa data não existe. Confira o dia, o mês e o ano." : "Digite a data completa, como 21/12/2026."); return; }
+      if (c.max && v > c.max) { nativo.set.call(c, ""); return erro("A data não pode ser depois de " + br(c.max) + "."); }
+      if (c.min && v < c.min) { nativo.set.call(c, ""); return erro("A data não pode ser antes de " + br(c.min) + "."); }
+      erro(""); guarda(v);
+    }
+    function ano() { if (!/^\d{2}\/\d{2}\/$/.test(t.value)) return; t.value += new Date().getFullYear(); }
+    t.addEventListener("input", function (e) { if (!/^delete/.test(e.inputType || "")) t.value = mascara(t.value); confere(false); });
+    t.addEventListener("blur", function () { ano(); confere(true); });
+    t.addEventListener("keydown", function (e) { if (e.key === "Enter") { ano(); confere(true); } });
+    b.addEventListener("click", function () { if (t.readOnly) return; abrir({ valor: le(), min: c.min, max: c.max, titulo: lb ? lb.textContent.trim() : "", ok: function (v) { guarda(v); mostra(); t.focus(); } }); });
+    Object.defineProperty(c, "value", { configurable: true, get: le, set: function (v) { nativo.set.call(c, v); mostra(); } });
+    Object.defineProperty(c, "readOnly", { configurable: true, get: function () { return t.readOnly; }, set: function (v) { t.readOnly = !!v; b.disabled = !!v; } });
+    c.focus = function () { t.focus(); };
+    if (c.form) c.form.addEventListener("reset", function () { setTimeout(mostra, 0); });
+    mostra();
+  }
+  window.Calendario = { abrir: abrir, ligar: ligar, longa: longa };
+})();
+</script>
 </body>
 </html>
