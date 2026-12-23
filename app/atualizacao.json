@@ -1,4 +1,4 @@
 {
- "dados": "{\"seq\":15,\"nome\":\"O_v67-APP15\",\"minBuild\":7,\"novidades\":[\"Histórico de Medidas: agora mostra também o IMC de cada data, na tela e no PDF.\"],\"arquivos\":[{\"nome\":\"index.html\",\"sha256\":\"4c983bd9691d5d64c28da9d451f53ba95f18126aeef7bdfebe1a2b7740b0aae2\"},{\"nome\":\"nativo.js\",\"sha256\":\"56d3b41f1c61b609ab023a7d6c84327ad057356d1e55bae2c5e456447a934155\"},{\"nome\":\"icon-192.png\",\"sha256\":\"5ee34866d8a26ec3512bca5bb310852b8c89e29d5672d6f5c09418a8d3b7f25f\"}]}",
- "assinatura": "DMt0DCIQ1vyauWbRqFM1fivuBgHckKXqJ+iGLdTn7OJsOw/ayqfFb/n39445etvFlzQnKVWCkbUD/W5+lX3u9w=="
+ "dados": "{\"seq\":16,\"nome\":\"O_v68-APP16\",\"minBuild\":7,\"novidades\":[\"Nova aba Consultório, opcional: vai receber por QR code o peso, as medidas e as aplicações do atendimento. A leitura será ligada quando o consultório ativar. O diário continua livre.\"],\"arquivos\":[{\"nome\":\"index.html\",\"sha256\":\"0f17d4ef1c4b40444ddf842f3b244691c4df86be4ada1c314a36f59c83b2bba9\"},{\"nome\":\"nativo.js\",\"sha256\":\"69dba4977c1cd49cd70ca5485467a5657438c812d41dc120fd4f45d34e9d3f76\"},{\"nome\":\"icon-192.png\",\"sha256\":\"5ee34866d8a26ec3512bca5bb310852b8c89e29d5672d6f5c09418a8d3b7f25f\"}]}",
+ "assinatura": "fEeH0JCYk2xDxQ4C8qFhbYzHbYsVS2gYgllCImc1jM708fxio9eijAlCofUrTpeOkUhN4PDaHM7qzl2ZdGKHew=="
 }
