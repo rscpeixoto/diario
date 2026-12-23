@@ -1212,7 +1212,7 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
       </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão C_v3 TESTE · consultório (base O_v66)</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão C_v4 TESTE · consultório (base O_v67)</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
@@ -4794,6 +4794,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function base() { return { sexo: window.DiarioSexo.get() === "masculino" ? "m" : "f", cima: window.DiarioPerfil.dado("roupaCima"), baixo: window.DiarioPerfil.dado("roupaBaixo") }; }
   function opc(e, x) { var o = base(); o.imc = e ? e.vis : 23; o.forte = !!(e && e.forte); for (var k in x) o[k] = x[k]; return o; }
   window.DiarioFigura = {
+    pesos: pesos,
     agora: function () { return avalia(pesos(), meds(), window.DiarioPerfil.altura()); },
     inicio: function () { return avalia(pesos().slice(0, 1), meds(), window.DiarioPerfil.altura(), true); },
     quantos: function () { return pesos().length; },
@@ -5477,12 +5478,20 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     });
   }
   /* histórico: uma linha por medida, uma coluna por data (mais nova primeiro) */
+  /* IMC do histórico: usa o peso do dia da medida; se não houver, o mais próximo, até 7 dias antes ou depois (no empate, o anterior) */
+  var NOTA_IMC = "IMC: usa o peso do dia ou o mais próximo, até 7 dias antes ou depois.";
+  function diaN(s) { var p = s.split("-"); return Math.round(Date.UTC(+p[0], p[1] - 1, +p[2]) / 864e5); }
+  function pesoEm(d) {
+    var m = null, md = 8; FG.pesos().forEach(function (r) { var q = diaN(r.data) - diaN(d), a = Math.abs(q); if (a < md || (a === md && m && (q <= 0 || diaN(m.data) === diaN(r.data)))) { m = r; md = a; } });
+    return m ? m.peso : null;
+  }
   function dadosHist() {
     var datas = [], por = {}; regs.forEach(function (r) { if (!por[r.data]) { datas.push(r.data); por[r.data] = r; } });
     datas.sort().reverse();
     var lin = [];
     R.forEach(function (r) { if (serie(r[0]).length) lin.push([r[1], function (d) { var x = por[d]; return x && typeof x[r[0]] === "number" ? cm(x[r[0]]) + " cm" : ""; }]); });
     if (altura && serie("cintura").length) lin.push(["Relação Cintura-Altura", function (d) { var x = por[d]; return x && typeof x.cintura === "number" ? dois(x.cintura / altura) : ""; }]);
+    if (altura) lin.push(["IMC", function (d) { var p = pesoEm(d); return p == null ? "" : (Math.round(p / (altura * altura / 10000) * 10) / 10).toLocaleString("pt-BR", { minimumFractionDigits: 1 }); }]);
     if (regs.some(function (x) { return typeof x.cintura === "number" && typeof x.quadril === "number"; })) lin.push(["Relação Cintura-Quadril", function (d) { var x = por[d]; return x && typeof x.cintura === "number" && typeof x.quadril === "number" ? dois(x.cintura / x.quadril) : ""; }]);
     return { datas: datas, lin: lin };
   }
@@ -5496,6 +5505,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     o.lin.forEach(function (l) { var tr = h("tr"), th = h("th", "", l[0]); th.scope = "row"; tr.appendChild(th); o.datas.forEach(function (d) { tr.appendChild(h("td", "", l[1](d) || "—")); }); tb.appendChild(tr); });
     t.appendChild(tb); w.appendChild(t); c.appendChild(w);
     c.appendChild(h("p", "note", o.datas.length > 2 ? "Arraste a tabela para o lado para ver as datas mais antigas." : "Medidas em centímetros. As relações não têm unidade."));
+    if (altura) c.appendChild(h("p", "note", NOTA_IMC));
     abre("m-hist");
   }
   function pdfMed() {
@@ -5527,6 +5537,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         doc.setFontSize(9); doc.setTextColor(110, 120, 125);
         doc.text("Medidas em centímetros. As relações não têm unidade. Referências: Relação Cintura-Altura abaixo de 0,50 (NICE);", M, H - 44);
         doc.text("Relação Cintura-Quadril abaixo de 0,90 em homens e 0,85 em mulheres (OMS). Leve estes dados ao seu médico.", M, H - 32);
+        if (altura) doc.text(NOTA_IMC, M, H - 20);
       }
       var buf = doc.output("arraybuffer"), nome = "historico-medidas-" + hoje() + ".pdf", f = null;
       try { f = new File([buf], nome, { type: "application/pdf" }); } catch (e) {}

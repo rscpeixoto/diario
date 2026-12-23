@@ -1,5 +1,5 @@
 /* Guarda a página no aparelho para abrir sem internet. Os dados do paciente NÃO passam por aqui. */
-var V = "diario-v66";
+var V = "diario-v67";
 var ARQ = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(V).then(function (c) { return c.addAll(ARQ); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) {

@@ -1,4 +1,4 @@
 {
- "dados": "{\"seq\":14,\"nome\":\"O_v66-APP14\",\"minBuild\":7,\"novidades\":[\"Corrigidas as explicações do IMC, da Relação Cintura-Altura e da Relação Cintura-Quadril, que apareciam com os textos embaralhados no estilo Céu.\",\"Medidas do corpo: quando um valor não é aceito, o aviso agora explica como passar a fita.\"],\"arquivos\":[{\"nome\":\"index.html\",\"sha256\":\"9b975981c96c8e82e9980b1f4a7f6b1406d3c4568318f47bb639a15735351cc7\"},{\"nome\":\"nativo.js\",\"sha256\":\"bc84254119c59086c13ba30fbf2ceffd236cc4371fa8245d8693dbdc53b55a75\"},{\"nome\":\"icon-192.png\",\"sha256\":\"5ee34866d8a26ec3512bca5bb310852b8c89e29d5672d6f5c09418a8d3b7f25f\"}]}",
- "assinatura": "rKPH81vybj3TlQIWSdnaNIJYRshbh+0E9i+Q/9vGyhiMvjcRoo1QHQBnFEcpM/Hu7bJASoj2pb2TtSREHzba6Q=="
+ "dados": "{\"seq\":15,\"nome\":\"O_v67-APP15\",\"minBuild\":7,\"novidades\":[\"Histórico de Medidas: agora mostra também o IMC de cada data, na tela e no PDF.\"],\"arquivos\":[{\"nome\":\"index.html\",\"sha256\":\"4c983bd9691d5d64c28da9d451f53ba95f18126aeef7bdfebe1a2b7740b0aae2\"},{\"nome\":\"nativo.js\",\"sha256\":\"56d3b41f1c61b609ab023a7d6c84327ad057356d1e55bae2c5e456447a934155\"},{\"nome\":\"icon-192.png\",\"sha256\":\"5ee34866d8a26ec3512bca5bb310852b8c89e29d5672d6f5c09418a8d3b7f25f\"}]}",
+ "assinatura": "DMt0DCIQ1vyauWbRqFM1fivuBgHckKXqJ+iGLdTn7OJsOw/ayqfFb/n39445etvFlzQnKVWCkbUD/W5+lX3u9w=="
 }
