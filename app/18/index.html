@@ -935,7 +935,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
     <div class="msg" id="xmsg" role="status" aria-live="polite"></div>
   </section>
 <section class="card" id="card-med" aria-labelledby="h-med">
-<div class="comphead"><h2 id="h-med">Medidas do corpo</h2><button type="button" class="corbtn" id="med-cor" aria-label="Cores das roupas" title="Cores das roupas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.2 4.8 11l2.2-.8V20.500h10V10.200l2.200.8L21 6.200 15.500 3.500C14.800 5.300 13.600 6 12 6S9.200 5.300 8.500 3.500Z"/></svg></button><button type="button" class="addbtn inline" id="med-novo">＋ Registrar medidas</button></div>
+<div class="comphead"><h2 id="h-med">Medidas do corpo</h2><button type="button" class="corbtn" id="med-cor" aria-label="Roupas: modelo, cor e estampa" title="Roupas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.2 4.8 11l2.2-.8V20.500h10V10.200l2.200.8L21 6.200 15.500 3.500C14.800 5.300 13.600 6 12 6S9.200 5.300 8.500 3.500Z"/></svg></button><button type="button" class="addbtn inline" id="med-novo">＋ Registrar medidas</button></div>
 <div class="medgrid"><div class="mapa" id="med-mapa"></div><div class="medlado"><p class="note" id="med-dica"></p><div id="med-razao"></div></div></div>
 <div class="mhbar"><button type="button" id="med-hist" class="mhbtn">Histórico de Medidas</button></div>
 </section>
@@ -1178,7 +1178,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
       </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão O_v68-APP16</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão O_v70-APP18</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
@@ -1370,10 +1370,10 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
 <div id="mi-corpo"></div>
 </div>
 <div class="sheet" id="m-cor" role="dialog" aria-modal="true" aria-labelledby="mc-tit" tabindex="-1" hidden>
-<div class="sheet-h"><h2 id="mc-tit">Cores das roupas</h2><button type="button" data-mx aria-label="Fechar" data-ic="x"></button></div>
+<div class="sheet-h"><h2 id="mc-tit">Roupas</h2><button type="button" data-mx aria-label="Fechar" data-ic="x"></button></div>
 <div class="corpre" id="mc-fig"></div>
 <div id="mc-op"></div>
-<button type="button" class="larga" id="mc-orig">Voltar às cores originais</button>
+<button type="button" class="larga" id="mc-orig">Voltar às roupas originais</button>
 </div>
 <div class="sheet" id="m-form" role="dialog" aria-modal="true" aria-labelledby="mf-tit" tabindex="-1" hidden>
 <div class="sheet-h"><h2 id="mf-tit">Registrar medidas</h2><button type="button" data-mx aria-label="Fechar" data-ic="x"></button></div>
@@ -4577,7 +4577,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         z += ln("M" + F(A(.36, w[0] * .95)) + "Q" + F(A(.56, w[0] * .15)) + " " + F(A(.3, -w[0] * .55)), 2.4, d * .7) + ln("M" + F(A(.5, -wm * .3)) + "Q" + F(A(.72, -wm * .36 - rr * 2)) + " " + F(A(.92, -w[1] * .1)), 2.3, d * .6) + ln("M" + F(B(.1, -w[2] * .1)) + "Q" + F(B(.35, w[2] * .1)) + " " + F(B(.68, -w[2] * .15)), 2.1, d * .5);
         if (mu > 1) z += ln("M" + F(B(.2, w[2] * .55)) + "Q" + F(B(.42, w[2] * .25)) + " " + F(B(.55, w[2] * .42)) + "T" + F(B(.86, w[3] * .3)), 1.8, .5, "#7d6a6a");
       }
-      var sl = ro === "comum" ? p.manga : 0, topo = /regata|cavada|top/.test(ro);
+      var sl = ro === "comum" ? p.manga : 0, topo = /regata|cavada|top/.test(ro) || (ro === "comum" && !p.manga);
       var pa = sl ? '<circle cx="' + f1(S[0] - w[0] * .42) + '" cy="' + f1(S[1] - 2 - mu * 3) + '" r="' + f1(w[0] * .74) + '" fill="' + c1 + '"/>' : '<circle cx="' + f1(S[0] - w[0] * (topo ? .22 : .4)) + '" cy="' + f1(S[1] - mu * 3) + '" r="' + f1(w[0] * (topo ? .78 : 1)) + '" fill="url(#sk' + uid + ')"/>';
       if (!sl) z += pa;
       /* mão: aberta, com halter, com hambúrguer ou com a garrafa de água */
@@ -4631,9 +4631,75 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     /* onde a fita passa, para o mapa de medidas */
     function pr(y, lado) { var v = perna ? perna(y) : [I(y), L(y)]; return { c: [lado * (v[0] + v[1]) / 2, y, (v[1] - v[0]) / 2 + 2], a: 0 }; }
     reg.cintura = { c: [0, 345, larg(345) + 3], a: 0 }; reg.quadril = { c: [0, 462, (ro === "comum" ? larg(462) : L(462)) + 3], a: 0 }; reg.torax = { c: [0, 258, larg(258) + 3], a: 0 }; reg.pescoco = { c: [0, 140, nk + 4], a: 0 }; reg.coxa = pr(585, 1); reg.panturrilha = pr(718, -1);
+    var gyc = /top/.test(ro) ? 224 : ro === "biquini" ? 250 : /regata|cavada/.test(ro) ? 318 : Math.round((160 + (p.hem || 450)) / 2) + 8, gyb = Math.min(560, Math.round((470 + (p.perna || 640)) / 2));
+    s = estampa(s, p, uid, [[c1, "c"], [c2, "b"]], { c: { x: 0, y: gyc, w: Math.min(200, L(gyc) * 1.7) }, b: { x: L(gyb) * .46, y: gyb, w: Math.max(44, L(gyb) * .78) } });
     return { s: s, reg: reg, ext: ext };
   }
 
+  /* ---------- v69: modelos e estampas das roupas (sugestão do Lorenzo) ---------- */
+  var ESTAMPAS = [["lisa", "Lisa"], ["listras", "Listras"], ["bolinhas", "Bolinhas"], ["xadrez", "Xadrez"], ["camuflado", "Camuflado"], ["estrelas", "Estrelas"], ["coracoes", "Corações"], ["capivara", "Capivara"], ["capilaranja", "Capivara com laranja"], ["capirosto", "Rosto de capivara"], ["capigigante", "Capivara gigante"]];
+  function contraste(h) { var v = parseInt(String(h || "#888888").slice(1, 7), 16); return (((v >> 16) & 255) * 299 + ((v >> 8) & 255) * 587 + (v & 255) * 114) / 1000 > 150 ? "#20242b" : "#ffffff"; }
+  function marca(h, n) { var v = parseInt(String(h).slice(1, 7), 16), b = v & 255; b = b >= 240 ? b - n : b + n; return "#" + ((v & 0xffff00) | b).toString(16).padStart(6, "0"); }
+  function capi(c, o, lar) {
+    return '<path d="M3 20C2 12 8 7 16 7H26C29 5 33 5 35 8C37 10 37 14 35 16L31 17C30 21 27 23 23 23H7C4.5 23 3 22 3 20Z" fill="' + c + '"/><ellipse cx="28.5" cy="5.6" rx="1.8" ry="2.3" fill="' + c + '"/>' +
+      '<rect x="6.5" y="20.5" width="3.6" height="5.5" rx="1.3" fill="' + c + '"/><rect x="21" y="20.5" width="3.6" height="5.5" rx="1.3" fill="' + c + '"/><circle cx="31" cy="10.2" r="1.15" fill="' + o + '"/><circle cx="35.4" cy="12.2" r=".85" fill="' + o + '"/>' +
+      (lar ? '<circle cx="30.5" cy="1.4" r="3.6" fill="#f39c12" stroke="#c46f00" stroke-width=".6"/><path d="M30.6-2.1q2.2-2.2 4.4-.9" stroke="#2f9e4f" stroke-width="1.5" fill="none" stroke-linecap="round"/>' : "");
+  }
+  function rosto(c, o) {
+    return '<ellipse cx="5.5" cy="5" rx="3.2" ry="2.8" fill="' + c + '"/><ellipse cx="22.5" cy="5" rx="3.2" ry="2.8" fill="' + c + '"/><path d="M4 10C4 4 9 2 14 2S24 4 24 10V20C24 26 20 29 14 29S4 26 4 20Z" fill="' + c + '"/>' +
+      '<circle cx="9.5" cy="12" r="1.7" fill="' + o + '"/><circle cx="18.5" cy="12" r="1.7" fill="' + o + '"/><ellipse cx="14" cy="22" rx="6.4" ry="4.6" fill="' + o + '" opacity=".22"/><ellipse cx="11.8" cy="21" rx="1.1" ry="1.4" fill="' + o + '"/><ellipse cx="16.2" cy="21" rx="1.1" ry="1.4" fill="' + o + '"/>';
+  }
+  function estrela(x, y, r, c) { var p = []; for (var i = 0; i < 10; i++) { var a = Math.PI / 5 * i - Math.PI / 2, q = i % 2 ? r * .45 : r; p.push((x + Math.cos(a) * q).toFixed(1) + "," + (y + Math.sin(a) * q).toFixed(1)); } return '<polygon points="' + p.join(" ") + '" fill="' + c + '"/>'; }
+  function coracao(x, y, s, c) { return '<path transform="translate(' + x + " " + y + ") scale(" + s + ')" d="M0 6C-8 0-6-7 0-3C6-7 8 0 0 6Z" fill="' + c + '"/>'; }
+  /* t: estampa; c: cor da estampa; id: único na página */
+  function padrao(t, c, id, g) {
+    var W = 40, H = 40, z = "", o = contraste(c);
+    if (t === "listras") { W = H = 26; z = '<rect width="26" height="10" fill="' + c + '"/>'; }
+    else if (t === "bolinhas") { W = H = 30; z = '<circle cx="7.5" cy="7.5" r="5" fill="' + c + '"/><circle cx="22.5" cy="22.5" r="5" fill="' + c + '"/>'; }
+    else if (t === "xadrez") { W = H = 44; z = '<rect width="44" height="15" fill="' + c + '" opacity=".45"/><rect width="15" height="44" fill="' + c + '" opacity=".45"/><path d="M0 31H44M31 0V44" stroke="' + c + '" stroke-width="2" opacity=".6"/>'; }
+    else if (t === "camuflado") {
+      W = H = 96;
+      z = '<path d="M6 16c10-12 28-8 32 3s-6 19-19 17S-3 27 6 16z" fill="' + c + '" opacity=".75"/><path d="M52 6c14-6 30 2 30 13s-14 14-24 10-20-17-6-23z" fill="#000" opacity=".22"/>' +
+        '<path d="M44 44c12-8 34-4 36 8s-12 20-26 18-22-18-10-26z" fill="' + c + '" opacity=".55"/><path d="M4 58c10-6 26 0 26 12s-12 20-22 16-14-22-4-28z" fill="#000" opacity=".2"/>' +
+        '<path d="M70 74c10-4 22 2 22 10s-8 12-16 10-14-16-6-20z" fill="' + c + '" opacity=".75"/><path d="M30 80c8-4 16 0 16 6s-8 10-14 8-8-10-2-14z" fill="' + c + '" opacity=".4"/>';
+    }
+    else if (t === "estrelas") { W = H = 44; z = estrela(11, 11, 7.5, c) + estrela(33, 33, 7.5, c); }
+    else if (t === "coracoes") { W = H = 44; z = coracao(11, 11, 1.2, c) + coracao(33, 33, 1.2, c); }
+    else if (t === "capivara" || t === "capilaranja") { W = 80; H = 66; var l = t === "capilaranja"; z = '<g transform="translate(3 7)">' + capi(c, o, l) + '</g><g transform="translate(42 40)">' + capi(c, o, l) + "</g>"; }
+    else if (t === "capirosto") { W = 64; H = 70; z = '<g transform="translate(3 3)">' + rosto(c, o) + '</g><g transform="translate(35 38)">' + rosto(c, o) + "</g>"; }
+    else if (t === "capigigante") {
+      g = g || { x: 0, y: 300, w: 120 }; var k = g.w / 38, cx = 1000 - g.w / 2, cy = 1000 - 13 * k;
+      return '<pattern id="' + id + '" patternUnits="userSpaceOnUse" x="' + (g.x - 1000).toFixed(1) + '" y="' + (g.y - 1000).toFixed(1) + '" width="2000" height="2000"><g transform="translate(' + cx.toFixed(1) + " " + cy.toFixed(1) + ") scale(" + k.toFixed(3) + ')">' + capi(c, o, false) + "</g></pattern>";
+    }
+    else return "";
+    return '<pattern id="' + id + '" patternUnits="userSpaceOnUse" width="' + W + '" height="' + H + '">' + z + "</pattern>";
+  }
+  /* cobre com a estampa cada peça pintada com a cor da roupa (a cor recebe uma marca única quando há estampa) */
+  function estampa(s, p, uid, pares, geo) {
+    if (!p.est || (!p.est.c && !p.est.b)) return s;
+    var defs = "";
+    ["c", "b"].forEach(function (k) { if (p.est[k]) defs += padrao(p.est[k].t, p.est[k].cor, "es" + k + uid, geo && geo[k]); });
+    pares.forEach(function (pr) {
+      var k = pr[1]; if (!p.est[k] || !pr[0]) return;
+      var re = new RegExp("<(path|circle|ellipse|rect)\\b([^>]*?)\\sfill=\"" + pr[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\"([^>]*?)/>", "g");
+      s = s.replace(re, function (m, tg, a, b) { var g = ((a + " " + b).match(/\s(d|cx|cy|r|rx|ry|x|y|width|height|transform)="[^"]*"/g) || []).join(""); return m + "<" + tg + g + ' fill="url(#es' + k + uid + ')"/>'; });
+    });
+    return "<defs>" + defs + "</defs>" + s;
+  }
+  /* modelo escolhido vale em qualquer fase: manga e comprimento da perna */
+  function vestir(p, o) {
+    var MC = { curta: .3, longa: .97, sem: 0 }, MB = { bermuda: 640, calca: 836 }, mc = MC[o.mCima], mb = MB[o.mBaixo];
+    if (mc != null || mb != null) {
+      if (p.roupa !== "comum") { p.roupa = "comum"; p.hem = Math.max(p.hem || 0, 450); if (mc == null) p.manga = .3; if (mb == null && !(p.perna >= 560)) p.perna = 640; }
+      if (mc != null) p.manga = mc; if (mb != null) p.perna = mb;
+    }
+    var conv = false;
+    if (mc === 0 && /^(comum|regata|cavada|semcamisa|topcalca|topshort)$/.test(p.roupa)) { conv = p.roupa === "comum"; p.roupa = o.sexo === "m" ? (p.roupa === "cavada" ? "cavada" : "regata") : (p.perna >= 700 ? "topcalca" : "topshort"); }
+    p.est = {};
+    if (o.eCima && o.eCima !== "lisa") { p.est.c = { t: o.eCima, cor: o.ecCima || contraste(p.cor[0]) }; p.cor[0] = marca(p.cor[0], 1); }
+    if (o.eBaixo && o.eBaixo !== "lisa") { p.est.b = { t: o.eBaixo, cor: o.ecBaixo || contraste(p.cor[1]) }; p.cor[1] = marca(p.cor[1], 2); }
+    if (conv || !p.cor[2]) p.cor[2] = p.cor[1];
+  }
   /* ---------- do IMC para a figura ---------- */
   /* posição na sequência de 11 etapas: 0 = obesidade grau III, 5 = magro, 10 = muito forte */
   function pos(imc, forte) {
@@ -4650,6 +4716,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       if (st <= 2 && p.perna < 500) p.perna = ANC[sx][8][8];
     }
     if (o.cima) p.cor[0] = o.cima; if (o.baixo) { p.cor[1] = o.baixo; p.cor[2] = parseInt(o.baixo.substr(1, 2), 16) + parseInt(o.baixo.substr(3, 2), 16) + parseInt(o.baixo.substr(5, 2), 16) > 560 ? "#5b6875" : "#ffffff"; }
+    vestir(p, o);
     p.item = o.item || null; if (o.mapa) p.rE = p.rD = 0;
     if (p.item && p.rD > .4) p.rD = 1; if (o.festa) p.rE = 1; if (o.tchau != null) { p.rE = o.tchau; p.halter = 0; }
     return p;
@@ -4701,7 +4768,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       z += membro(E, W, we, wp, sk, 2 + mu * 4, 3 + mu * 4) + membro(S, E, wo, we, sk, 3 + mu * 8, 3 + mu * 7);
       if (item === "hamburguer") z += '<g transform="translate(' + P(W[0] + 10, W[1] - 20) + ') rotate(8) scale(3.3)">' + HAMB + "</g>"; else if (item) z += '<g transform="translate(' + P(W[0] + 7, W[1] - 22) + ') rotate(6) scale(3.1)">' + GARR + "</g>";
       z += '<circle cx="' + f1(W[0] + 3) + '" cy="' + f1(W[1] + 2) + '" r="' + f1(wp + 5.5) + '" fill="' + sk + '" stroke="' + esc(sk, .76) + '" stroke-width="2.4"/>';
-      if (!gym) z += membro(S, [lerp(S[0], E[0], .5 + p.manga * .38), lerp(S[1], E[1], .5 + p.manga * .38)], wo + 4 + lo * 4, lerp(wo, we, .6) + 6 + lo * 6, cb, 3, 3);
+      if (!gym && p.manga > 0) z += membro(S, [lerp(S[0], E[0], .5 + p.manga * .38), lerp(S[1], E[1], .5 + p.manga * .38)], wo + 4 + lo * 4, lerp(wo, we, .6) + 6 + lo * 6, cb, 3, 3);
       return z;
     }
     s += '<ellipse cx="0" cy="868" rx="' + f0(80 + g * 40) + '" ry="9" fill="#0d2b33" opacity=".14"/>';
@@ -4728,7 +4795,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     rosto += M ? '<path d="M38 -22C36 -62 -20 -66 -38 -34C-46 -14 -40 14 -33 24C-28 22 -24 16 -22 8C-18 4 -14 0 -14 -14C-12 -24 0 -24 10 -27C22 -26 32 -26 38 -22Z" fill="' + HAIR + '"/>' : '<path d="M38 -20C38 -62 -18 -66 -38 -34C-48 -12 -42 22 -32 32C-20 26 -16 12 -15 -4C-4 -10 14 -22 20 -34C26 -26 32 -22 38 -20Z" fill="' + HAIR + '"/>';
     rosto += '<ellipse cx="-9" cy="3" rx="7" ry="9.500" fill="' + SK + '"' + K2 + "/>";
     s += cab(rosto) + braco(ph, false, o.item);
-    return s;
+    return estampa(s, p, "w" + (++cont), [[c1, "c"], [esc(c1, .84), "c"], [c2, "b"], [esc(c2, .8), "b"]]);
   }
   var VB = [-305, -16, 610, 898];
   function svg(o, cls) { return '<svg class="' + (cls || "") + '" xmlns="http://www.w3.org/2000/svg" viewBox="' + VB.join(" ") + '" aria-hidden="true">' + desenha(o).s + "</svg>"; }
@@ -4759,9 +4826,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   window.DiarioPerfil.onMuda(avisa); window.DiarioSexo.onChange(avisa);
   function pesos() { return D.pesos.concat(D.injecoes).filter(function (r) { return r && r.data && typeof r.peso === "number" && r.peso > 0; }).sort(function (a, b) { var x = a.data + (a.hora || "99"), y = b.data + (b.hora || "99"); return x < y ? -1 : x > y ? 1 : 0; }); }
   function meds() { return D.medidas.filter(function (r) { return r && r.data; }).sort(function (a, b) { return a.data < b.data ? -1 : 1; }); }
-  function base() { return { sexo: window.DiarioSexo.get() === "masculino" ? "m" : "f", cima: window.DiarioPerfil.dado("roupaCima"), baixo: window.DiarioPerfil.dado("roupaBaixo") }; }
+  function base() { return { sexo: window.DiarioSexo.get() === "masculino" ? "m" : "f", cima: window.DiarioPerfil.dado("roupaCima"), baixo: window.DiarioPerfil.dado("roupaBaixo"), mCima: window.DiarioPerfil.dado("modCima"), mBaixo: window.DiarioPerfil.dado("modBaixo"), eCima: window.DiarioPerfil.dado("estCima"), eBaixo: window.DiarioPerfil.dado("estBaixo"), ecCima: window.DiarioPerfil.dado("estCorCima"), ecBaixo: window.DiarioPerfil.dado("estCorBaixo") }; }
   function opc(e, x) { var o = base(); o.imc = e ? e.vis : 23; o.forte = !!(e && e.forte); for (var k in x) o[k] = x[k]; return o; }
   window.DiarioFigura = {
+    estampas: ESTAMPAS, padrao: padrao, contraste: contraste,
     pesos: pesos,
     agora: function () { return avalia(pesos(), meds(), window.DiarioPerfil.altura()); },
     inicio: function () { return avalia(pesos().slice(0, 1), meds(), window.DiarioPerfil.altura(), true); },
@@ -5516,19 +5584,39 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   $("mh-pdf").addEventListener("click", pdfMed);
   window.DiarioMedidasHist = { dados: dadosHist, abrir: historicoMed, pdf: pdfMed, info: infoIx };
 
-  /* ---------- cores das roupas ---------- */
-  var CORES = [["#ffffff", "Branco"], ["#20242b", "Preto"], ["#8a94a0", "Cinza"], ["#d7263d", "Vermelho"], ["#f2762e", "Laranja"], ["#f4c430", "Amarelo"], ["#2f9e4f", "Verde"], ["#12a5a5", "Turquesa"], ["#2f7de1", "Azul"], ["#24386b", "Azul-marinho"], ["#7d55c7", "Roxo"], ["#ea5c9a", "Rosa"]];
+  /* ---------- roupas: modelo, cor, estampa e cor da estampa (v69) ---------- */
+  var CORES = [["#ffffff", "Branco"], ["#20242b", "Preto"], ["#8a94a0", "Cinza"], ["#d7263d", "Vermelho"], ["#f2762e", "Laranja"], ["#f4c430", "Amarelo"], ["#2f9e4f", "Verde"], ["#12a5a5", "Turquesa"], ["#2f7de1", "Azul"], ["#24386b", "Azul-marinho"], ["#7d55c7", "Roxo"], ["#ea5c9a", "Rosa"], ["#8b5a2b", "Marrom"]];
+  var GRUPOS = [["Cima", "Parte de cima", [["", "Automático"], ["curta", "Manga curta"], ["longa", "Manga longa"], ["sem", "Sem manga"]], "#1f9d8f"], ["Baixo", "Parte de baixo", [["", "Automático"], ["bermuda", "Bermuda"], ["calca", "Calça"]], "#2d3560"]];
+  var CHAVES = ["roupaCima", "roupaBaixo", "modCima", "modBaixo", "estCima", "estBaixo", "estCorCima", "estCorBaixo"], nsw = 0;
+  function amostra(t, cor, fundo) { var id = "sw" + (++nsw), pd = FG.padrao(t, cor, id, { x: 40, y: 42, w: 64 }); return '<svg viewBox="0 0 80 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + (pd ? "<defs>" + pd + "</defs>" : "") + '<rect width="80" height="80" fill="' + fundo + '"/>' + (pd ? '<rect width="80" height="80" fill="url(#' + id + ')"/>' : "") + "</svg>"; }
+  function radio(grupo, rotulo, cls) { var d = h("div", cls); d.setAttribute("role", "radiogroup"); d.setAttribute("aria-label", rotulo); return d; }
   function previa() {
     $("mc-fig").innerHTML = FG.svg(FG.agora(), {}, "");
-    Array.prototype.forEach.call(document.querySelectorAll("#mc-op [data-cor]"), function (b) { b.setAttribute("aria-checked", String(PF.dado(b.dataset.campo) === b.dataset.cor)); });
-    $("mc-orig").disabled = !PF.dado("roupaCima") && !PF.dado("roupaBaixo");
+    Array.prototype.forEach.call(document.querySelectorAll("#mc-op [data-campo]"), function (b) { var v = PF.dado(b.dataset.campo) || ""; b.setAttribute("aria-checked", String(v === b.dataset.valor)); });
+    GRUPOS.forEach(function (g) {
+      var fundo = PF.dado("roupa" + g[0]) || g[3], est = PF.dado("est" + g[0]) || "lisa", ce = PF.dado("estCor" + g[0]);
+      Array.prototype.forEach.call(document.querySelectorAll('#mc-op [data-campo="est' + g[0] + '"]'), function (b) { b.querySelector(".estbx").innerHTML = amostra(b.dataset.valor || "lisa", ce || FG.contraste(fundo), fundo); });
+      var w = $("mc-ec" + g[0]); w.hidden = est === "lisa";
+    });
+    $("mc-orig").disabled = !CHAVES.some(function (k) { return PF.dado(k); });
   }
-  [["roupaCima", "Parte de cima"], ["roupaBaixo", "Parte de baixo"]].forEach(function (g) {
-    var d = h("div", "corgr"); d.setAttribute("role", "radiogroup"); d.setAttribute("aria-label", g[1]);
-    CORES.forEach(function (c) { var b = h("button", "corop"); b.style.background = c[0]; b.dataset.campo = g[0]; b.dataset.cor = c[0]; b.title = c[1]; b.setAttribute("role", "radio"); b.setAttribute("aria-label", c[1]); b.addEventListener("click", function () { PF.guarda(g[0], c[0]); }); d.appendChild(b); });
-    $("mc-op").appendChild(h("p", "mgrupo", g[1])); $("mc-op").appendChild(d);
+  GRUPOS.forEach(function (g) {
+    var op = $("mc-op"), X = g[0], d;
+    op.appendChild(h("p", "mgrupo", g[1]));
+    op.appendChild(h("p", "rpsub", "Modelo")); d = radio(X, "Modelo da " + g[1].toLowerCase(), "rpchips");
+    g[2].forEach(function (m) { var b = h("button", "rpchip", m[1]); b.type = "button"; b.dataset.campo = "mod" + X; b.dataset.valor = m[0]; b.setAttribute("role", "radio"); b.addEventListener("click", function () { PF.guarda("mod" + X, m[0] || null); }); d.appendChild(b); });
+    op.appendChild(d);
+    op.appendChild(h("p", "rpsub", "Cor")); d = radio(X, "Cor da " + g[1].toLowerCase(), "corgr");
+    CORES.forEach(function (c) { var b = h("button", "corop"); b.type = "button"; b.style.background = c[0]; b.dataset.campo = "roupa" + X; b.dataset.valor = c[0]; b.title = c[1]; b.setAttribute("role", "radio"); b.setAttribute("aria-label", c[1]); b.addEventListener("click", function () { PF.guarda("roupa" + X, c[0]); }); d.appendChild(b); });
+    op.appendChild(d);
+    op.appendChild(h("p", "rpsub", "Estampa")); d = radio(X, "Estampa da " + g[1].toLowerCase(), "estgr");
+    FG.estampas.forEach(function (e) { var b = h("button", "estop"); b.type = "button"; b.dataset.campo = "est" + X; b.dataset.valor = e[0] === "lisa" ? "" : e[0]; b.title = e[1]; b.setAttribute("role", "radio"); b.setAttribute("aria-label", e[1]); b.addEventListener("click", function () { PF.guarda("est" + X, e[0] === "lisa" ? null : e[0]); }); var c = h("span", "estnm", e[1]); var f = h("span", "estbx"); b.appendChild(f); b.appendChild(c); d.appendChild(b); });
+    op.appendChild(d);
+    var w = h("div"); w.id = "mc-ec" + X; w.appendChild(h("p", "rpsub", "Cor da estampa")); d = radio(X, "Cor da estampa da " + g[1].toLowerCase(), "corgr");
+    CORES.forEach(function (c) { var b = h("button", "corop"); b.type = "button"; b.style.background = c[0]; b.dataset.campo = "estCor" + X; b.dataset.valor = c[0]; b.title = c[1]; b.setAttribute("role", "radio"); b.setAttribute("aria-label", c[1]); b.addEventListener("click", function () { PF.guarda("estCor" + X, c[0]); }); d.appendChild(b); });
+    w.appendChild(d); op.appendChild(w);
   });
-  $("mc-orig").addEventListener("click", function () { PF.guarda("roupaCima", null); PF.guarda("roupaBaixo", null); });
+  $("mc-orig").addEventListener("click", function () { CHAVES.forEach(function (k) { PF.guarda(k, null); }); });
   $("med-cor").addEventListener("click", function () { abre("m-cor"); previa(); });
 
   /* ---------- telas ---------- */
@@ -6271,5 +6359,6 @@ html .nav button{font-size:min(.72rem,2.95vw);padding-left:1px;padding-right:1px
   window.Calendario = { abrir: abrir, ligar: ligar, longa: longa };
 })();
 </script>
+<style>.rpsub{font-size:.9rem;font-weight:700;opacity:.8;margin:12px 0 4px}.rpchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}.rpchip{min-height:42px;padding:8px 16px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--fg) 30%,transparent);background:transparent;color:inherit;font:inherit;font-weight:600}.rpchip[aria-checked=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg,#fff)}.estgr{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:2px 0 4px}.estop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:transparent;color:inherit;font:inherit;min-height:0}.estbx{display:block;width:100%;max-width:58px;aspect-ratio:1;border-radius:12px;overflow:hidden;border:2px solid color-mix(in srgb,var(--fg) 25%,transparent)}.estbx svg{display:block;width:100%!important;height:100%!important;min-width:0!important}.estnm{font-size:.7rem;line-height:1.15;text-align:center}.estop[aria-checked=true] .estbx{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--accent)}.estop[aria-checked=true] .estnm{font-weight:800}#mc-op .corgr{grid-template-columns:repeat(7,1fr)}#mc-fig svg{min-width:0}</style>
 </body>
 </html>
