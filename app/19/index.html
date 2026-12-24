@@ -1178,7 +1178,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
       </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão O_v69-APP17</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão O_v71-APP19</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
@@ -4631,12 +4631,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     /* onde a fita passa, para o mapa de medidas */
     function pr(y, lado) { var v = perna ? perna(y) : [I(y), L(y)]; return { c: [lado * (v[0] + v[1]) / 2, y, (v[1] - v[0]) / 2 + 2], a: 0 }; }
     reg.cintura = { c: [0, 345, larg(345) + 3], a: 0 }; reg.quadril = { c: [0, 462, (ro === "comum" ? larg(462) : L(462)) + 3], a: 0 }; reg.torax = { c: [0, 258, larg(258) + 3], a: 0 }; reg.pescoco = { c: [0, 140, nk + 4], a: 0 }; reg.coxa = pr(585, 1); reg.panturrilha = pr(718, -1);
-    s = estampa(s, p, uid, [[c1, "c"], [c2, "b"]]);
+    var gyc = /top/.test(ro) ? 224 : ro === "biquini" ? 250 : /regata|cavada/.test(ro) ? 318 : Math.round((160 + (p.hem || 450)) / 2) + 8, gyb = Math.min(560, Math.round((470 + (p.perna || 640)) / 2));
+    s = estampa(s, p, uid, [[c1, "c"], [c2, "b"]], { c: { x: 0, y: gyc, w: Math.min(200, L(gyc) * 1.7) }, b: { x: L(gyb) * .46, y: gyb, w: Math.max(44, L(gyb) * .78) } });
     return { s: s, reg: reg, ext: ext };
   }
 
   /* ---------- v69: modelos e estampas das roupas (sugestão do Lorenzo) ---------- */
-  var ESTAMPAS = [["lisa", "Lisa"], ["listras", "Listras"], ["bolinhas", "Bolinhas"], ["xadrez", "Xadrez"], ["camuflado", "Camuflado"], ["estrelas", "Estrelas"], ["coracoes", "Corações"], ["capivara", "Capivara"], ["capilaranja", "Capivara com laranja"], ["capirosto", "Rosto de capivara"]];
+  var ESTAMPAS = [["lisa", "Lisa"], ["listras", "Listras"], ["bolinhas", "Bolinhas"], ["xadrez", "Xadrez"], ["camuflado", "Camuflado"], ["estrelas", "Estrelas"], ["coracoes", "Corações"], ["capivara", "Capivara"], ["capilaranja", "Capivara com laranja"], ["capirosto", "Rosto de capivara"], ["capigigante", "Capivara gigante"]];
   function contraste(h) { var v = parseInt(String(h || "#888888").slice(1, 7), 16); return (((v >> 16) & 255) * 299 + ((v >> 8) & 255) * 587 + (v & 255) * 114) / 1000 > 150 ? "#20242b" : "#ffffff"; }
   function marca(h, n) { var v = parseInt(String(h).slice(1, 7), 16), b = v & 255; b = b >= 240 ? b - n : b + n; return "#" + ((v & 0xffff00) | b).toString(16).padStart(6, "0"); }
   function capi(c, o, lar) {
@@ -4651,7 +4652,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function estrela(x, y, r, c) { var p = []; for (var i = 0; i < 10; i++) { var a = Math.PI / 5 * i - Math.PI / 2, q = i % 2 ? r * .45 : r; p.push((x + Math.cos(a) * q).toFixed(1) + "," + (y + Math.sin(a) * q).toFixed(1)); } return '<polygon points="' + p.join(" ") + '" fill="' + c + '"/>'; }
   function coracao(x, y, s, c) { return '<path transform="translate(' + x + " " + y + ") scale(" + s + ')" d="M0 6C-8 0-6-7 0-3C6-7 8 0 0 6Z" fill="' + c + '"/>'; }
   /* t: estampa; c: cor da estampa; id: único na página */
-  function padrao(t, c, id) {
+  function padrao(t, c, id, g) {
     var W = 40, H = 40, z = "", o = contraste(c);
     if (t === "listras") { W = H = 26; z = '<rect width="26" height="10" fill="' + c + '"/>'; }
     else if (t === "bolinhas") { W = H = 30; z = '<circle cx="7.5" cy="7.5" r="5" fill="' + c + '"/><circle cx="22.5" cy="22.5" r="5" fill="' + c + '"/>'; }
@@ -4666,14 +4667,18 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     else if (t === "coracoes") { W = H = 44; z = coracao(11, 11, 1.2, c) + coracao(33, 33, 1.2, c); }
     else if (t === "capivara" || t === "capilaranja") { W = 80; H = 66; var l = t === "capilaranja"; z = '<g transform="translate(3 7)">' + capi(c, o, l) + '</g><g transform="translate(42 40)">' + capi(c, o, l) + "</g>"; }
     else if (t === "capirosto") { W = 64; H = 70; z = '<g transform="translate(3 3)">' + rosto(c, o) + '</g><g transform="translate(35 38)">' + rosto(c, o) + "</g>"; }
+    else if (t === "capigigante") {
+      g = g || { x: 0, y: 300, w: 120 }; var k = g.w / 38, cx = 1000 - g.w / 2, cy = 1000 - 13 * k;
+      return '<pattern id="' + id + '" patternUnits="userSpaceOnUse" x="' + (g.x - 1000).toFixed(1) + '" y="' + (g.y - 1000).toFixed(1) + '" width="2000" height="2000"><g transform="translate(' + cx.toFixed(1) + " " + cy.toFixed(1) + ") scale(" + k.toFixed(3) + ')">' + capi(c, o, false) + "</g></pattern>";
+    }
     else return "";
     return '<pattern id="' + id + '" patternUnits="userSpaceOnUse" width="' + W + '" height="' + H + '">' + z + "</pattern>";
   }
   /* cobre com a estampa cada peça pintada com a cor da roupa (a cor recebe uma marca única quando há estampa) */
-  function estampa(s, p, uid, pares) {
+  function estampa(s, p, uid, pares, geo) {
     if (!p.est || (!p.est.c && !p.est.b)) return s;
     var defs = "";
-    ["c", "b"].forEach(function (k) { if (p.est[k]) defs += padrao(p.est[k].t, p.est[k].cor, "es" + k + uid); });
+    ["c", "b"].forEach(function (k) { if (p.est[k]) defs += padrao(p.est[k].t, p.est[k].cor, "es" + k + uid, geo && geo[k]); });
     pares.forEach(function (pr) {
       var k = pr[1]; if (!p.est[k] || !pr[0]) return;
       var re = new RegExp("<(path|circle|ellipse|rect)\\b([^>]*?)\\sfill=\"" + pr[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\"([^>]*?)/>", "g");
@@ -4688,9 +4693,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       if (p.roupa !== "comum") { p.roupa = "comum"; p.hem = Math.max(p.hem || 0, 450); if (mc == null) p.manga = .3; if (mb == null && !(p.perna >= 560)) p.perna = 640; }
       if (mc != null) p.manga = mc; if (mb != null) p.perna = mb;
     }
+    var conv = false;
+    if (mc === 0 && /^(comum|regata|cavada|semcamisa|topcalca|topshort)$/.test(p.roupa)) { conv = p.roupa === "comum"; p.roupa = o.sexo === "m" ? (p.roupa === "cavada" ? "cavada" : "regata") : (p.perna >= 700 ? "topcalca" : "topshort"); }
     p.est = {};
     if (o.eCima && o.eCima !== "lisa") { p.est.c = { t: o.eCima, cor: o.ecCima || contraste(p.cor[0]) }; p.cor[0] = marca(p.cor[0], 1); }
     if (o.eBaixo && o.eBaixo !== "lisa") { p.est.b = { t: o.eBaixo, cor: o.ecBaixo || contraste(p.cor[1]) }; p.cor[1] = marca(p.cor[1], 2); }
+    if (conv || !p.cor[2]) p.cor[2] = p.cor[1];
   }
   /* ---------- do IMC para a figura ---------- */
   /* posição na sequência de 11 etapas: 0 = obesidade grau III, 5 = magro, 10 = muito forte */
@@ -5580,7 +5588,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   var CORES = [["#ffffff", "Branco"], ["#20242b", "Preto"], ["#8a94a0", "Cinza"], ["#d7263d", "Vermelho"], ["#f2762e", "Laranja"], ["#f4c430", "Amarelo"], ["#2f9e4f", "Verde"], ["#12a5a5", "Turquesa"], ["#2f7de1", "Azul"], ["#24386b", "Azul-marinho"], ["#7d55c7", "Roxo"], ["#ea5c9a", "Rosa"], ["#8b5a2b", "Marrom"]];
   var GRUPOS = [["Cima", "Parte de cima", [["", "Automático"], ["curta", "Manga curta"], ["longa", "Manga longa"], ["sem", "Sem manga"]], "#1f9d8f"], ["Baixo", "Parte de baixo", [["", "Automático"], ["bermuda", "Bermuda"], ["calca", "Calça"]], "#2d3560"]];
   var CHAVES = ["roupaCima", "roupaBaixo", "modCima", "modBaixo", "estCima", "estBaixo", "estCorCima", "estCorBaixo"], nsw = 0;
-  function amostra(t, cor, fundo) { var id = "sw" + (++nsw), pd = FG.padrao(t, cor, id); return '<svg viewBox="0 0 60 60" aria-hidden="true">' + (pd ? "<defs>" + pd + "</defs>" : "") + '<rect width="60" height="60" fill="' + fundo + '"/>' + (pd ? '<rect width="60" height="60" fill="url(#' + id + ')"/>' : "") + "</svg>"; }
+  function amostra(t, cor, fundo) { var id = "sw" + (++nsw), pd = FG.padrao(t, cor, id, { x: 40, y: 42, w: 64 }); return '<svg viewBox="0 0 80 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + (pd ? "<defs>" + pd + "</defs>" : "") + '<rect width="80" height="80" fill="' + fundo + '"/>' + (pd ? '<rect width="80" height="80" fill="url(#' + id + ')"/>' : "") + "</svg>"; }
   function radio(grupo, rotulo, cls) { var d = h("div", cls); d.setAttribute("role", "radiogroup"); d.setAttribute("aria-label", rotulo); return d; }
   function previa() {
     $("mc-fig").innerHTML = FG.svg(FG.agora(), {}, "");
@@ -6351,6 +6359,7 @@ html .nav button{font-size:min(.72rem,2.95vw);padding-left:1px;padding-right:1px
   window.Calendario = { abrir: abrir, ligar: ligar, longa: longa };
 })();
 </script>
-<style>.rpsub{font-size:.9rem;font-weight:700;opacity:.8;margin:12px 0 4px}.rpchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}.rpchip{min-height:42px;padding:8px 16px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--fg) 30%,transparent);background:transparent;color:inherit;font:inherit;font-weight:600}.rpchip[aria-checked=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg,#fff)}.estgr{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:2px 0 4px}.estop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:transparent;color:inherit;font:inherit;min-height:0}.estbx{display:block;width:100%;max-width:58px;aspect-ratio:1;border-radius:12px;overflow:hidden;border:2px solid color-mix(in srgb,var(--fg) 25%,transparent)}.estbx svg{display:block;width:100%;height:100%}.estnm{font-size:.7rem;line-height:1.15;text-align:center}.estop[aria-checked=true] .estbx{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--accent)}.estop[aria-checked=true] .estnm{font-weight:800}#mc-op .corgr{grid-template-columns:repeat(7,1fr)}</style>
+<style>.rpsub{font-size:.9rem;font-weight:700;opacity:.8;margin:12px 0 4px}.rpchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}.rpchip{min-height:42px;padding:8px 16px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--fg) 30%,transparent);background:transparent;color:inherit;font:inherit;font-weight:600}.rpchip[aria-checked=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg,#fff)}.estgr{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:2px 0 4px}.estop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:transparent;color:inherit;font:inherit;min-height:0}.estbx{display:block;width:100%;max-width:58px;aspect-ratio:1;border-radius:12px;overflow:hidden;border:2px solid color-mix(in srgb,var(--fg) 25%,transparent)}.estbx svg{display:block;width:100%!important;height:100%!important;min-width:0!important}.estnm{font-size:.7rem;line-height:1.15;text-align:center}.estop[aria-checked=true] .estbx{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--accent)}.estop[aria-checked=true] .estnm{font-weight:800}#mc-op .corgr{grid-template-columns:repeat(7,1fr)}#mc-fig svg{min-width:0}</style>
+<style>/* v71: o ícone do calendário fica só dentro do campo de data */.dtw>button.dtc{overflow:hidden;width:46px!important;max-width:46px}.dtw>button.dtc svg,.cdtw>button svg{width:21px!important;height:21px!important;max-width:21px!important;min-width:0!important;flex:none;pointer-events:none}.field,.dtw{min-width:0}</style>
 </body>
 </html>
