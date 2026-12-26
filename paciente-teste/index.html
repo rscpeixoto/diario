@@ -921,7 +921,7 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
 <header>
 <h1>Diário de Aplicações</h1>
 <div class="hright"><span class="sub" id="status">Carregando…</span>
-<button type="button" class="gearbtn" id="ir-bk" data-ic="bk" aria-label="Ir para o backup" title="Backup"></button>
+<button type="button" class="gearbtn" id="ir-bk" data-ic="bk" aria-label="Baixar todos os dados" title="Baixar todos os dados"></button>
 <div class="gearwrap">
         <button type="button" class="gearbtn" id="gear" aria-label="Configurações de aparência" aria-haspopup="true" aria-expanded="false" aria-controls="palmenu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -930,7 +930,6 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
       </div>
 </div>
 </header>
-<div class="bkwarn" id="bk-warn" hidden><b>Hora de fazer um backup.</b> Há alterações que ainda não foram salvas em arquivo. <button type="button" class="small" id="bk-warn-btn">Salvar agora</button> <button type="button" class="small" id="bk-warn-nao">Agora não</button></div>
 <main>
 <div class="view" id="v-inicio">
 <div id="falta-topo" hidden></div>
@@ -1018,56 +1017,24 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
 <div class="view" id="v-cadastros">
 <section class="card" id="backup-card" aria-labelledby="h-bk">
     <button type="button" class="bkhead" id="bk-toggle" aria-expanded="false" aria-controls="bk-body">
-      <span class="bktt"><span class="bkttl" id="h-bk">Backup dos seus dados</span><span class="bksub">Faça o backup sempre antes de sair</span></span>
+      <span class="bktt"><span class="bkttl" id="h-bk">Baixar todos os dados</span><span class="bksub">Neste aparelho ou na nuvem</span></span>
       <span class="bkchev" aria-hidden="true">▾</span>
     </button>
-    
     <div id="bk-body" hidden>
-      <p class="note" style="margin:10px 0">Seus registros ficam <b>só neste aparelho</b>. Se você perder o celular ou limpar o navegador sem ter um backup, eles se perdem. <b>Faça o backup toda vez antes de sair</b> e guarde uma cópia fora do aparelho.</p>
+      <p class="note" style="margin:10px 0">Um arquivo com tudo o que você registrou, para guardar uma cópia sua ou levar para outro aparelho.</p>
       <div class="bkrow">
-        <button type="button" class="primary" id="bk-save">Salvar backup</button>
-        <button type="button" id="bk-restore">Restaurar backup</button>
-        <button type="button" id="bk-share" hidden>Compartilhar backup</button>
-        <input type="file" id="bk-file" accept=".json,application/json" hidden>
+        <button type="button" class="primary" id="bk-save">Baixar todos os dados</button>
+        <button type="button" id="bk-restore">Trazer dados de um arquivo</button>
+        <input type="file" id="bk-file" accept=".json,.txt,application/json,text/plain" hidden>
       </div>
-      <p class="note" id="bk-status" style="margin:10px 0 0"></p>
-      <p class="note" id="bk-restore-hint" style="margin:6px 0 0" hidden>Já usava o diário em outro aparelho? Toque em “Restaurar backup” e escolha o arquivo salvo.</p>
+      <p class="note" id="bk-status" style="margin:10px 0 0" hidden></p>
       <div class="msg" id="bk-msg" role="status" aria-live="polite"></div>
-      <button type="button" class="bkhow" id="bk-guide-btn" aria-expanded="false" aria-controls="bk-guide">Como fazer o backup</button>
-      <div class="bkguide" id="bk-guide" hidden>
-        <div class="bktabs" role="tablist" aria-label="Seu aparelho">
-          <button type="button" class="bktab" role="tab" data-dev="android" aria-selected="false">Android</button>
-          <button type="button" class="bktab" role="tab" data-dev="iphone" aria-selected="false">iPhone</button>
-          <button type="button" class="bktab" role="tab" data-dev="pc" aria-selected="false">Computador</button>
-        </div>
-        <div class="bkpanel" data-dev="android" role="tabpanel" hidden>
-          <ol>
-            <li>Toque em <b>Salvar backup</b>. O arquivo vai para a pasta <b>Downloads</b>.</li>
-            <li>Guarde uma cópia fora do aparelho, por exemplo no <b>Google Drive</b>: toque em <b>Compartilhar backup</b> e escolha o Drive, ou envie o arquivo para você mesmo.</li>
-            <li>Trocou de celular? Abra o diário, toque em <b>Restaurar backup</b> e escolha o arquivo.</li>
-          </ol>
-        </div>
-        <div class="bkpanel" data-dev="iphone" role="tabpanel" hidden>
-          <ol>
-            <li>Toque em <b>Salvar backup</b>. O arquivo vai para o app <b>Arquivos</b>, na pasta Downloads.</li>
-            <li>Guarde uma cópia fora do aparelho: no app Arquivos, mova o arquivo para o <b>iCloud Drive</b>. Se aparecer o botão <b>Compartilhar backup</b>, também serve.</li>
-            <li>Trocou de aparelho? Toque em <b>Restaurar backup</b> e escolha o arquivo no app Arquivos.</li>
-          </ol>
-        </div>
-        <div class="bkpanel" data-dev="pc" role="tabpanel" hidden>
-          <ol>
-            <li>Clique em <b>Salvar backup</b>. O arquivo vai para a pasta <b>Downloads</b>.</li>
-            <li>Guarde uma cópia fora do computador, como no Google Drive, OneDrive ou iCloud. No Chrome ou Edge você também pode <b>ligar o backup automático</b> (abaixo): escolha uma pasta uma vez e o arquivo se atualiza sozinho.</li>
-            <li>Trocou de computador? Clique em <b>Restaurar backup</b> e escolha o arquivo.</li>
-          </ol>
-        </div>
-        <div class="bkrow bkextra">
-          <button type="button" id="bk-auto" hidden>Ligar backup automático</button>
-          <button type="button" id="bk-auto-resume" hidden>Reativar backup automático</button>
-        </div>
-        <p class="note" style="margin:10px 0 0">O celular e o computador <b>não se atualizam entre si</b>. O arquivo de backup contém dados de saúde: não o envie a grupos nem a desconhecidos.</p>
-      </div>
+      <div id="bk-auto-cx" hidden><p class="note" style="margin:10px 0 8px">Você já tinha ligado um arquivo que se atualiza sozinho neste computador. Ele continua funcionando.</p><button type="button" id="bk-auto">Desligar o arquivo automático</button></div>
     </div>
+  </section>
+<section class="card" id="in-card" aria-labelledby="h-in">
+    <button type="button" class="bkhead" id="in-toggle" aria-expanded="false" aria-controls="in-body"><span class="bktt"><span class="bkttl" id="h-in">Colocar na tela inicial</span><span class="bksub">No Android, no iPhone e no computador</span></span><span class="bkchev" aria-hidden="true">▾</span></button>
+    <div id="in-body" hidden><button type="button" class="primary" id="in-ja" style="width:100%;margin:12px 0 0" hidden>Instalar agora</button><div class="bktabs" role="tablist" aria-label="Seu aparelho" style="margin-top:12px"><button type="button" class="bktab" role="tab" id="in-t-android" aria-controls="in-p-android" data-dev="android" aria-selected="false">Android</button><button type="button" class="bktab" role="tab" id="in-t-iphone" aria-controls="in-p-iphone" data-dev="iphone" aria-selected="false">iPhone</button><button type="button" class="bktab" role="tab" id="in-t-pc" aria-controls="in-p-pc" data-dev="pc" aria-selected="false">Computador</button></div><div class="bkpanel" role="tabpanel" id="in-p-android" aria-labelledby="in-t-android" data-dev="android" hidden><div class="in-g"><div class="in-d in-android"><svg viewBox="0 0 200 260" role="img" aria-label="Chrome no Android: os três pontinhos ficam no alto, à direita, e o menu tem a opção Adicionar à tela inicial"><rect x="1.500" y="1.500" width="197" height="257" rx="24" fill="#fff" stroke="#5b737a" stroke-width="3"/><rect x="14" y="58" width="172" height="150" rx="10" fill="#dcebed"/><rect x="26" y="74" width="90" height="10" rx="5" fill="#a9c6ca"/><rect x="26" y="94" width="148" height="50" rx="8" fill="#bfd8dc"/><rect x="14" y="22" width="140" height="26" rx="13" fill="#e8eef0"/><text x="26" y="39" font-size="10" font-family="system-ui,sans-serif" fill="#14303a">rscpeixoto.github.io</text><g fill="#14303a"><circle cx="172" cy="28" r="2.600"/><circle cx="172" cy="35.500" r="2.600"/><circle cx="172" cy="43" r="2.600"/></g><rect x="44" y="56" width="142" height="122" rx="10" fill="#fff" stroke="#b9ccd0"/><rect x="56" y="70" width="70" height="8" rx="4" fill="#d5e0e2"/><rect x="56" y="92" width="92" height="8" rx="4" fill="#d5e0e2"/><rect x="48" y="110" width="134" height="30" rx="7" fill="#d3eef0"/><text x="55" y="129" font-size="11" font-weight="700" font-family="system-ui,sans-serif" fill="#14303a">Adicionar à tela inicial</text><rect x="56" y="154" width="80" height="8" rx="4" fill="#d5e0e2"/><g transform="translate(80 214) scale(0.85)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><circle cx="150" cy="26" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="150" y="30.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">1</text></g><g><circle cx="40" cy="125" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="40" y="129.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">2</text></g><g><circle cx="128" cy="231" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="128" y="235.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">3</text></g></svg></div><ol class="in-p"><li>Abra o Diário no <b>Google Chrome</b> e toque nos <b>três pontinhos</b>, no alto da tela, à direita.</li><li>Toque em <b>Adicionar à tela inicial</b>. Se aparecer a escolha, toque em <b>Instalar</b>.</li><li>Confirme em <b>Instalar</b> ou <b>Adicionar</b>. O ícone do Diário aparece junto dos outros aplicativos.</li></ol></div><ul class="in-n"><li><b>Não achou o ícone?</b> Procure por “Diário” na lista de aplicativos. Segure o ícone e arraste para a tela inicial.</li><li><b>Usa o navegador da Samsung?</b> Toque nos três risquinhos, embaixo, depois em <b>Adicionar página a</b> e <b>Tela inicial</b>.</li><li>Os registros que você já fez no Chrome continuam aparecendo.</li></ul></div><div class="bkpanel" role="tabpanel" id="in-p-iphone" aria-labelledby="in-t-iphone" data-dev="iphone" hidden><div class="in-g"><div class="in-d in-iphone"><svg viewBox="0 0 200 260" role="img" aria-label="Safari no iPhone: botão Compartilhar na barra de baixo e a opção Adicionar à Tela de Início"><rect x="1.500" y="1.500" width="197" height="257" rx="24" fill="#fff" stroke="#5b737a" stroke-width="3"/><rect x="14" y="58" width="172" height="150" rx="10" fill="#dcebed"/><rect x="26" y="74" width="90" height="10" rx="5" fill="#a9c6ca"/><rect x="26" y="94" width="148" height="50" rx="8" fill="#bfd8dc"/><rect x="70" y="12" width="60" height="13" rx="6.500" fill="#14303a"/><rect x="14" y="96" width="172" height="112" rx="12" fill="#fff" stroke="#b9ccd0"/><rect x="26" y="108" width="80" height="8" rx="4" fill="#d5e0e2"/><rect x="18" y="126" width="164" height="32" rx="8" fill="#d3eef0"/><text x="28" y="146" font-size="11" font-weight="700" font-family="system-ui,sans-serif" fill="#14303a">Adicionar à Tela de Início</text><rect x="26" y="170" width="90" height="8" rx="4" fill="#d5e0e2"/><rect x="26" y="188" width="70" height="8" rx="4" fill="#d5e0e2"/><rect x="14" y="216" width="172" height="30" rx="15" fill="#e8eef0"/><g stroke="#0a6cd6" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(100 231)"><path d="M-4 -3H-7V9H7V-3H4M0 4V-11M-4 -7L0 -11L4 -7"/></g><path d="M34 226l-5 5 5 5" stroke="#5b737a" stroke-width="2.200" fill="none"/><g fill="#5b737a"><circle cx="160" cy="231" r="2.200"/><circle cx="167" cy="231" r="2.200"/><circle cx="174" cy="231" r="2.200"/></g><g transform="translate(83 40) scale(0.95)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><circle cx="124" cy="231" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="124" y="235.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">1</text></g><g><circle cx="180" cy="126" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="180" y="130.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">2</text></g><g><circle cx="136" cy="59" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="136" y="63.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">3</text></g></svg></div><ol class="in-p"><li>Abra o Diário no <b>Safari</b> e toque em <b>Compartilhar</b>, o quadrado com a seta para cima. Se ele não aparecer, toque nos <b>três pontinhos</b> primeiro.</li><li>Role a lista e toque em <b>Adicionar à Tela de Início</b>. Não apareceu? Toque em <b>Ver Mais</b>.</li><li>Deixe <b>Abrir como app web</b> ligado, se aparecer, e toque em <b>Adicionar</b>. O ícone aparece na tela de início.</li></ol></div><ul class="in-n"><li><b>Já tinha registros no Safari?</b> No iPhone, o ícone novo começa vazio. Antes, no Safari, abra <b>Cadastros › Cópia no servidor</b> e crie ou copie o seu código. Depois abra o Diário pelo ícone, toque em <b>Já tenho um código</b> e digite. Tudo volta.</li><li>Daí em diante, abra sempre pelo ícone.</li><li>No iPad, os passos são os mesmos.</li></ul></div><div class="bkpanel" role="tabpanel" id="in-p-pc" aria-labelledby="in-t-pc" data-dev="pc" hidden><div class="in-g"><div class="in-d in-pc"><svg viewBox="0 0 320 210" role="img" aria-label="Chrome ou Edge no computador: ícone de instalar no fim da barra de endereço, menu de três pontinhos e botão Instalar"><rect x="1.500" y="1.500" width="317" height="178" rx="12" fill="#fff" stroke="#5b737a" stroke-width="3"/><path d="M130 180h60l8 24h-76z" fill="#8fa5ab"/><rect x="14" y="14" width="258" height="26" rx="13" fill="#e8eef0"/><text x="28" y="31" font-size="11" font-family="system-ui,sans-serif" fill="#14303a">rscpeixoto.github.io/diario</text><g stroke="#0f5863" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M248 20h-8v11h18v-5M243 35h12M254 18v8m-3-3 3 3 3-3"/></g><g fill="#14303a"><circle cx="296" cy="20" r="2.600"/><circle cx="296" cy="27" r="2.600"/><circle cx="296" cy="34" r="2.600"/></g><rect x="14" y="50" width="292" height="116" rx="8" fill="#dcebed"/><rect x="138" y="58" width="150" height="86" rx="10" fill="#fff" stroke="#b9ccd0"/><text x="152" y="80" font-size="12" font-weight="700" font-family="system-ui,sans-serif" fill="#14303a">Instalar aplicativo?</text><g transform="translate(152 90) scale(0.65)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="206" y="112" width="70" height="24" rx="12" fill="#0f5863"/><text x="241" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">Instalar</text><g transform="translate(40 84) scale(1.2)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><circle cx="226" cy="27" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="226" y="31.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">1</text></g><g><circle cx="204" cy="112" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="204" y="116.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">2</text></g><g><circle cx="96" cy="92" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="96" y="96.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">3</text></g></svg></div><ol class="in-p"><li>Abra o Diário no <b>Google Chrome</b> ou no <b>Microsoft Edge</b>. No fim da barra de endereço, clique no <b>ícone de instalar</b>.</li><li>Clique em <b>Instalar</b>.</li><li>O Diário abre em uma janela só dele e fica no <b>menu Iniciar</b>. Se o navegador perguntar, marque para criar o atalho na <b>área de trabalho</b> ou na <b>barra de tarefas</b>.</li></ol></div><ul class="in-n"><li><b>Não viu o ícone no Chrome?</b> Clique nos três pontinhos, depois em <b>Transmitir, salvar e compartilhar</b> e <b>Instalar</b>.</li><li><b>Não viu o ícone no Edge?</b> Clique nos três pontinhos, depois em <b>Mais ferramentas</b>, <b>Aplicativos</b> e <b>Instalar este site como um aplicativo</b>.</li><li>Quer ver no computador os registros do celular? Use o seu código em <b>Já tenho um código</b>.</li><li>O Firefox pode não ter essa opção. Prefira o Chrome ou o Edge.</li></ul></div><p class="note" style="margin:12px 0 0">Quer mandar este passo a passo para alguém? <a style="color:var(--accent);font-weight:700" href="https://rscpeixoto.github.io/diario/guia.html" target="_blank" rel="noopener">Abrir o guia em uma página</a></p></div>
   </section>
 <section class="card" aria-labelledby="h-falta" id="card-falta">
         <h2 id="h-falta" class="ch"><button type="button" class="cardbtn" id="cb-falta" aria-expanded="false" aria-controls="cbody-falta"><span>Em falta <b class="fnum" id="cnt-falta" hidden></b></span><span class="chev" aria-hidden="true">▾</span></button></h2>
@@ -1212,7 +1179,7 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
       </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão C_v8 TESTE · consultório (base O_v67, com as roupas e a cópia no servidor da v72)</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão C_v9 TESTE · consultório (base O_v67, atualizada com a v73)</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
@@ -1942,7 +1909,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     /* Restaurar: junta com o que já existe (o backup vence em caso de mesmo registro). Nada é apagado. */
     importAll: function (obj) {
       return ready.then(function () {
-        if (!obj || obj.app !== "diario-aplicacoes" || !obj.colecoes) return Promise.reject({ code: "arquivo_invalido", message: "Este arquivo não é um backup do Diário de Aplicações." });
+        if (!obj || obj.app !== "diario-aplicacoes" || !obj.colecoes) return Promise.reject({ code: "arquivo_invalido", message: "Este arquivo não tem os dados do Diário de Aplicações." });
         var jobs = [], n = 0;
         COLS.forEach(function (c) {
           var src = obj.colecoes[c] || {};
@@ -2000,163 +1967,123 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function msg(t, err) { var m = $("bk-msg"); m.textContent = t || ""; m.className = "msg" + (err ? " err" : ""); }
   function fmt(iso) { if (!iso) return ""; var d = new Date(iso); return d.toLocaleDateString("pt-BR") + " " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); }
 
-  function adiado() { try { return Date.now() - Number(localStorage.getItem("dct-bk-adiado") || 0) < 7 * 864e5; } catch (e) { return false; } }
-  function adiar() { try { localStorage.setItem("dct-bk-adiado", String(Date.now())); } catch (e) {} $("bk-warn").hidden = true; if (window.DiarioToast) window.DiarioToast("Tudo bem. Lembro de novo em 7 dias."); }
-  function refresh() {
-    var n = DB.contar(), alt = DB.alteracoes();
-    var s;
-    if (handle && perdido) s = "Backup automático parado." + (lastBackup ? " Último backup: " + fmt(lastBackup) + "." : "");
-    else if (handle) s = "Backup automático ligado. Último: " + (lastBackup ? fmt(lastBackup) : "ainda não gravado") + ".";
-    else if (lastBackup) s = "Último backup: " + fmt(lastBackup) + (alt ? " (" + alt + " alteração(ões) depois)." : ".");
-    else s = n ? "Você ainda não fez backup." : "Nenhum registro ainda.";
-    $("bk-status").textContent = s;
-    var old = lastBackup ? (Date.now() - new Date(lastBackup).getTime()) > 7 * 864e5 : true;
-    var precisa = (!handle || perdido) && n > 0 && (alt >= 5 || old);
-    $("bk-warn").hidden = !precisa || adiado();
-    $("bk-restore-hint").hidden = n > 0 || !!lastBackup;
-  }
-
+  /* v73: baixar todos os dados. Só quando a pessoa quer: nenhum aviso pede cópia. */
+  var pronto = null; function DEMO() { return !!(window.DS_CFG && window.DS_CFG.demo); }
+  var maca = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  function toast(t, e) { msg(t, e); if (window.DiarioToast) window.DiarioToast(t, e); }
   function criar() { return DB.exportAll().then(function (o) { return JSON.stringify(o, null, 1); }); }
-  function marcar() { lastBackup = new Date().toISOString(); DB.zerarAlteracoes(); return DB.meta.set("lastBackup", lastBackup).then(refresh); }
-
-  /* Salvar: sempre baixa o arquivo (funciona em qualquer aparelho). Compartilhar é um botão à parte. */
-  function salvar() {
-    msg("Gerando backup…");
-    criar().then(function (txt) {
-      var name = "diario-backup-" + stamp() + ".json";
-      return window.LocalDownloads.save({ filename: name, data: txt }).then(function () {
-        msg("Backup salvo como " + name + (touch ? ". Procure em Downloads (ou na notificação de download)." : " (veja a pasta Downloads)."));
-        return marcar();
-      });
-    }).catch(function (e) { msg("Não foi possível salvar o backup: " + (e && e.message || "erro"), true); });
+  function nome(ext) { return "diario-dados-" + stamp() + "." + ext; }
+  function refresh() {
+    if (window.DiarioNativo) return window.DiarioNativo.refresh();
+    $("bk-status").textContent = lastBackup ? "Último arquivo baixado: " + fmt(lastBackup) + "." : "";
+    $("bk-status").hidden = !lastBackup;
   }
-
-  /* Compartilhar: o texto já fica pronto antes do toque, para o navegador aceitar o compartilhamento. */
-  var pronto = null;
-  function preparar() { return criar().then(function (t) { pronto = { txt: t, name: "diario-backup-" + stamp() + ".json" }; }).catch(function () {}); }
+  function marcar() { lastBackup = new Date().toISOString(); DB.zerarAlteracoes(); return DB.meta.set("lastBackup", lastBackup).then(refresh); }
+  function aceita(ext, tipo) { try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File(["{}"], "a." + ext, { type: tipo })] })); } catch (e) { return false; } }
+  /* nem todo celular deixa compartilhar .json; nesses, o mesmo conteúdo vai como .txt, que o diário também sabe ler */
+  var FORMA = aceita("json", "application/json") ? ["json", "application/json"] : aceita("txt", "text/plain") ? ["txt", "text/plain"] : null;
+  var celular = touch || maca;
+  function preparar() { pronto = null; return criar().then(function (t) { pronto = t; return t; }); }
+  function texto() { return pronto ? Promise.resolve(pronto) : preparar(); }
+  function falha(e) {
+    if (e && (e.name === "AbortError" || e.code === "declined")) return msg("Cancelado. Nada foi baixado.");
+    toast(e && e.code === "demonstracao" || DEMO() ? "Na demonstração, nada é baixado. Na versão instalada, funciona normalmente." : "Não foi possível baixar os dados. Tente de novo.", true);
+  }
+  function download() {
+    var n = nome("json");
+    return texto().then(function (t) { return window.LocalDownloads.save({ filename: n, data: t }); }).then(function () { toast(maca ? "Dados baixados. Procure no app Arquivos, em Downloads." : "Dados baixados. Procure na pasta Downloads."); return marcar(); });
+  }
+  /* abre a janela do sistema para escolher a pasta; onde ela não existe, baixa em Downloads */
+  function escolherPasta() {
+    if (DEMO() || !fsa) return download().catch(falha);
+    return window.showSaveFilePicker({ suggestedName: nome("json"), types: [{ description: "Dados do Diário", accept: { "application/json": [".json"] } }] }).then(function (h) {
+      return texto().then(function (t) { return h.createWritable().then(function (w) { return w.write(t).then(function () { return w.close(); }); }); }).then(function () { toast("Dados baixados na pasta escolhida: " + h.name + "."); return marcar(); });
+    }).catch(function (e) { if (e && e.name === "AbortError") return falha(e); return download().catch(falha); });
+  }
   function compartilhar() {
-    if (!pronto) { msg("Preparando o backup… toque de novo em um instante."); preparar(); return; }
-    var file = new File([pronto.txt], pronto.name, { type: "application/json" });
-    var p;
-    try { p = navigator.share({ files: [file], title: "Backup do Diário de Aplicações" }); } catch (e) { p = Promise.reject(e); }
-    p.then(function () { msg("Backup compartilhado. Guarde o arquivo em Arquivos, Drive ou WhatsApp."); return marcar(); })
-     .catch(function (e) {
-       if (e && e.name === "AbortError") { msg("Cancelado."); return; }
-       msg("Este aparelho não aceitou compartilhar. Salvando como arquivo…"); salvar();
-     });
+    if (DEMO()) return falha();
+    return texto().then(function (t) { return navigator.share({ files: [new File([t], nome(FORMA[0]), { type: FORMA[1] })], title: "Dados do Diário de Aplicações" }); }).then(function () { toast("Pronto. Confira se o arquivo chegou ao lugar escolhido."); return marcar(); }, falha);
+  }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; if (t === "button") e.type = "button"; return e; }
+  function janela(tit, intro, ops, nota) {
+    var bg = el("div", "ds-bg bd-bg"), bx = el("div", "ds-box"), h = el("h2", "", tit), vol = document.activeElement, l = el("div", "bd-ops"); h.id = "bd-tit";
+    bg.setAttribute("role", "dialog"); bg.setAttribute("aria-modal", "true"); bg.setAttribute("aria-labelledby", "bd-tit"); bx.appendChild(h); if (intro) bx.appendChild(el("p", "", intro));
+    function fecha() { bg.remove(); document.removeEventListener("keydown", tecla, true); if (vol && vol.focus) try { vol.focus({ preventScroll: true }); } catch (e) {} }
+    function tecla(e) { if (e.key === "Escape") { e.stopPropagation(); fecha(); } }
+    ops.forEach(function (o) { var b = el("button", "bd-op"); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + o.i + "</svg>"; var s = el("span"); s.appendChild(el("b", "", o.t)); s.appendChild(el("small", "", o.d)); b.appendChild(s); b.addEventListener("click", function () { fecha(); o.f(); }); l.appendChild(b); });
+    bx.appendChild(l); if (nota) bx.appendChild(el("p", "bd-nota", nota)); var c = el("button", "bd-x", "Cancelar"); c.addEventListener("click", fecha); bx.appendChild(c); bg.appendChild(bx);
+    bg.addEventListener("click", function (e) { if (e.target === bg) fecha(); }); document.addEventListener("keydown", tecla, true); document.body.appendChild(bg); l.querySelector("button").focus();
+  }
+  var IC = { ap: '<rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M12 7v7m-3-2.800 3 3 3-3"/>', pc: '<rect x="2.500" y="4" width="19" height="12.500" rx="2"/><path d="M8 20.500h8M12 7v5.500m-2.500-2.200 2.500 2.500 2.500-2.500"/>', nu: '<path d="M7 18.500a4.500 4.500 0 0 1-.6-8.960A6 6 0 0 1 18 8.800a4.900 4.900 0 0 1-.5 9.700M12 20.500V12m-3 2.800 3-3 3 3"/>' };
+  function nuvemPC() {
+    function site(n, u) { return { i: IC.nu, t: n, d: "Baixa o arquivo e abre o site para você enviar", f: function () { if (!DEMO()) window.open(u, "_blank", "noopener"); download().then(function () { toast("Arquivo baixado em Downloads. Arraste-o para a página que abriu."); }).catch(falha); } }; }
+    var ops = [site("Google Drive", "https://drive.google.com/drive/my-drive"), site("OneDrive", "https://onedrive.live.com/"), site("iCloud Drive", "https://www.icloud.com/iclouddrive/")];
+    if (fsa) ops.unshift({ i: IC.pc, t: "Escolher a pasta da nuvem", d: "Se a sua nuvem já aparece como pasta no computador", f: escolherPasta });
+    janela("Em qual nuvem?", "", ops);
+  }
+  function abrirBaixar() {
+    if (!DB.contar()) return toast("Ainda não há registros para baixar.");
+    var nat = window.DiarioNativo; if (!nat) preparar().catch(function () {});
+    var ops = [{ i: celular ? IC.ap : IC.pc, t: "Neste aparelho", d: nat ? "Vai para a pasta Documentos do celular" : fsa && !DEMO() ? "Você escolhe a pasta" : maca ? "Vai para o app Arquivos, em Downloads" : "Vai para a pasta Downloads", f: nat ? nat.salvar : escolherPasta }];
+    if (nat) ops.push({ i: IC.nu, t: "Na nuvem ou em outro app", d: "Google Drive, OneDrive, e-mail…", f: nat.compartilhar });
+    else if (celular && FORMA) ops.push({ i: IC.nu, t: "Na nuvem ou em outro app", d: maca ? "iCloud Drive, Google Drive, e-mail…" : "Google Drive, OneDrive, e-mail…", f: compartilhar });
+    else ops.push({ i: IC.nu, t: "Na nuvem", d: "Google Drive, OneDrive ou iCloud", f: nuvemPC });
+    janela("Baixar todos os dados", "Onde você quer guardar o arquivo com todos os seus registros?", ops, "O arquivo tem dados de saúde e abre sem senha. Não envie a grupos nem a desconhecidos.");
   }
 
   function restaurar(file) {
     if (!file) return;
     var r = new FileReader();
     r.onload = function () {
-      var obj; try { obj = JSON.parse(r.result); } catch (e) { msg("Este arquivo não é um backup válido.", true); return; }
-      DB.importAll(obj).then(function (n) {
-        msg("Backup restaurado: " + n + " registro(s). Nada do que já estava aqui foi apagado.");
-        refresh();
-      }).catch(function (e) { msg((e && e.message) || "Não foi possível restaurar.", true); });
+      var obj; try { obj = JSON.parse(String(r.result).replace(/^\ufeff/, "")); } catch (e) { msg("Este arquivo não tem os dados do diário.", true); return; }
+      DB.importAll(obj).then(function (n) { toast("Dados trazidos: " + n + " registro(s). Nada do que já estava aqui foi apagado."); refresh(); if (window.DiarioSave) window.DiarioSave.sincroniza(); }).catch(function (e) { msg((e && e.message) || "Não foi possível trazer os dados.", true); });
     };
     r.onerror = function () { msg("Não consegui ler o arquivo.", true); };
     r.readAsText(file);
   }
 
-  /* Backup automático (Chrome/Edge no computador): regrava um arquivo escolhido a cada mudança. */
-  function botaoAuto(v) { $("bk-auto-resume").hidden = !v; $("bk-auto-resume").textContent = perdido ? "Escolher o arquivo de novo" : "Reativar backup automático"; }
-  function falhou(e) {
-    var n = e && e.name; perdido = n === "NotFoundError"; botaoAuto(true);
-    if (perdido) msg("O arquivo do backup automático não foi encontrado. Ele pode ter sido movido, renomeado ou apagado. Seus registros continuam guardados aqui. Clique em “Escolher o arquivo de novo” e mostre onde ele está agora.", true);
-    else if (n === "NotAllowedError" || n === "SecurityError") msg("O navegador precisa da sua permissão para gravar. Clique em “Reativar backup automático”.", true);
-    else msg("Não foi possível gravar o backup automático agora. O arquivo pode estar em uso. O diário tenta de novo no próximo registro, ou clique em “Reativar backup automático”.", true);
-    refresh();
+  /* Arquivo que se atualiza sozinho (Chrome/Edge no computador): continua funcionando para quem já tinha ligado. */
+  function falhou(e) { perdido = e && e.name === "NotFoundError"; }
+  function gravarAuto() {
+    if (!handle || perdido) return; clearTimeout(timer);
+    timer = setTimeout(function () { criar().then(function (txt) { return handle.getFile().then(function () { return handle.createWritable(); }).then(function (w) { return w.write(txt).then(function () { return w.close(); }); }); }).then(marcar).catch(falhou); }, 1500);
   }
-  function gravarAuto(feito) {
-    if (!handle) return;
-    clearTimeout(timer);
-    timer = setTimeout(function () {
-      criar().then(function (txt) {
-        return handle.getFile().then(function () { return handle.createWritable(); }).then(function (w) { return w.write(txt).then(function () { return w.close(); }); });
-      }).then(function () { var volta = perdido || !$("bk-auto-resume").hidden; perdido = false; botaoAuto(false); if (feito || volta) msg(feito || "Backup automático funcionando de novo."); return marcar(); }).catch(falhou);
-    }, feito ? 0 : 1500);
-  }
-  function ligarAuto() {
-    window.showSaveFilePicker({ suggestedName: "diario-backup.json", types: [{ description: "Backup do Diário", accept: { "application/json": [".json"] } }] })
-      .then(function (h) { handle = h; return DB.meta.set("fileHandle", h); })
-      .then(function () { perdido = false; botaoAuto(false); $("bk-auto").textContent = "Desligar backup automático"; msg("Gravando…"); gravarAuto("Ligado. A cada registro, o arquivo escolhido é atualizado sozinho. Se mudar o arquivo de pasta, escolha de novo aqui."); refresh(); })
-      .catch(function (e) { if (!e || e.name !== "AbortError") msg("Não foi possível ligar o backup automático neste navegador.", true); });
-  }
-  function desligarAuto() {
-    handle = null; perdido = false; clearTimeout(timer); DB.meta.set("fileHandle", null);
-    $("bk-auto").textContent = "Ligar backup automático"; $("bk-auto-resume").hidden = true; msg("Backup automático desligado."); refresh();
-  }
-  function reativar() {
-    if (perdido) return ligarAuto();
-    handle.requestPermission({ mode: "readwrite" }).then(function (p) {
-      if (p === "granted") { msg("Gravando…"); gravarAuto("Reativado. Backup gravado."); } else msg("Sem a permissão, o backup automático fica parado.", true);
-    }).catch(falhou);
-  }
+  function desligarAuto() { handle = null; clearTimeout(timer); DB.meta.set("fileHandle", null); $("bk-auto-cx").hidden = true; msg("Desligado. O arquivo que já existe não foi apagado."); }
 
   function init() {
-    $("bk-save").addEventListener("click", salvar);
-    if (touch && navigator.share && navigator.canShare) {
-      try { if (navigator.canShare({ files: [new File(["{}"], "a.json", { type: "application/json" })] })) { $("bk-share").hidden = false; $("bk-share").addEventListener("click", compartilhar); preparar(); } } catch (e) {}
-    }
-    $("bk-warn-btn").addEventListener("click", salvar); $("bk-warn-nao").addEventListener("click", adiar);
+    $("bk-save").addEventListener("click", abrirBaixar); $("ir-bk").addEventListener("click", abrirBaixar);
     $("bk-restore").addEventListener("click", function () { $("bk-file").click(); });
     $("bk-file").addEventListener("change", function (e) { restaurar(e.target.files[0]); e.target.value = ""; });
-    if (fsa && !touch) {
-      $("bk-auto").hidden = false;
-      $("bk-auto").addEventListener("click", function () { handle ? desligarAuto() : ligarAuto(); });
-      $("bk-auto-resume").addEventListener("click", reativar);
-    }
+    $("bk-auto").addEventListener("click", desligarAuto);
     DB.ready.then(function () { return Promise.all([DB.meta.get("lastBackup"), DB.meta.get("fileHandle")]); }).then(function (v) {
-      lastBackup = v[0];
-      if (v[1] && fsa && !touch) {
-        handle = v[1]; $("bk-auto").textContent = "Desligar backup automático";
-        return handle.queryPermission({ mode: "readwrite" }).then(function (p) { if (p !== "granted") return botaoAuto(true); return handle.getFile().then(function () {}, function (e) { if (e && e.name === "NotFoundError") falhou(e); }); });
-      }
+      lastBackup = v[0]; if (v[1] && fsa && !touch) { handle = v[1]; $("bk-auto-cx").hidden = false; }
     }).catch(function () {}).then(refresh);
-    DB.onChange(function () { refresh(); gravarAuto(); if (!$("bk-share").hidden) preparar(); });
+    DB.onChange(function () { pronto = null; refresh(); gravarAuto(); });
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
-    DB.ready.then(function () { if (!DB.persistente()) msg("Atenção: este navegador não permite guardar dados (modo privado?). Faça backup antes de fechar.", true); });
-    window.addEventListener("pagehide", function () { if (handle) gravarAuto(); });
+    DB.ready.then(function () { if (!DB.persistente()) msg("Atenção: este navegador não guarda dados (modo privado?). Baixe os dados antes de fechar.", true); });
   }
-  init();
+  init(); window.DiarioBaixar = abrirBaixar;
 })();
 
-/* Guia do backup: texto curto sempre visível; o passo a passo só aparece ao tocar no botão, por aparelho. */
+/* v73: cartões "Baixar todos os dados" e "Colocar na tela inicial": abrem e fecham; o guia já abre no aparelho da pessoa. */
 (function () {
-  var btn = document.getElementById("bk-guide-btn"), box = document.getElementById("bk-guide");
-  if (!btn || !box) return;
-  var tabs = Array.prototype.slice.call(box.querySelectorAll(".bktab")), panels = Array.prototype.slice.call(box.querySelectorAll(".bkpanel"));
-  function aparelho() {
-    var ua = navigator.userAgent || "";
-    if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) return "iphone";
-    if (/Android/i.test(ua)) return "android";
-    return "pc";
+  function cartao(bt, corpo, chave) {
+    var b = document.getElementById(bt), c = document.getElementById(corpo), s = null; if (!b || !c) return;
+    function poe(v) { c.hidden = !v; b.setAttribute("aria-expanded", String(v)); }
+    try { s = localStorage.getItem(chave); } catch (e) {} poe(s === "1");
+    b.addEventListener("click", function () { poe(c.hidden); try { localStorage.setItem(chave, c.hidden ? "0" : "1"); } catch (e) {} });
   }
-  function escolher(k) {
-    tabs.forEach(function (t) { var on = t.dataset.dev === k; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
-    panels.forEach(function (p) { p.hidden = p.dataset.dev !== k; });
-  }
-  tabs.forEach(function (t) { t.addEventListener("click", function () { escolher(t.dataset.dev); }); });
-  function abrir(v) {
-    box.hidden = !v; btn.setAttribute("aria-expanded", String(v));
-    btn.textContent = v ? "Ocultar o passo a passo" : "Como fazer o backup";
-    if (v) escolher(aparelho());
-  }
-  btn.addEventListener("click", function () { abrir(box.hidden); });
-  abrir(false);
-  /* cartão inteiro: pode ser minimizado; a escolha fica guardada neste aparelho */
-  var tg = document.getElementById("bk-toggle"), body = document.getElementById("bk-body");
-  function cartao(v, guardar) {
-    body.hidden = !v; tg.setAttribute("aria-expanded", String(v));
-    if (guardar) { try { localStorage.setItem("dct-bk-aberto", v ? "1" : "0"); } catch (e) {} }
-  }
-  var salvo = null; try { salvo = localStorage.getItem("dct-bk-aberto"); } catch (e) {}
-  cartao(salvo === "1", false);
-  tg.addEventListener("click", function () { cartao(body.hidden, true); });
-  var w = document.getElementById("bk-warn-btn");
-  if (w) w.addEventListener("click", function () { cartao(true, false); });
+  cartao("bk-toggle", "bk-body", "diario-bk-aberto"); cartao("in-toggle", "in-body", "diario-in-aberto");
+  var ua = navigator.userAgent, dev = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ? "iphone" : /Android/i.test(ua) ? "android" : "pc";
+  var abas = [].slice.call(document.querySelectorAll("#in-body .bktab")), pn = [].slice.call(document.querySelectorAll("#in-body .bkpanel"));
+  function escolhe(k) { abas.forEach(function (t) { var on = t.dataset.dev === k; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; }); pn.forEach(function (p) { p.hidden = p.dataset.dev !== k; }); }
+  abas.forEach(function (t, i) { t.addEventListener("click", function () { escolhe(t.dataset.dev); }); t.addEventListener("keydown", function (e) { var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { var n = abas[(i + d + abas.length) % abas.length]; escolhe(n.dataset.dev); n.focus(); } }); });
+  escolhe(dev);
+  /* Chrome e Edge: instala com um toque quando o navegador permite */
+  var pede = null, bt = document.getElementById("in-ja");
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); pede = e; bt.hidden = false; });
+  window.addEventListener("appinstalled", function () { bt.hidden = true; if (window.DiarioToast) window.DiarioToast("Pronto! O Diário está instalado."); });
+  bt.addEventListener("click", function () { if (!pede) return; pede.prompt(); pede = null; bt.hidden = true; });
 })();
 
 </script>
@@ -5047,7 +4974,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     list: '<path d="M9 6.500h11M9 12h11M9 17.500h11"/><circle cx="4.800" cy="6.500" r="1"/><circle cx="4.800" cy="12" r="1"/><circle cx="4.800" cy="17.500" r="1"/>',
     more: '<circle cx="9" cy="8" r="3.500"/><path d="M3 20c.4-3.700 2.700-5.800 6-5.800s5.600 2.100 6 5.800M16 5.200a3.300 3.300 0 0 1 0 5.800M18 14.800c1.800.8 2.800 2.600 3 5.200"/>',
     plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
-    bk: '<path d="M12 3.500l7 2.700v5.300c0 4.300-2.800 7.300-7 9-4.200-1.700-7-4.700-7-9V6.200z"/><path d="M9 12l2.200 2.200L15.200 10"/>',
+    bk: '<path d="M12 4v11m-4.500-4.300L12 15.200l4.500-4.500M4.500 16.500v2.200c0 .9.600 1.500 1.500 1.500h12c.9 0 1.500-.6 1.500-1.500v-2.200"/>',
     go: '<path d="M9 5l7 7-7 7"/>',
     fita: '<path d="M3 9h18v7H3zM7 9v3M11 9v4M15 9v3M19 9v4"/>',
     sacola: '<path d="M5 8h14l-1 12.500H6zM9 8V7a3 3 0 0 1 6 0v1M12 11.500v4M12 18v.1"/>',
@@ -5197,9 +5124,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if (!rola) ["aglist", "list", "plist"].forEach(function (id) { var b = document.querySelector('.foldbtn[aria-controls="' + id + '"]'); if (b.getAttribute("aria-expanded") !== "true") b.dispatchEvent(new MouseEvent("click", { bubbles: false })); });  /* sem propagar: senão fecha a engrenagem */
   }
   arruma();
-  function backup(salvar) { ir("cadastros", "backup-card"); if ($("bk-body").hidden) $("bk-toggle").click(); }
-  $("ir-bk").addEventListener("click", function () { backup(); });
-  $("bk-warn-btn").addEventListener("click", function () { ir("cadastros", "backup-card"); });
 
   /* ---------- período do gráfico em botões ---------- */
   var sel = $("flt-per"), seg = $("perseg");
@@ -5509,7 +5433,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   }
   var principal = document.querySelector('main');
   function topo() { document.documentElement.style.setProperty('--topo', ($('falta-topo').offsetHeight ? Math.round($('hero').getBoundingClientRect().top + window.scrollY) : principal.offsetTop) + 'px'); }
-  { topo(); window.addEventListener('resize', topo); new MutationObserver(topo).observe($('bk-warn'), { attributes: true }); if (document.fonts) document.fonts.ready.then(topo); }
+  { topo(); window.addEventListener('resize', topo); if (document.fonts) document.fonts.ready.then(topo); }
   var tm = null;
   window.DiarioFaltaMuda = function () { pintar(); };
   function botaoFalta() {
@@ -6435,7 +6359,7 @@ $("med-cor").addEventListener("click", abreRoupas);
     var g = el("div", "dc-gate"); g.id = "dc-gate"; g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-labelledby", "dc-gt");
     g.innerHTML = '<div class="dc-gbox"><img src="icon-192.png" alt="" width="72" height="72"><h1 id="dc-gt">Diário de Aplicações</h1><p>Este diário é liberado pelo seu consultório para quem está em acompanhamento.</p><p><b>Leia o QR code que você recebeu no atendimento.</b></p>' +
       '<div class="dc-gbts"><button type="button" class="primary" id="dc-g1">Ler QR com a câmera</button><button type="button" id="dc-g2">Escolher imagem do QR</button><button type="button" id="dc-g3">Colar código</button><button type="button" id="dc-g4" hidden>Já tenho o código do meu save</button></div>' +
-      '<p class="dc-gnota">Trocou de celular? Digite o código do seu save, ou leia o QR do último atendimento e restaure o seu backup.</p></div>';
+      '<p class="dc-gnota">Trocou de celular? Digite o código do seu save, ou leia o QR do último atendimento e traga o arquivo com os seus dados.</p></div>';
     document.body.appendChild(g);
     $("dc-g1").onclick = lerCamera; $("dc-g2").onclick = lerImagem; $("dc-g3").onclick = colar; if (window.DS_CFG && window.DS_CFG.url) { $("dc-g4").hidden = false; $("dc-g4").onclick = function () { if (window.DiarioSave) window.DiarioSave.telaCodigo(); }; }
   }
@@ -6831,7 +6755,7 @@ $("med-cor").addEventListener("click", abreRoupas);
   /* ---------- avisos de validade: na virada, 30 e 7 dias antes de apagar ---------- */
   function avisosPrazo() {
     if (!st || !st.ate || document.body.classList.contains("lock") || document.querySelector(".ds-bg,.dc-jan")) return; var ag = Date.now(), some = st.ate + GUARDA, falta = Math.ceil((some - ag) / DIA);
-    if (st.fim) { if (st.av !== "fim") { st.av = "fim"; guarda(); janela("O save foi apagado do servidor", ["O período de 6 meses sem renovação terminou, e a cópia do servidor foi apagada.", "Os registros deste aparelho continuam aqui. Faça um backup em arquivo e fale com o consultório para voltar a ter a cópia automática."], [{ t: "Entendi", pri: true }]); } return; }
+    if (st.fim) { if (st.av !== "fim") { st.av = "fim"; guarda(); janela("O save foi apagado do servidor", ["O período de 6 meses sem renovação terminou, e a cópia do servidor foi apagada.", "Os registros deste aparelho continuam aqui. Baixe todos os dados e fale com o consultório para voltar a ter a cópia automática."], [{ t: "Entendi", pri: true }]); } return; }
     if (ag < st.ate) return; var et = st.ate + ":" + (falta <= 7 ? 7 : falta <= 30 ? 30 : 0); if (st.av === et) return; st.av = et; guarda();
     janela("Não perca todos os seus dados!", ["Seu período de acesso terminou em " + dt(st.ate) + ".", "Sem renovação, a cópia no servidor será apagada em " + dt(some) + (falta <= 30 ? " (" + (falta <= 1 ? "falta 1 dia" : "faltam " + falta + " dias") + ")" : "") + " e não poderá ser recuperada.", "Para manter, volte ao consultório e renove. O que está neste aparelho continua aqui."], [{ t: "Entendi", pri: true }, { t: "Tenho uma liberação", f: telaLib }]);
   }
@@ -6841,7 +6765,6 @@ $("med-cor").addEventListener("click", abreRoupas);
     var c = $("ds-card"); if (!c) return; var s = $("ds-st"), b = $("ds-bts"); b.textContent = "";
     function bt(t, f, k) { var x = el("button", k || "", t); x.addEventListener("click", function () { f(x); }); b.appendChild(x); }
     c.classList.toggle("ds-on", !!st);
-    var n1 = document.querySelector("#bk-body .note"); if (n1) { if (!n1._o) n1._o = n1.innerHTML; n1.innerHTML = st && st.ok ? "A cópia no servidor já salva tudo sozinha. O arquivo de backup é uma segurança a mais, que não depende do código nem do prazo." : n1._o; }
     if (!st) {
       s.textContent = "Guarde uma cópia automática e protegida por um código só seu. Se trocar ou perder o aparelho, é só digitar o código e tudo volta.";
       if (livre > Date.now() || ped.length) bt("Criar meu código", function () { convite(null); }, "primary");
@@ -6896,5 +6819,6 @@ $("med-cor").addEventListener("click", abreRoupas);
 })();
 </script>
 <style>/* v72: tela de roupas */#mc-op{--rps:color-mix(in srgb,var(--fg) 8%,var(--surface));color:var(--fg);line-height:1.35}#mc-op *{box-sizing:border-box;min-width:0}#mc-op button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:center}#mc-op button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}#mc-op h2,#mc-op h3,#mc-op p{margin:0}#mc-op svg{display:block;min-width:0!important}#m-cor #mc-orig{margin-top:18px}#mc-op .lh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}#mc-op .lh h2{font-size:18px;font-weight:800}#mc-op .sort{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:14px;background:var(--accent);color:var(--accent-fg);font-weight:800;font-size:15px}#mc-op .lks{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 14px;padding:3px 20px}#mc-op .lk{flex:0 0 84px;border-radius:16px;background:#c9e1ee;overflow:hidden;font-size:13px;font-weight:700;box-shadow:0 0 0 2.5px #0000}#mc-op .lk svg{height:108px;width:100%;margin-top:5px}#mc-op .lk b{display:block;background:var(--rps);padding:6px 2px;line-height:1.1}#mc-op .lk[aria-pressed=true]{box-shadow:0 0 0 3px var(--accent)}#mc-op .cols{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:12px;align-items:start}#mc-op .bon{position:sticky;top:78px;border-radius:22px;overflow:hidden;background:radial-gradient(130% 30% at 50% 100%,#5d8f86 98%,#0000),#c9e1ee;padding:14px 0 8px}#mc-op .bon svg{width:100%;height:auto;max-height:64vh}#mc-op .par{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin:8px 6px 0;background:var(--surface);border-radius:13px;padding:3px}#mc-op .par button{min-height:38px;border-radius:10px;font-size:14px;font-weight:700}#mc-op .par [aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}#mc-op .pecas{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--rps);border-radius:16px;padding:3px;margin-bottom:12px}#mc-op .pecas button{min-height:58px;border-radius:13px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;font-weight:700}#mc-op .pecas svg{width:30px;height:30px}#mc-op .pecas [aria-pressed=true]{background:var(--surface);box-shadow:0 0 0 2.5px var(--accent)}#mc-op .sec+.sec{margin-top:18px}#mc-op .sec h3{font-size:18px;font-weight:800;margin-bottom:8px}#mc-op .ln{border-radius:16px;background:var(--rps);margin-top:7px;overflow:hidden}#mc-op .lt{display:grid;grid-template-columns:44px 1fr 44px;align-items:stretch;min-height:60px}#mc-op .st{font-size:28px;font-weight:700;color:var(--accent);line-height:1}#mc-op .me{display:grid;justify-items:center;align-content:center;text-align:center;font-weight:800;font-size:15px;line-height:1.12;gap:3px;padding:7px 0}#mc-op .me small{font-weight:500;font-size:13px;color:var(--muted)}#mc-op .am{width:44px;height:20px;border-radius:7px;overflow:hidden;box-shadow:inset 0 0 0 1.5px #0003;display:block}#mc-op .am svg{width:44px;height:44px;margin-top:-12px}#mc-op .tds{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 3px;padding:4px 5px 12px}#mc-op .dot{width:36px;height:40px;display:grid;place-items:center}#mc-op .dot i{width:29px;height:29px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #0003,0 0 0 1px #fff3}#mc-op .dot[aria-checked=true] i{box-shadow:0 0 0 3px var(--rps),0 0 0 6px var(--accent)}#mc-op .tx{min-height:40px;padding:0 12px;border-radius:12px;background:var(--surface);font-size:14px;font-weight:700}#mc-op .tx[aria-checked=true]{background:var(--accent);color:var(--accent-fg)}#mc-op .es{width:58px;hyphens:auto;font-size:13px;line-height:1.05;display:grid;justify-items:center;gap:4px;align-content:start;margin-bottom:3px}#mc-op .es span{width:46px;height:46px;border-radius:13px;overflow:hidden}#mc-op .es svg{width:46px;height:46px}#mc-op .es[aria-checked=true] span{outline:3px solid var(--accent);outline-offset:2px}#mc-op .es[aria-checked=true]{font-weight:800}#mc-op .dica{font-size:14px;color:var(--muted);margin-top:12px}#mc-op .bon,#mc-op .lk svg{color:#14303a}#mc-op .bon .par{color:var(--fg)}#mc-op .par button,#mc-op .pecas button{display:grid;place-items:center;align-content:center}#mc-op .lk b{color:var(--fg)}#mc-op .bon svg{overflow:hidden}#mc-op .st{display:grid;place-items:center}#mc-op .tx{display:grid;place-items:center}#mc-op [aria-pressed=true]:is(.par button),#mc-op .tx[aria-checked=true]{color:var(--accent-fg)}@media(max-width:360px){#mc-op .pecas button{font-size:12px}#mc-op .par button{font-size:11.5px}#mc-op .par{margin-left:4px;margin-right:4px}}#mc-op .sort{white-space:nowrap}#mc-op .sort svg{width:20px!important;height:20px!important;flex:none}#mc-op .pecas button{font-size:12.5px}</style>
+<style>/* v73 */.ds-bg{position:fixed;inset:0;z-index:2147483000;background:rgba(5,25,30,.6);display:flex;align-items:center;justify-content:center;padding:16px}.ds-box{background:var(--surface,#fff);color:var(--fg,#14303a);border-radius:20px;width:min(100%,460px);max-height:92dvh;overflow:auto;padding:22px 20px 18px;box-shadow:0 18px 60px rgba(0,0,0,.4)}.ds-box h2{margin:0 0 12px;font-size:1.3rem;line-height:1.25}.ds-box p{margin:0 0 12px;line-height:1.5}.bd-ops{display:grid;gap:10px;margin:0 0 14px}.bd-op{display:flex!important;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px!important;min-height:68px;border-radius:16px!important;white-space:normal}.bd-op svg{width:32px!important;height:32px!important;min-width:0!important;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.bd-op span{display:grid;gap:2px;min-width:0}.bd-op b{font-size:1.05rem;line-height:1.25}.bd-op small{font-size:.88rem;font-weight:400;line-height:1.3;opacity:.85}.bd-nota{font-size:.88rem}.bd-x{width:100%;min-height:46px}#bk-body[hidden],#in-body[hidden],#in-ja[hidden],#bk-auto-cx[hidden]{display:none!important}#in-body .in-d svg{min-width:0!important}#in-body .bktab[aria-selected=true]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}.in-g{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:4px 0 12px}.in-d svg{display:block;width:100%;height:auto;max-width:210px;margin:auto}.in-d.in-pc svg{max-width:320px}.in-p{list-style:none;counter-reset:p;margin:0!important;padding:0!important;display:grid;gap:12px;align-content:start}.in-p li{counter-increment:p;position:relative;padding:2px 0 0 40px;margin:0!important;min-height:28px;line-height:1.45}.in-p li:before{content:counter(p);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#d7263d;color:#fff;font-weight:700;display:grid;place-items:center}.in-n{margin:0;padding:12px 14px 12px 30px;border-radius:14px;background:color-mix(in srgb,currentColor 7%,transparent);display:grid;gap:8px;line-height:1.45;font-size:.95em}@media(min-width:620px){.in-g{grid-template-columns:220px minmax(0,1fr);align-items:center}.in-g:has(.in-pc){grid-template-columns:300px minmax(0,1fr)}}</style>
 </body>
 </html>

@@ -887,7 +887,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
 <header>
 <h1>Diário de Aplicações</h1>
 <div class="hright"><span class="sub" id="status">Carregando…</span>
-<button type="button" class="gearbtn" id="ir-bk" data-ic="bk" aria-label="Ir para o backup" title="Backup"></button>
+<button type="button" class="gearbtn" id="ir-bk" data-ic="bk" aria-label="Baixar todos os dados" title="Baixar todos os dados"></button>
 <div class="gearwrap">
         <button type="button" class="gearbtn" id="gear" aria-label="Configurações de aparência" aria-haspopup="true" aria-expanded="false" aria-controls="palmenu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -896,7 +896,6 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
       </div>
 </div>
 </header>
-<div class="bkwarn" id="bk-warn" hidden><b>Hora de fazer um backup.</b> Há alterações que ainda não foram salvas em arquivo. <button type="button" class="small" id="bk-warn-btn">Salvar agora</button> <button type="button" class="small" id="bk-warn-nao">Agora não</button></div>
 <main>
 <div class="view" id="v-inicio">
 <div id="falta-topo" hidden></div>
@@ -984,56 +983,24 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
 <div class="view" id="v-cadastros">
 <section class="card" id="backup-card" aria-labelledby="h-bk">
     <button type="button" class="bkhead" id="bk-toggle" aria-expanded="false" aria-controls="bk-body">
-      <span class="bktt"><span class="bkttl" id="h-bk">Backup dos seus dados</span><span class="bksub">Faça o backup sempre antes de sair</span></span>
+      <span class="bktt"><span class="bkttl" id="h-bk">Baixar todos os dados</span><span class="bksub">Neste aparelho ou na nuvem</span></span>
       <span class="bkchev" aria-hidden="true">▾</span>
     </button>
-    
     <div id="bk-body" hidden>
-      <p class="note" style="margin:10px 0">Seus registros ficam <b>só neste aparelho</b>. Se você perder o celular ou limpar o navegador sem ter um backup, eles se perdem. <b>Faça o backup toda vez antes de sair</b> e guarde uma cópia fora do aparelho.</p>
+      <p class="note" style="margin:10px 0">Um arquivo com tudo o que você registrou, para guardar uma cópia sua ou levar para outro aparelho.</p>
       <div class="bkrow">
-        <button type="button" class="primary" id="bk-save">Salvar backup</button>
-        <button type="button" id="bk-restore">Restaurar backup</button>
-        <button type="button" id="bk-share" hidden>Compartilhar backup</button>
-        <input type="file" id="bk-file" accept=".json,application/json" hidden>
+        <button type="button" class="primary" id="bk-save">Baixar todos os dados</button>
+        <button type="button" id="bk-restore">Trazer dados de um arquivo</button>
+        <input type="file" id="bk-file" accept=".json,.txt,application/json,text/plain" hidden>
       </div>
-      <p class="note" id="bk-status" style="margin:10px 0 0"></p>
-      <p class="note" id="bk-restore-hint" style="margin:6px 0 0" hidden>Já usava o diário em outro aparelho? Toque em “Restaurar backup” e escolha o arquivo salvo.</p>
+      <p class="note" id="bk-status" style="margin:10px 0 0" hidden></p>
       <div class="msg" id="bk-msg" role="status" aria-live="polite"></div>
-      <button type="button" class="bkhow" id="bk-guide-btn" aria-expanded="false" aria-controls="bk-guide">Como fazer o backup</button>
-      <div class="bkguide" id="bk-guide" hidden>
-        <div class="bktabs" role="tablist" aria-label="Seu aparelho">
-          <button type="button" class="bktab" role="tab" data-dev="android" aria-selected="false">Android</button>
-          <button type="button" class="bktab" role="tab" data-dev="iphone" aria-selected="false">iPhone</button>
-          <button type="button" class="bktab" role="tab" data-dev="pc" aria-selected="false">Computador</button>
-        </div>
-        <div class="bkpanel" data-dev="android" role="tabpanel" hidden>
-          <ol>
-            <li>Toque em <b>Salvar backup</b>. O arquivo vai para a pasta <b>Downloads</b>.</li>
-            <li>Guarde uma cópia fora do aparelho, por exemplo no <b>Google Drive</b>: toque em <b>Compartilhar backup</b> e escolha o Drive, ou envie o arquivo para você mesmo.</li>
-            <li>Trocou de celular? Abra o diário, toque em <b>Restaurar backup</b> e escolha o arquivo.</li>
-          </ol>
-        </div>
-        <div class="bkpanel" data-dev="iphone" role="tabpanel" hidden>
-          <ol>
-            <li>Toque em <b>Salvar backup</b>. O arquivo vai para o app <b>Arquivos</b>, na pasta Downloads.</li>
-            <li>Guarde uma cópia fora do aparelho: no app Arquivos, mova o arquivo para o <b>iCloud Drive</b>. Se aparecer o botão <b>Compartilhar backup</b>, também serve.</li>
-            <li>Trocou de aparelho? Toque em <b>Restaurar backup</b> e escolha o arquivo no app Arquivos.</li>
-          </ol>
-        </div>
-        <div class="bkpanel" data-dev="pc" role="tabpanel" hidden>
-          <ol>
-            <li>Clique em <b>Salvar backup</b>. O arquivo vai para a pasta <b>Downloads</b>.</li>
-            <li>Guarde uma cópia fora do computador, como no Google Drive, OneDrive ou iCloud. No Chrome ou Edge você também pode <b>ligar o backup automático</b> (abaixo): escolha uma pasta uma vez e o arquivo se atualiza sozinho.</li>
-            <li>Trocou de computador? Clique em <b>Restaurar backup</b> e escolha o arquivo.</li>
-          </ol>
-        </div>
-        <div class="bkrow bkextra">
-          <button type="button" id="bk-auto" hidden>Ligar backup automático</button>
-          <button type="button" id="bk-auto-resume" hidden>Reativar backup automático</button>
-        </div>
-        <p class="note" style="margin:10px 0 0">O celular e o computador <b>não se atualizam entre si</b>. O arquivo de backup contém dados de saúde: não o envie a grupos nem a desconhecidos.</p>
-      </div>
+      <div id="bk-auto-cx" hidden><p class="note" style="margin:10px 0 8px">Você já tinha ligado um arquivo que se atualiza sozinho neste computador. Ele continua funcionando.</p><button type="button" id="bk-auto">Desligar o arquivo automático</button></div>
     </div>
+  </section>
+<section class="card" id="in-card" aria-labelledby="h-in">
+    <button type="button" class="bkhead" id="in-toggle" aria-expanded="false" aria-controls="in-body"><span class="bktt"><span class="bkttl" id="h-in">Colocar na tela inicial</span><span class="bksub">No Android, no iPhone e no computador</span></span><span class="bkchev" aria-hidden="true">▾</span></button>
+    <div id="in-body" hidden><button type="button" class="primary" id="in-ja" style="width:100%;margin:12px 0 0" hidden>Instalar agora</button><div class="bktabs" role="tablist" aria-label="Seu aparelho" style="margin-top:12px"><button type="button" class="bktab" role="tab" id="in-t-android" aria-controls="in-p-android" data-dev="android" aria-selected="false">Android</button><button type="button" class="bktab" role="tab" id="in-t-iphone" aria-controls="in-p-iphone" data-dev="iphone" aria-selected="false">iPhone</button><button type="button" class="bktab" role="tab" id="in-t-pc" aria-controls="in-p-pc" data-dev="pc" aria-selected="false">Computador</button></div><div class="bkpanel" role="tabpanel" id="in-p-android" aria-labelledby="in-t-android" data-dev="android" hidden><div class="in-g"><div class="in-d in-android"><svg viewBox="0 0 200 260" role="img" aria-label="Chrome no Android: os três pontinhos ficam no alto, à direita, e o menu tem a opção Adicionar à tela inicial"><rect x="1.500" y="1.500" width="197" height="257" rx="24" fill="#fff" stroke="#5b737a" stroke-width="3"/><rect x="14" y="58" width="172" height="150" rx="10" fill="#dcebed"/><rect x="26" y="74" width="90" height="10" rx="5" fill="#a9c6ca"/><rect x="26" y="94" width="148" height="50" rx="8" fill="#bfd8dc"/><rect x="14" y="22" width="140" height="26" rx="13" fill="#e8eef0"/><text x="26" y="39" font-size="10" font-family="system-ui,sans-serif" fill="#14303a">rscpeixoto.github.io</text><g fill="#14303a"><circle cx="172" cy="28" r="2.600"/><circle cx="172" cy="35.500" r="2.600"/><circle cx="172" cy="43" r="2.600"/></g><rect x="44" y="56" width="142" height="122" rx="10" fill="#fff" stroke="#b9ccd0"/><rect x="56" y="70" width="70" height="8" rx="4" fill="#d5e0e2"/><rect x="56" y="92" width="92" height="8" rx="4" fill="#d5e0e2"/><rect x="48" y="110" width="134" height="30" rx="7" fill="#d3eef0"/><text x="55" y="129" font-size="11" font-weight="700" font-family="system-ui,sans-serif" fill="#14303a">Adicionar à tela inicial</text><rect x="56" y="154" width="80" height="8" rx="4" fill="#d5e0e2"/><g transform="translate(80 214) scale(0.85)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><circle cx="150" cy="26" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="150" y="30.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">1</text></g><g><circle cx="40" cy="125" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="40" y="129.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">2</text></g><g><circle cx="128" cy="231" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="128" y="235.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">3</text></g></svg></div><ol class="in-p"><li>Abra o Diário no <b>Google Chrome</b> e toque nos <b>três pontinhos</b>, no alto da tela, à direita.</li><li>Toque em <b>Adicionar à tela inicial</b>. Se aparecer a escolha, toque em <b>Instalar</b>.</li><li>Confirme em <b>Instalar</b> ou <b>Adicionar</b>. O ícone do Diário aparece junto dos outros aplicativos.</li></ol></div><ul class="in-n"><li><b>Não achou o ícone?</b> Procure por “Diário” na lista de aplicativos. Segure o ícone e arraste para a tela inicial.</li><li><b>Usa o navegador da Samsung?</b> Toque nos três risquinhos, embaixo, depois em <b>Adicionar página a</b> e <b>Tela inicial</b>.</li><li>Os registros que você já fez no Chrome continuam aparecendo.</li></ul></div><div class="bkpanel" role="tabpanel" id="in-p-iphone" aria-labelledby="in-t-iphone" data-dev="iphone" hidden><div class="in-g"><div class="in-d in-iphone"><svg viewBox="0 0 200 260" role="img" aria-label="Safari no iPhone: botão Compartilhar na barra de baixo e a opção Adicionar à Tela de Início"><rect x="1.500" y="1.500" width="197" height="257" rx="24" fill="#fff" stroke="#5b737a" stroke-width="3"/><rect x="14" y="58" width="172" height="150" rx="10" fill="#dcebed"/><rect x="26" y="74" width="90" height="10" rx="5" fill="#a9c6ca"/><rect x="26" y="94" width="148" height="50" rx="8" fill="#bfd8dc"/><rect x="70" y="12" width="60" height="13" rx="6.500" fill="#14303a"/><rect x="14" y="96" width="172" height="112" rx="12" fill="#fff" stroke="#b9ccd0"/><rect x="26" y="108" width="80" height="8" rx="4" fill="#d5e0e2"/><rect x="18" y="126" width="164" height="32" rx="8" fill="#d3eef0"/><text x="28" y="146" font-size="11" font-weight="700" font-family="system-ui,sans-serif" fill="#14303a">Adicionar à Tela de Início</text><rect x="26" y="170" width="90" height="8" rx="4" fill="#d5e0e2"/><rect x="26" y="188" width="70" height="8" rx="4" fill="#d5e0e2"/><rect x="14" y="216" width="172" height="30" rx="15" fill="#e8eef0"/><g stroke="#0a6cd6" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(100 231)"><path d="M-4 -3H-7V9H7V-3H4M0 4V-11M-4 -7L0 -11L4 -7"/></g><path d="M34 226l-5 5 5 5" stroke="#5b737a" stroke-width="2.200" fill="none"/><g fill="#5b737a"><circle cx="160" cy="231" r="2.200"/><circle cx="167" cy="231" r="2.200"/><circle cx="174" cy="231" r="2.200"/></g><g transform="translate(83 40) scale(0.95)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><circle cx="124" cy="231" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="124" y="235.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">1</text></g><g><circle cx="180" cy="126" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="180" y="130.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">2</text></g><g><circle cx="136" cy="59" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="136" y="63.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">3</text></g></svg></div><ol class="in-p"><li>Abra o Diário no <b>Safari</b> e toque em <b>Compartilhar</b>, o quadrado com a seta para cima. Se ele não aparecer, toque nos <b>três pontinhos</b> primeiro.</li><li>Role a lista e toque em <b>Adicionar à Tela de Início</b>. Não apareceu? Toque em <b>Ver Mais</b>.</li><li>Deixe <b>Abrir como app web</b> ligado, se aparecer, e toque em <b>Adicionar</b>. O ícone aparece na tela de início.</li></ol></div><ul class="in-n"><li><b>Já tinha registros no Safari?</b> No iPhone, o ícone novo começa vazio. Antes, no Safari, abra <b>Cadastros › Cópia no servidor</b> e crie ou copie o seu código. Depois abra o Diário pelo ícone, toque em <b>Já tenho um código</b> e digite. Tudo volta.</li><li>Daí em diante, abra sempre pelo ícone.</li><li>No iPad, os passos são os mesmos.</li></ul></div><div class="bkpanel" role="tabpanel" id="in-p-pc" aria-labelledby="in-t-pc" data-dev="pc" hidden><div class="in-g"><div class="in-d in-pc"><svg viewBox="0 0 320 210" role="img" aria-label="Chrome ou Edge no computador: ícone de instalar no fim da barra de endereço, menu de três pontinhos e botão Instalar"><rect x="1.500" y="1.500" width="317" height="178" rx="12" fill="#fff" stroke="#5b737a" stroke-width="3"/><path d="M130 180h60l8 24h-76z" fill="#8fa5ab"/><rect x="14" y="14" width="258" height="26" rx="13" fill="#e8eef0"/><text x="28" y="31" font-size="11" font-family="system-ui,sans-serif" fill="#14303a">rscpeixoto.github.io/diario</text><g stroke="#0f5863" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M248 20h-8v11h18v-5M243 35h12M254 18v8m-3-3 3 3 3-3"/></g><g fill="#14303a"><circle cx="296" cy="20" r="2.600"/><circle cx="296" cy="27" r="2.600"/><circle cx="296" cy="34" r="2.600"/></g><rect x="14" y="50" width="292" height="116" rx="8" fill="#dcebed"/><rect x="138" y="58" width="150" height="86" rx="10" fill="#fff" stroke="#b9ccd0"/><text x="152" y="80" font-size="12" font-weight="700" font-family="system-ui,sans-serif" fill="#14303a">Instalar aplicativo?</text><g transform="translate(152 90) scale(0.65)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="206" y="112" width="70" height="24" rx="12" fill="#0f5863"/><text x="241" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">Instalar</text><g transform="translate(40 84) scale(1.2)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><circle cx="226" cy="27" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="226" y="31.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">1</text></g><g><circle cx="204" cy="112" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="204" y="116.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">2</text></g><g><circle cx="96" cy="92" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="96" y="96.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">3</text></g></svg></div><ol class="in-p"><li>Abra o Diário no <b>Google Chrome</b> ou no <b>Microsoft Edge</b>. No fim da barra de endereço, clique no <b>ícone de instalar</b>.</li><li>Clique em <b>Instalar</b>.</li><li>O Diário abre em uma janela só dele e fica no <b>menu Iniciar</b>. Se o navegador perguntar, marque para criar o atalho na <b>área de trabalho</b> ou na <b>barra de tarefas</b>.</li></ol></div><ul class="in-n"><li><b>Não viu o ícone no Chrome?</b> Clique nos três pontinhos, depois em <b>Transmitir, salvar e compartilhar</b> e <b>Instalar</b>.</li><li><b>Não viu o ícone no Edge?</b> Clique nos três pontinhos, depois em <b>Mais ferramentas</b>, <b>Aplicativos</b> e <b>Instalar este site como um aplicativo</b>.</li><li>Quer ver no computador os registros do celular? Use o seu código em <b>Já tenho um código</b>.</li><li>O Firefox pode não ter essa opção. Prefira o Chrome ou o Edge.</li></ul></div><p class="note" style="margin:12px 0 0">Quer mandar este passo a passo para alguém? <a style="color:var(--accent);font-weight:700" href="https://rscpeixoto.github.io/diario/guia.html" target="_blank" rel="noopener">Abrir o guia em uma página</a></p></div>
   </section>
 <section class="card" aria-labelledby="h-falta" id="card-falta">
         <h2 id="h-falta" class="ch"><button type="button" class="cardbtn" id="cb-falta" aria-expanded="false" aria-controls="cbody-falta"><span>Em falta <b class="fnum" id="cnt-falta" hidden></b></span><span class="chev" aria-hidden="true">▾</span></button></h2>
@@ -1178,7 +1145,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
       </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão O_v71-APP19</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão O_v73-APP21</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
@@ -1371,7 +1338,6 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
 </div>
 <div class="sheet" id="m-cor" role="dialog" aria-modal="true" aria-labelledby="mc-tit" tabindex="-1" hidden>
 <div class="sheet-h"><h2 id="mc-tit">Roupas</h2><button type="button" data-mx aria-label="Fechar" data-ic="x"></button></div>
-<div class="corpre" id="mc-fig"></div>
 <div id="mc-op"></div>
 <button type="button" class="larga" id="mc-orig">Voltar às roupas originais</button>
 </div>
@@ -1909,7 +1875,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     /* Restaurar: junta com o que já existe (o backup vence em caso de mesmo registro). Nada é apagado. */
     importAll: function (obj) {
       return ready.then(function () {
-        if (!obj || obj.app !== "diario-aplicacoes" || !obj.colecoes) return Promise.reject({ code: "arquivo_invalido", message: "Este arquivo não é um backup do Diário de Aplicações." });
+        if (!obj || obj.app !== "diario-aplicacoes" || !obj.colecoes) return Promise.reject({ code: "arquivo_invalido", message: "Este arquivo não tem os dados do Diário de Aplicações." });
         var jobs = [], n = 0;
         COLS.forEach(function (c) {
           var src = obj.colecoes[c] || {};
@@ -1967,165 +1933,123 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function msg(t, err) { var m = $("bk-msg"); m.textContent = t || ""; m.className = "msg" + (err ? " err" : ""); }
   function fmt(iso) { if (!iso) return ""; var d = new Date(iso); return d.toLocaleDateString("pt-BR") + " " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); }
 
-  function adiado() { try { return Date.now() - Number(localStorage.getItem("diario-bk-adiado") || 0) < 7 * 864e5; } catch (e) { return false; } }
-  function adiar() { try { localStorage.setItem("diario-bk-adiado", String(Date.now())); } catch (e) {} $("bk-warn").hidden = true; if (window.DiarioToast) window.DiarioToast("Tudo bem. Lembro de novo em 7 dias."); }
+  /* v73: baixar todos os dados. Só quando a pessoa quer: nenhum aviso pede cópia. */
+  var pronto = null; function DEMO() { return !!(window.DS_CFG && window.DS_CFG.demo); }
+  var maca = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  function toast(t, e) { msg(t, e); if (window.DiarioToast) window.DiarioToast(t, e); }
+  function criar() { return DB.exportAll().then(function (o) { return JSON.stringify(o, null, 1); }); }
+  function nome(ext) { return "diario-dados-" + stamp() + "." + ext; }
   function refresh() {
     if (window.DiarioNativo) return window.DiarioNativo.refresh();
-    var n = DB.contar(), alt = DB.alteracoes();
-    var s;
-    if (handle && perdido) s = "Backup automático parado." + (lastBackup ? " Último backup: " + fmt(lastBackup) + "." : "");
-    else if (handle) s = "Backup automático ligado. Último: " + (lastBackup ? fmt(lastBackup) : "ainda não gravado") + ".";
-    else if (lastBackup) s = "Último backup: " + fmt(lastBackup) + (alt ? " (" + alt + " alteração(ões) depois)." : ".");
-    else s = n ? "Você ainda não fez backup." : "Nenhum registro ainda.";
-    $("bk-status").textContent = s;
-    var old = lastBackup ? (Date.now() - new Date(lastBackup).getTime()) > 7 * 864e5 : true;
-    var precisa = (!handle || perdido) && n > 0 && (alt >= 5 || old);
-    $("bk-warn").hidden = !precisa || adiado();
-    $("bk-restore-hint").hidden = n > 0 || !!lastBackup;
+    $("bk-status").textContent = lastBackup ? "Último arquivo baixado: " + fmt(lastBackup) + "." : "";
+    $("bk-status").hidden = !lastBackup;
   }
-
-  function criar() { return DB.exportAll().then(function (o) { return JSON.stringify(o, null, 1); }); }
   function marcar() { lastBackup = new Date().toISOString(); DB.zerarAlteracoes(); return DB.meta.set("lastBackup", lastBackup).then(refresh); }
-
-  /* Salvar: sempre baixa o arquivo (funciona em qualquer aparelho). Compartilhar é um botão à parte. */
-  function salvar() {
-    if (window.DiarioNativo) return window.DiarioNativo.salvar();
-    msg("Gerando backup…");
-    criar().then(function (txt) {
-      var name = "diario-backup-" + stamp() + ".json";
-      return window.LocalDownloads.save({ filename: name, data: txt }).then(function () {
-        msg("Backup salvo como " + name + (touch ? ". Procure em Downloads (ou na notificação de download)." : " (veja a pasta Downloads)."));
-        return marcar();
-      });
-    }).catch(function (e) { msg("Não foi possível salvar o backup: " + (e && e.message || "erro"), true); });
+  function aceita(ext, tipo) { try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File(["{}"], "a." + ext, { type: tipo })] })); } catch (e) { return false; } }
+  /* nem todo celular deixa compartilhar .json; nesses, o mesmo conteúdo vai como .txt, que o diário também sabe ler */
+  var FORMA = aceita("json", "application/json") ? ["json", "application/json"] : aceita("txt", "text/plain") ? ["txt", "text/plain"] : null;
+  var celular = touch || maca;
+  function preparar() { pronto = null; return criar().then(function (t) { pronto = t; return t; }); }
+  function texto() { return pronto ? Promise.resolve(pronto) : preparar(); }
+  function falha(e) {
+    if (e && (e.name === "AbortError" || e.code === "declined")) return msg("Cancelado. Nada foi baixado.");
+    toast(e && e.code === "demonstracao" || DEMO() ? "Na demonstração, nada é baixado. Na versão instalada, funciona normalmente." : "Não foi possível baixar os dados. Tente de novo.", true);
   }
-
-  /* Compartilhar: o texto já fica pronto antes do toque, para o navegador aceitar o compartilhamento. */
-  var pronto = null;
-  function preparar() { return criar().then(function (t) { pronto = { txt: t, name: "diario-backup-" + stamp() + ".json" }; }).catch(function () {}); }
+  function download() {
+    var n = nome("json");
+    return texto().then(function (t) { return window.LocalDownloads.save({ filename: n, data: t }); }).then(function () { toast(maca ? "Dados baixados. Procure no app Arquivos, em Downloads." : "Dados baixados. Procure na pasta Downloads."); return marcar(); });
+  }
+  /* abre a janela do sistema para escolher a pasta; onde ela não existe, baixa em Downloads */
+  function escolherPasta() {
+    if (DEMO() || !fsa) return download().catch(falha);
+    return window.showSaveFilePicker({ suggestedName: nome("json"), types: [{ description: "Dados do Diário", accept: { "application/json": [".json"] } }] }).then(function (h) {
+      return texto().then(function (t) { return h.createWritable().then(function (w) { return w.write(t).then(function () { return w.close(); }); }); }).then(function () { toast("Dados baixados na pasta escolhida: " + h.name + "."); return marcar(); });
+    }).catch(function (e) { if (e && e.name === "AbortError") return falha(e); return download().catch(falha); });
+  }
   function compartilhar() {
-    if (!pronto) { msg("Preparando o backup… toque de novo em um instante."); preparar(); return; }
-    var file = new File([pronto.txt], pronto.name, { type: "application/json" });
-    var p;
-    try { p = navigator.share({ files: [file], title: "Backup do Diário de Aplicações" }); } catch (e) { p = Promise.reject(e); }
-    p.then(function () { msg("Backup compartilhado. Guarde o arquivo em Arquivos, Drive ou WhatsApp."); return marcar(); })
-     .catch(function (e) {
-       if (e && e.name === "AbortError") { msg("Cancelado."); return; }
-       msg("Este aparelho não aceitou compartilhar. Salvando como arquivo…"); salvar();
-     });
+    if (DEMO()) return falha();
+    return texto().then(function (t) { return navigator.share({ files: [new File([t], nome(FORMA[0]), { type: FORMA[1] })], title: "Dados do Diário de Aplicações" }); }).then(function () { toast("Pronto. Confira se o arquivo chegou ao lugar escolhido."); return marcar(); }, falha);
+  }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; if (t === "button") e.type = "button"; return e; }
+  function janela(tit, intro, ops, nota) {
+    var bg = el("div", "ds-bg bd-bg"), bx = el("div", "ds-box"), h = el("h2", "", tit), vol = document.activeElement, l = el("div", "bd-ops"); h.id = "bd-tit";
+    bg.setAttribute("role", "dialog"); bg.setAttribute("aria-modal", "true"); bg.setAttribute("aria-labelledby", "bd-tit"); bx.appendChild(h); if (intro) bx.appendChild(el("p", "", intro));
+    function fecha() { bg.remove(); document.removeEventListener("keydown", tecla, true); if (vol && vol.focus) try { vol.focus({ preventScroll: true }); } catch (e) {} }
+    function tecla(e) { if (e.key === "Escape") { e.stopPropagation(); fecha(); } }
+    ops.forEach(function (o) { var b = el("button", "bd-op"); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + o.i + "</svg>"; var s = el("span"); s.appendChild(el("b", "", o.t)); s.appendChild(el("small", "", o.d)); b.appendChild(s); b.addEventListener("click", function () { fecha(); o.f(); }); l.appendChild(b); });
+    bx.appendChild(l); if (nota) bx.appendChild(el("p", "bd-nota", nota)); var c = el("button", "bd-x", "Cancelar"); c.addEventListener("click", fecha); bx.appendChild(c); bg.appendChild(bx);
+    bg.addEventListener("click", function (e) { if (e.target === bg) fecha(); }); document.addEventListener("keydown", tecla, true); document.body.appendChild(bg); l.querySelector("button").focus();
+  }
+  var IC = { ap: '<rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M12 7v7m-3-2.800 3 3 3-3"/>', pc: '<rect x="2.500" y="4" width="19" height="12.500" rx="2"/><path d="M8 20.500h8M12 7v5.500m-2.500-2.200 2.500 2.500 2.500-2.500"/>', nu: '<path d="M7 18.500a4.500 4.500 0 0 1-.6-8.960A6 6 0 0 1 18 8.800a4.900 4.900 0 0 1-.5 9.700M12 20.500V12m-3 2.800 3-3 3 3"/>' };
+  function nuvemPC() {
+    function site(n, u) { return { i: IC.nu, t: n, d: "Baixa o arquivo e abre o site para você enviar", f: function () { if (!DEMO()) window.open(u, "_blank", "noopener"); download().then(function () { toast("Arquivo baixado em Downloads. Arraste-o para a página que abriu."); }).catch(falha); } }; }
+    var ops = [site("Google Drive", "https://drive.google.com/drive/my-drive"), site("OneDrive", "https://onedrive.live.com/"), site("iCloud Drive", "https://www.icloud.com/iclouddrive/")];
+    if (fsa) ops.unshift({ i: IC.pc, t: "Escolher a pasta da nuvem", d: "Se a sua nuvem já aparece como pasta no computador", f: escolherPasta });
+    janela("Em qual nuvem?", "", ops);
+  }
+  function abrirBaixar() {
+    if (!DB.contar()) return toast("Ainda não há registros para baixar.");
+    var nat = window.DiarioNativo; if (!nat) preparar().catch(function () {});
+    var ops = [{ i: celular ? IC.ap : IC.pc, t: "Neste aparelho", d: nat ? "Vai para a pasta Documentos do celular" : fsa && !DEMO() ? "Você escolhe a pasta" : maca ? "Vai para o app Arquivos, em Downloads" : "Vai para a pasta Downloads", f: nat ? nat.salvar : escolherPasta }];
+    if (nat) ops.push({ i: IC.nu, t: "Na nuvem ou em outro app", d: "Google Drive, OneDrive, e-mail…", f: nat.compartilhar });
+    else if (celular && FORMA) ops.push({ i: IC.nu, t: "Na nuvem ou em outro app", d: maca ? "iCloud Drive, Google Drive, e-mail…" : "Google Drive, OneDrive, e-mail…", f: compartilhar });
+    else ops.push({ i: IC.nu, t: "Na nuvem", d: "Google Drive, OneDrive ou iCloud", f: nuvemPC });
+    janela("Baixar todos os dados", "Onde você quer guardar o arquivo com todos os seus registros?", ops, "O arquivo tem dados de saúde e abre sem senha. Não envie a grupos nem a desconhecidos.");
   }
 
   function restaurar(file) {
     if (!file) return;
     var r = new FileReader();
     r.onload = function () {
-      var obj; try { obj = JSON.parse(r.result); } catch (e) { msg("Este arquivo não é um backup válido.", true); return; }
-      DB.importAll(obj).then(function (n) {
-        msg("Backup restaurado: " + n + " registro(s). Nada do que já estava aqui foi apagado.");
-        refresh();
-      }).catch(function (e) { msg((e && e.message) || "Não foi possível restaurar.", true); });
+      var obj; try { obj = JSON.parse(String(r.result).replace(/^\ufeff/, "")); } catch (e) { msg("Este arquivo não tem os dados do diário.", true); return; }
+      DB.importAll(obj).then(function (n) { toast("Dados trazidos: " + n + " registro(s). Nada do que já estava aqui foi apagado."); refresh(); if (window.DiarioSave) window.DiarioSave.sincroniza(); }).catch(function (e) { msg((e && e.message) || "Não foi possível trazer os dados.", true); });
     };
     r.onerror = function () { msg("Não consegui ler o arquivo.", true); };
     r.readAsText(file);
   }
 
-  /* Backup automático (Chrome/Edge no computador): regrava um arquivo escolhido a cada mudança. */
-  function botaoAuto(v) { $("bk-auto-resume").hidden = !v; $("bk-auto-resume").textContent = perdido ? "Escolher o arquivo de novo" : "Reativar backup automático"; }
-  function falhou(e) {
-    var n = e && e.name; perdido = n === "NotFoundError"; botaoAuto(true);
-    if (perdido) msg("O arquivo do backup automático não foi encontrado. Ele pode ter sido movido, renomeado ou apagado. Seus registros continuam guardados aqui. Clique em “Escolher o arquivo de novo” e mostre onde ele está agora.", true);
-    else if (n === "NotAllowedError" || n === "SecurityError") msg("O navegador precisa da sua permissão para gravar. Clique em “Reativar backup automático”.", true);
-    else msg("Não foi possível gravar o backup automático agora. O arquivo pode estar em uso. O diário tenta de novo no próximo registro, ou clique em “Reativar backup automático”.", true);
-    refresh();
+  /* Arquivo que se atualiza sozinho (Chrome/Edge no computador): continua funcionando para quem já tinha ligado. */
+  function falhou(e) { perdido = e && e.name === "NotFoundError"; }
+  function gravarAuto() {
+    if (!handle || perdido) return; clearTimeout(timer);
+    timer = setTimeout(function () { criar().then(function (txt) { return handle.getFile().then(function () { return handle.createWritable(); }).then(function (w) { return w.write(txt).then(function () { return w.close(); }); }); }).then(marcar).catch(falhou); }, 1500);
   }
-  function gravarAuto(feito) {
-    if (!handle) return;
-    clearTimeout(timer);
-    timer = setTimeout(function () {
-      criar().then(function (txt) {
-        return handle.getFile().then(function () { return handle.createWritable(); }).then(function (w) { return w.write(txt).then(function () { return w.close(); }); });
-      }).then(function () { var volta = perdido || !$("bk-auto-resume").hidden; perdido = false; botaoAuto(false); if (feito || volta) msg(feito || "Backup automático funcionando de novo."); return marcar(); }).catch(falhou);
-    }, feito ? 0 : 1500);
-  }
-  function ligarAuto() {
-    window.showSaveFilePicker({ suggestedName: "diario-backup.json", types: [{ description: "Backup do Diário", accept: { "application/json": [".json"] } }] })
-      .then(function (h) { handle = h; return DB.meta.set("fileHandle", h); })
-      .then(function () { perdido = false; botaoAuto(false); $("bk-auto").textContent = "Desligar backup automático"; msg("Gravando…"); gravarAuto("Ligado. A cada registro, o arquivo escolhido é atualizado sozinho. Se mudar o arquivo de pasta, escolha de novo aqui."); refresh(); })
-      .catch(function (e) { if (!e || e.name !== "AbortError") msg("Não foi possível ligar o backup automático neste navegador.", true); });
-  }
-  function desligarAuto() {
-    handle = null; perdido = false; clearTimeout(timer); DB.meta.set("fileHandle", null);
-    $("bk-auto").textContent = "Ligar backup automático"; $("bk-auto-resume").hidden = true; msg("Backup automático desligado."); refresh();
-  }
-  function reativar() {
-    if (perdido) return ligarAuto();
-    handle.requestPermission({ mode: "readwrite" }).then(function (p) {
-      if (p === "granted") { msg("Gravando…"); gravarAuto("Reativado. Backup gravado."); } else msg("Sem a permissão, o backup automático fica parado.", true);
-    }).catch(falhou);
-  }
+  function desligarAuto() { handle = null; clearTimeout(timer); DB.meta.set("fileHandle", null); $("bk-auto-cx").hidden = true; msg("Desligado. O arquivo que já existe não foi apagado."); }
 
   function init() {
-    $("bk-save").addEventListener("click", salvar);
-    if (touch && navigator.share && navigator.canShare) {
-      try { if (navigator.canShare({ files: [new File(["{}"], "a.json", { type: "application/json" })] })) { $("bk-share").hidden = false; $("bk-share").addEventListener("click", compartilhar); preparar(); } } catch (e) {}
-    }
-    $("bk-warn-btn").addEventListener("click", function () { if (window.DiarioNativo) window.DiarioNativo.compartilhar(); else salvar(); }); $("bk-warn-nao").addEventListener("click", function () { if (window.DiarioNativo) window.DiarioNativo.adiar(); else adiar(); });
+    $("bk-save").addEventListener("click", abrirBaixar); $("ir-bk").addEventListener("click", abrirBaixar);
     $("bk-restore").addEventListener("click", function () { $("bk-file").click(); });
     $("bk-file").addEventListener("change", function (e) { restaurar(e.target.files[0]); e.target.value = ""; });
-    if (fsa && !touch) {
-      $("bk-auto").hidden = false;
-      $("bk-auto").addEventListener("click", function () { handle ? desligarAuto() : ligarAuto(); });
-      $("bk-auto-resume").addEventListener("click", reativar);
-    }
+    $("bk-auto").addEventListener("click", desligarAuto);
     DB.ready.then(function () { return Promise.all([DB.meta.get("lastBackup"), DB.meta.get("fileHandle")]); }).then(function (v) {
-      lastBackup = v[0];
-      if (v[1] && fsa && !touch) {
-        handle = v[1]; $("bk-auto").textContent = "Desligar backup automático";
-        return handle.queryPermission({ mode: "readwrite" }).then(function (p) { if (p !== "granted") return botaoAuto(true); return handle.getFile().then(function () {}, function (e) { if (e && e.name === "NotFoundError") falhou(e); }); });
-      }
+      lastBackup = v[0]; if (v[1] && fsa && !touch) { handle = v[1]; $("bk-auto-cx").hidden = false; }
     }).catch(function () {}).then(refresh);
-    DB.onChange(function () { refresh(); gravarAuto(); if (!$("bk-share").hidden) preparar(); });
+    DB.onChange(function () { pronto = null; refresh(); gravarAuto(); });
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
-    DB.ready.then(function () { if (!DB.persistente()) msg("Atenção: este navegador não permite guardar dados (modo privado?). Faça backup antes de fechar.", true); });
-    window.addEventListener("pagehide", function () { if (handle) gravarAuto(); });
+    DB.ready.then(function () { if (!DB.persistente()) msg("Atenção: este navegador não guarda dados (modo privado?). Baixe os dados antes de fechar.", true); });
   }
-  init();
+  init(); window.DiarioBaixar = abrirBaixar;
 })();
 
-/* Guia do backup: texto curto sempre visível; o passo a passo só aparece ao tocar no botão, por aparelho. */
+/* v73: cartões "Baixar todos os dados" e "Colocar na tela inicial": abrem e fecham; o guia já abre no aparelho da pessoa. */
 (function () {
-  var btn = document.getElementById("bk-guide-btn"), box = document.getElementById("bk-guide");
-  if (!btn || !box) return;
-  var tabs = Array.prototype.slice.call(box.querySelectorAll(".bktab")), panels = Array.prototype.slice.call(box.querySelectorAll(".bkpanel"));
-  function aparelho() {
-    var ua = navigator.userAgent || "";
-    if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) return "iphone";
-    if (/Android/i.test(ua)) return "android";
-    return "pc";
+  function cartao(bt, corpo, chave) {
+    var b = document.getElementById(bt), c = document.getElementById(corpo), s = null; if (!b || !c) return;
+    function poe(v) { c.hidden = !v; b.setAttribute("aria-expanded", String(v)); }
+    try { s = localStorage.getItem(chave); } catch (e) {} poe(s === "1");
+    b.addEventListener("click", function () { poe(c.hidden); try { localStorage.setItem(chave, c.hidden ? "0" : "1"); } catch (e) {} });
   }
-  function escolher(k) {
-    tabs.forEach(function (t) { var on = t.dataset.dev === k; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
-    panels.forEach(function (p) { p.hidden = p.dataset.dev !== k; });
-  }
-  tabs.forEach(function (t) { t.addEventListener("click", function () { escolher(t.dataset.dev); }); });
-  function abrir(v) {
-    box.hidden = !v; btn.setAttribute("aria-expanded", String(v));
-    btn.textContent = v ? "Ocultar o passo a passo" : "Como fazer o backup";
-    if (v) escolher(aparelho());
-  }
-  btn.addEventListener("click", function () { abrir(box.hidden); });
-  abrir(false);
-  /* cartão inteiro: pode ser minimizado; a escolha fica guardada neste aparelho */
-  var tg = document.getElementById("bk-toggle"), body = document.getElementById("bk-body");
-  function cartao(v, guardar) {
-    body.hidden = !v; tg.setAttribute("aria-expanded", String(v));
-    if (guardar) { try { localStorage.setItem("diario-bk-aberto", v ? "1" : "0"); } catch (e) {} }
-  }
-  var salvo = null; try { salvo = localStorage.getItem("diario-bk-aberto"); } catch (e) {}
-  cartao(salvo === "1", false);
-  tg.addEventListener("click", function () { cartao(body.hidden, true); });
-  var w = document.getElementById("bk-warn-btn");
-  if (w) w.addEventListener("click", function () { cartao(true, false); });
+  cartao("bk-toggle", "bk-body", "diario-bk-aberto"); cartao("in-toggle", "in-body", "diario-in-aberto");
+  var ua = navigator.userAgent, dev = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ? "iphone" : /Android/i.test(ua) ? "android" : "pc";
+  var abas = [].slice.call(document.querySelectorAll("#in-body .bktab")), pn = [].slice.call(document.querySelectorAll("#in-body .bkpanel"));
+  function escolhe(k) { abas.forEach(function (t) { var on = t.dataset.dev === k; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; }); pn.forEach(function (p) { p.hidden = p.dataset.dev !== k; }); }
+  abas.forEach(function (t, i) { t.addEventListener("click", function () { escolhe(t.dataset.dev); }); t.addEventListener("keydown", function (e) { var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { var n = abas[(i + d + abas.length) % abas.length]; escolhe(n.dataset.dev); n.focus(); } }); });
+  escolhe(dev);
+  /* Chrome e Edge: instala com um toque quando o navegador permite */
+  var pede = null, bt = document.getElementById("in-ja");
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); pede = e; bt.hidden = false; });
+  window.addEventListener("appinstalled", function () { bt.hidden = true; if (window.DiarioToast) window.DiarioToast("Pronto! O Diário está instalado."); });
+  bt.addEventListener("click", function () { if (!pede) return; pede.prompt(); pede = null; bt.hidden = true; });
 })();
 
 </script>
@@ -4380,6 +4304,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     idade: function () { return okN(dados.nascimento) ? idadeDe(dados.nascimento) : null; },
     dado: function (k) { return dados[k] == null ? null : dados[k]; }, onMuda: function (f) { subsM.push(f); },
     guarda: function (k, v) { return grava(k, v); },
+    guardaVarios: function (v) { return fila = fila.then(function () { return doc.get(); }).then(function (s) { var o = Object.assign({}, s && s.exists ? s.data() : {}); Object.keys(v).forEach(function (k) { if (v[k] === null) delete o[k]; else o[k] = v[k]; }); return doc.set(o); }).catch(function () { if (window.DiarioToast) window.DiarioToast("Não foi possível salvar.", true); }); },
     pedirNascimento: function () { abreMenu(); if (nasc) nasc.focus(); }, pedirSexo: function () { abreMenu(); var b = document.querySelector("[data-sexo]"); if (b) b.focus(); },
     altura: function () { return altura; }, onAltura: function (f) { subsA.push(f); },
     pedirAltura: function () { abreMenu(); if (inp) inp.focus(); }
@@ -4509,7 +4434,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     /* ---- roupas ---- */
     var c1 = p.cor[0], c2 = p.cor[1], c3 = p.cor[2], larg = L, perna = null;
     function calca(y0, y1, pad, fill, loose, listra) {
-      function fx(y) { return y > 540 ? Math.max(L(y) + pad, lerp(L(y) + pad, L(540) + pad - Math.max(0, y - 540) * (M ? .10 : .2), loose)) : L(y) + pad; }
+      if (p.solta) { pad = 7; loose = .95; listra = null; }
+      function fx(y) { return y > 540 ? Math.max(L(y) + pad, lerp(L(y) + pad, L(540) + pad - Math.max(0, y - 540) * (p.solta ? (M ? .075 : .1) : M ? .10 : .2), loose)) : L(y) + pad; }
       function fi(y) { return Math.max(1.2, I(y) - pad * .7 - loose * 5); }
       perna = function (y) { return y <= y1 ? [fi(y), fx(y)] : [I(y), L(y)]; };
       var yo = [], yi = [], i; for (i = 0; i < 11; i++) yo.push(lerp(y0, y1, i / 10)); for (i = 0; i < 8; i++) yi.push(lerp(y1, 516, i / 7));
@@ -4519,6 +4445,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         var fora = smooth(A) + "Q" + f1(q * (fx(y1) + fi(y1)) / 2) + " " + f1(y1 + 7) + " " + f1(B[0][0]) + " " + f1(B[0][1]) + "L" + smooth(B).slice(1) + "Q" + f1(B[7][0]) + " 508 0 508";
         var z = '<path d="' + fora + "V" + (y0 + 6) + 'Z" fill="' + fill + '"/><path d="M0 ' + (y0 + 6) + 'V507" stroke="' + fill + '" stroke-width="3"/><path d="' + fora + '" fill="none" stroke="' + esc(fill) + '" stroke-width="2" stroke-linejoin="round"/>';
         if (listra) z += '<path d="' + smooth(yo.map(function (y) { return [q * (fx(y) - 6), y]; })) + '" stroke="' + listra + '" stroke-width="5" fill="none"/>';
+        if (p.cargo) { var cx = function (v) { return f1(q * (fx(620) - v)); }, ce = esc(fill, .72); z += '<path d="M' + cx(-3) + " 592L" + cx(30) + " 594L" + cx(30) + " 658L" + cx(0) + ' 658Z" fill="' + fill + '" stroke="' + ce + '" stroke-width="2.200" stroke-linejoin="round"/><path d="M' + cx(-4) + " 590L" + cx(32) + " 592L" + cx(31) + " 608L" + cx(-3) + ' 607Z" fill="' + fill + '" stroke="' + ce + '" stroke-width="2.200" stroke-linejoin="round"/>'; }
         if (loose > .1) {
           var m = function (y) { return (fx(y) + fi(y)) / 2; };
           if (y1 > 700) z += [640, 664, 800, 816].filter(function (yy) { return yy < y1 - 8; }).map(function (yy) { return ln("M" + f0(q * (fi(yy) + 4)) + " " + yy + "Q" + f0(q * m(yy)) + " " + (yy + 10) + " " + f0(q * (m(yy) + 10)) + " " + (yy + 2), 2.4, .45, esc(fill, .6)); }).join("");
@@ -4532,6 +4459,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       larg = function (y) { return y > hem ? (perna ? perna(y)[1] : L(y)) : interp(P.map(function (a) { return a[1]; }), P.map(function (a) { return a[0]; }), y); };
       var N = rev(mir(P)), gx = P[0][0], gy = P[0][1], cv = 26 + gola + (M ? 0 : 14), k = esc(fill, .68), pe = P[P.length - 1][0];
       var z = '<path d="' + smooth(P) + "Q0 " + f0(hem + 16 + g * 8) + " " + f1(N[0][0]) + " " + f1(hem) + "L" + smooth(N).slice(1) + "Q0 " + f0(gy + cv) + " " + f1(gx) + " " + f1(gy) + 'Z" fill="' + fill + '" stroke="' + esc(fill) + '" stroke-width="2"/><path d="M' + f1(-gx) + " " + f1(gy) + "Q0 " + f0(gy + cv) + " " + f1(gx) + " " + f1(gy) + '" stroke="' + esc(fill) + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
+      if (p.polo) { var kp = esc(fill, .7); z += '<path d="M-7 ' + f1(gy + cv * .45) + "L-6 " + f0(gy + cv + 44) + "H7L8 " + f1(gy + cv * .45) + 'Z" fill="' + fill + '" stroke="' + kp + '" stroke-width="1.800"/><circle cx="0.500" cy="' + f0(gy + cv + 14) + '" r="2.600" fill="' + kp + '"/><circle cx="0.500" cy="' + f0(gy + cv + 31) + '" r="2.600" fill="' + kp + '"/>' + both(function (q) { return '<path d="M' + f1(q * (gx - 1)) + " " + f1(gy - 9) + "L" + f1(q * (gx + 9)) + " " + f1(gy + 6) + "L" + f1(q * gx * .62) + " " + f1(gy + cv + 10) + "L" + q * 1 + " " + f1(gy + cv * .5) + "Q" + f1(q * gx * .7) + " " + f1(gy + cv * .4) + " " + f1(q * (gx - 1)) + " " + f1(gy - 9) + 'Z" fill="' + esc(fill, .9) + '" stroke="' + kp + '" stroke-width="1.800" stroke-linejoin="round"/>'; }); }
       if (!M || g > .4) z += both(function (q) { return ln("M" + q * 10 + " " + f0(274 + g * 12) + "Q" + f0(q * L(262) * .5) + " " + f0(290 + g * 18) + " " + f0(q * L(270) * .86) + " " + f0(264 + g * 10), 2.6, .35, k); });
       if (g > .2) z += ln("M" + f0(-L(400) * .66) + " " + f0(424 + g * 8) + "Q0 " + f0(448 + g * 16) + " " + f0(L(400) * .66) + " " + f0(424 + g * 8), 2.6, Math.min(.4, g), k);
       return z + both(function (q) { return ln("M" + f0(q * (pe - 14)) + " " + f0(hem - 4) + "Q" + f0(q * (pe - 20)) + " " + f0(hem - 34) + " " + f0(q * (pe - 12)) + " " + f0(hem - 62), 2.6, .2 + lo * .3, k); });
@@ -4578,7 +4506,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         if (mu > 1) z += ln("M" + F(B(.2, w[2] * .55)) + "Q" + F(B(.42, w[2] * .25)) + " " + F(B(.55, w[2] * .42)) + "T" + F(B(.86, w[3] * .3)), 1.8, .5, "#7d6a6a");
       }
       var sl = ro === "comum" ? p.manga : 0, topo = /regata|cavada|top/.test(ro) || (ro === "comum" && !p.manga);
-      var pa = sl ? '<circle cx="' + f1(S[0] - w[0] * .42) + '" cy="' + f1(S[1] - 2 - mu * 3) + '" r="' + f1(w[0] * .74) + '" fill="' + c1 + '"/>' : '<circle cx="' + f1(S[0] - w[0] * (topo ? .22 : .4)) + '" cy="' + f1(S[1] - mu * 3) + '" r="' + f1(w[0] * (topo ? .78 : 1)) + '" fill="url(#sk' + uid + ')"/>';
+      var pa = sl ? '<circle' + (GRANDE[p.est.c && p.est.c.t] ? ' data-e=""' : "") + ' cx="' + f1(S[0] - w[0] * .42) + '" cy="' + f1(S[1] - 2 - mu * 3) + '" r="' + f1(w[0] * .74) + '" fill="' + c1 + '"/>' : '<circle cx="' + f1(S[0] - w[0] * (topo ? .22 : .4)) + '" cy="' + f1(S[1] - mu * 3) + '" r="' + f1(w[0] * (topo ? .78 : 1)) + '" fill="url(#sk' + uid + ')"/>';
       if (!sl) z += pa;
       /* mão: aberta, com halter, com hambúrguer ou com a garrafa de água */
       var k = Math.pow(w[3] / b0[3], .55), H = [W[0] + dB[0] * 13 * k, W[1] + dB[1] * 13 * k], hw = item ? 0 : p.halter, mao = "";
@@ -4595,13 +4523,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       var ppad = 3 + lo * 7;
       if (sl) {
         var prof = function (u) { return u <= .5 ? [A(u * 2, 0), nA, interp([0, .3, .6, 1], [w[0], w[0] * 1.04, wm, w[1] * 1.06], u * 2)] : [B(u * 2 - 1, 0), nB, interp([0, .3, .7, 1], [w[1] * 1.04, w[2] * 1.06, w[2] * .82, w[3] * 1.05], u * 2 - 1)]; };
+        var de = mov(p, "c", uid, S[0], S[1], -(a - a0) / RD, null), de2 = dobra && sl > .5 ? mov(p, "c", uid, E[0], E[1], -b / RD, null) : de;
         var tubo = function (u0, u1, cresce) {
           var o_ = [], i_ = [], N = 9; for (var i = 0; i < N; i++) { var P = prof(lerp(u0, u1, i / (N - 1))), e = ppad * (cresce ? .35 + .65 * Math.min(1, i / 3) : 1) + (2 + lo * 3) * (i / (N - 1)), n = P[1]; o_.push([P[0][0] + n[0] * (P[2] + e), P[0][1] + n[1] * (P[2] + e)]); i_.push([P[0][0] - n[0] * (P[2] + e * .8), P[0][1] - n[1] * (P[2] + e * .8)]); }
-          return { o: o_, i: i_, s: '<path d="' + smooth(o_) + "L" + F(i_[N - 1]) + "L" + smooth(rev(i_)).slice(1) + 'Z" fill="' + c1 + '" stroke="' + esc(c1) + '" stroke-width="2.4" stroke-linejoin="round"/>' };
+          return { o: o_, i: i_, s: '<path' + (u0 >= .5 ? de2 : de) + ' d="' + smooth(o_) + "L" + F(i_[N - 1]) + "L" + smooth(rev(i_)).slice(1) + 'Z" fill="' + c1 + '" stroke="' + esc(c1) + '" stroke-width="2.4" stroke-linejoin="round"/>' };
         };
-        var capr = w[0] * .99 + ppad * .45, dob = dobra && sl > .5, T; z += '<circle cx="' + f1(S[0]) + '" cy="' + f1(S[1]) + '" r="' + f1(capr) + '" fill="' + c1 + '" stroke="' + esc(c1) + '" stroke-width="2.4"/>';
-        if (dob) { T = tubo(.5001, sl, false); z += T.s + tubo(0, .5, true).s + '<circle cx="' + f1(E[0]) + '" cy="' + f1(E[1]) + '" r="' + f1(w[1] * 1.06 + ppad + 1) + '" fill="' + c1 + '"/>'; } else { T = tubo(0, sl, true); z += T.s; }
-        z += '<circle cx="' + f1(S[0]) + '" cy="' + f1(S[1]) + '" r="' + f1(capr - 1.2) + '" fill="' + c1 + '"/>' + ln("M" + F(T.o[7]) + "L" + F(T.i[7]), 2, .4, esc(c1, .65));
+        var capr = w[0] * .99 + ppad * .45, dob = dobra && sl > .5, T; z += '<circle' + de + ' cx="' + f1(S[0]) + '" cy="' + f1(S[1]) + '" r="' + f1(capr) + '" fill="' + c1 + '" stroke="' + esc(c1) + '" stroke-width="2.4"/>';
+        if (dob) { T = tubo(.5001, sl, false); z += T.s + tubo(0, .5, true).s + '<circle' + de + ' cx="' + f1(E[0]) + '" cy="' + f1(E[1]) + '" r="' + f1(w[1] * 1.06 + ppad + 1) + '" fill="' + c1 + '"/>'; } else { T = tubo(0, sl, true); z += T.s; }
+        z += '<circle' + de + ' cx="' + f1(S[0]) + '" cy="' + f1(S[1]) + '" r="' + f1(capr - 1.2) + '" fill="' + c1 + '"/>' + ln("M" + F(T.o[7]) + "L" + F(T.i[7]), 2, .4, esc(c1, .65));
         if (sl > .55 && !dob) z += [4, 5].map(function (j) { var o = T.o[j], i = T.i[j]; return ln("M" + F(i) + "Q" + F([(o[0] + i[0]) / 2, (o[1] + i[1]) / 2 + 7]) + " " + F([o[0] * .7 + i[0] * .3, o[1] * .7 + i[1] * .3]), 2.2, .4, esc(c1, .65)); }).join("");
         z += pa;
       }
@@ -4613,6 +4542,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     /* ---- pés ---- */
     s += both(function (q) {
       var a = out[18] + 20, i = Math.max(6, inn[7] - 9), x = function (v) { return f1(q * v); };
+      if (p.pe) return pePe(p.pe, p.corPe, q, i, a);
       if (ro === "sunga" || ro === "biquini") return '<path d="M' + x(i) + " 866C" + x(i - 1) + " 846 " + x(i + 8) + " 838 " + x(i + 18) + " 838C" + x(a - 14) + " 840 " + x(a) + " 852 " + x(a) + ' 866Z" fill="' + SK + '" stroke="' + SK2 + '" stroke-width="2"/>' + [1, 2, 3, 4].map(function (n) { return '<path d="M' + x(i + 6 + n * 8) + ' 865v-7" stroke="' + SK2 + '" stroke-width="1.6" stroke-linecap="round"/>'; }).join("");
       return '<path d="M' + x(i) + " 866C" + x(i - 1) + " 846 " + x(i + 7) + " 840 " + x(i + 19) + " 841C" + x(a - 14) + " 841 " + x(a) + " 849 " + x(a) + ' 866Z" fill="#fff" stroke="#9fb4b2" stroke-width="2.2"/><path d="M' + x(i) + " 862H" + x(a) + '" stroke="' + c3 + '" stroke-width="4"/><path d="M' + x(i + 10) + " 849h" + q * 14 + "M" + x(i + 9) + " 855h" + q * 17 + '" stroke="#9fb4b2" stroke-width="1.8" stroke-linecap="round"/>';
     });
@@ -4628,16 +4558,74 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     s += both(function (z) { var x = z * 14.5; return '<ellipse cx="' + x + '" cy="79" rx="5.2" ry="4.1" fill="#fff"/><circle cx="' + x + '" cy="79" r="3.5" fill="#2b1a13"/><circle cx="' + (x + 1.2) + '" cy="77.7" r="1.1" fill="#fff"/><path d="M' + (x - 7) + " 69Q" + x + " 65.5 " + (x + 7) + ' 69" stroke="' + HAIR + '" stroke-width="' + (M ? 2.8 : 2.1) + '" fill="none" stroke-linecap="round"/>' + (M ? "" : '<path d="M' + z * 8.5 + " 77Q" + x + " 72 " + z * 21 + ' 76.5" stroke="' + HAIR + '" stroke-width="2" fill="none" stroke-linecap="round"/>'); });
     s += ln("M-1 83Q-5 93 1 93", 2.2, .8); var hp = p.feliz, by = M ? 106 : 104, lc = M ? "#7c3b2a" : "#a8433d";
     s += hp > .72 ? '<path d="M-11 ' + (by - 2) + "Q0 " + (by + 1) + " 11 " + (by - 2) + "Q7 " + (by + 10) + " 0 " + (by + 10) + "Q-7 " + (by + 10) + " -11 " + (by - 2) + 'Z" fill="#fff" stroke="' + lc + '" stroke-width="2" stroke-linejoin="round"/>' : '<path d="M-10 ' + by + "Q0 " + f1(by + 3 + hp * 7) + " 10 " + by + '" stroke="' + lc + '" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
+    if (p.oc) s += oculos(p.oc, p.corOc, rx + 1);
+    if (p.cab) s += '<g transform="scale(' + e.toFixed(3) + ' 1)">' + chapeu(p.cab, p.corCab) + "</g>";
     /* onde a fita passa, para o mapa de medidas */
     function pr(y, lado) { var v = perna ? perna(y) : [I(y), L(y)]; return { c: [lado * (v[0] + v[1]) / 2, y, (v[1] - v[0]) / 2 + 2], a: 0 }; }
     reg.cintura = { c: [0, 345, larg(345) + 3], a: 0 }; reg.quadril = { c: [0, 462, (ro === "comum" ? larg(462) : L(462)) + 3], a: 0 }; reg.torax = { c: [0, 258, larg(258) + 3], a: 0 }; reg.pescoco = { c: [0, 140, nk + 4], a: 0 }; reg.coxa = pr(585, 1); reg.panturrilha = pr(718, -1);
     var gyc = /top/.test(ro) ? 224 : ro === "biquini" ? 250 : /regata|cavada/.test(ro) ? 318 : Math.round((160 + (p.hem || 450)) / 2) + 8, gyb = Math.min(560, Math.round((470 + (p.perna || 640)) / 2));
-    s = estampa(s, p, uid, [[c1, "c"], [c2, "b"]], { c: { x: 0, y: gyc, w: Math.min(200, L(gyc) * 1.7) }, b: { x: L(gyb) * .46, y: gyb, w: Math.max(44, L(gyb) * .78) } });
+    s = estampa(s, p, uid, [[c1, "c"], [c2, "b"]], { c: { x: 0, y: gyc, w: Math.min(210, L(gyc) * 1.8) }, b: { x: L(gyb) * .46, y: gyb, w: Math.max(54, L(gyb) * .95) } });
     return { s: s, reg: reg, ext: ext };
   }
 
   /* ---------- v69: modelos e estampas das roupas (sugestão do Lorenzo) ---------- */
-  var ESTAMPAS = [["lisa", "Lisa"], ["listras", "Listras"], ["bolinhas", "Bolinhas"], ["xadrez", "Xadrez"], ["camuflado", "Camuflado"], ["estrelas", "Estrelas"], ["coracoes", "Corações"], ["capivara", "Capivara"], ["capilaranja", "Capivara com laranja"], ["capirosto", "Rosto de capivara"], ["capigigante", "Capivara gigante"]];
+  var ESTAMPAS = [["lisa", "Lisa"], ["listras", "Listras"], ["bolinhas", "Bolinhas"], ["xadrez", "Xadrez"], ["camuflado", "Camuflado"], ["estrelas", "Estrelas"], ["coracoes", "Corações"], ["capivara", "Capivara"], ["capilaranja", "Capivara com laranja"], ["capirosto", "Rosto de capivara"], ["capigigante", "Capivara gigante"], ["prancha", "Prancha de surf"], ["surfista", "Surfista na onda"], ["skate", "Skate"], ["skatista", "Skatista"], ["bicicleta", "Bicicleta"], ["cachorro", "Cachorro"], ["cachorrosentado", "Cachorro sentado"], ["cachorrobrincando", "Cachorro brincando"], ["gato", "Gato"], ["gatosentado", "Gato sentado"], ["gatoespreguicando", "Gato se esticando"], ["capifrente", "Capivara de frente"]];
+  /* ---------- calçados, cabeça e óculos ---------- */
+  var CORPAD = { descalco: "#ffffff", tenis: "#ffffff", bota: "#8b5a2b", social: "#20242b", chinelo: "#2f7de1", sandalia: "#8b5a2b", bone: "#d7263d", tras: "#20242b", viseira: "#ffffff", chapeu: "#d9b679", bucket: "#2f9e4f", gorro: "#24386b", sol: "#20242b", grau: "#20242b", esporte: "#f2762e" };
+  function claro(c) { return contraste(c) !== "#ffffff"; }
+  function borda(c) { return claro(c) ? "#8fa3a2" : esc(c, .6); }
+  /* q: lado; i e a: dentro e fora do pé, visto de frente */
+  function pePe(m, c, q, i, a) {
+    var x = function (v) { return f1(q * v); }, w = a - i, B = borda(c), nu = '<path d="M' + x(i) + " 864C" + x(i - 1) + " 845 " + x(i + 8) + " 838 " + x(i + 18) + " 838C" + x(a - 14) + " 840 " + x(a) + " 851 " + x(a) + ' 864Z" fill="' + SK + '" stroke="' + SK2 + '" stroke-width="2"/>' + [1, 2, 3, 4].map(function (n) { return '<path d="M' + x(i + w * n / 5) + ' 863v-7" stroke="' + SK2 + '" stroke-width="1.600" stroke-linecap="round"/>'; }).join("");
+    var sola = function (k) { return '<path d="M' + x(i - 3) + " 866H" + x(a + 3) + '" stroke="' + k + '" stroke-width="6" stroke-linecap="round"/>'; };
+    if (m === "descalco") return nu;
+    if (m === "chinelo") return nu + sola(c) + '<path d="M' + x(i + 1) + " 850Q" + x(i + w * .2) + " 849 " + x(i + w * .3) + " 861Q" + x(i + w * .6) + " 848 " + x(a - 2) + ' 853" stroke="' + B + '" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M' + x(i + 1) + " 850Q" + x(i + w * .2) + " 849 " + x(i + w * .3) + " 861Q" + x(i + w * .6) + " 848 " + x(a - 2) + ' 853" stroke="' + c + '" stroke-width="4.600" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    if (m === "sandalia") return nu + sola(esc(c, .7)) + [844, 855].map(function (y, n) { return '<path d="M' + x(i + (n ? 0 : 5)) + " " + y + "Q" + x(i + w / 2) + " " + (y - 4) + " " + x(a - (n ? 1 : 7)) + " " + (y + 1) + '" stroke="' + B + '" stroke-width="7.500" fill="none"/><path d="M' + x(i + (n ? 0 : 5)) + " " + y + "Q" + x(i + w / 2) + " " + (y - 4) + " " + x(a - (n ? 1 : 7)) + " " + (y + 1) + '" stroke="' + c + '" stroke-width="5" fill="none"/>'; }).join("");
+    var corpo = '<path d="M' + x(i) + " 866C" + x(i - 1) + " 846 " + x(i + 7) + " 840 " + x(i + 19) + " 840C" + x(a - 14) + " 840 " + x(a) + " 849 " + x(a) + ' 866Z" fill="' + c + '" stroke="' + B + '" stroke-width="2.200"/>';
+    if (m === "bota") return '<path d="M' + x(i + 1) + " 806Q" + x(i + w * .4) + " 811 " + x(a - 8) + " 806L" + x(a - 7) + " 850H" + x(i) + 'Z" fill="' + c + '" stroke="' + B + '" stroke-width="2.200" stroke-linejoin="round"/>' + corpo + sola("#2a211c") + '<path d="M' + x(i + 1) + " 813Q" + x(i + w * .4) + " 818 " + x(a - 8) + ' 813" stroke="' + B + '" stroke-width="2" fill="none"/>' + [824, 833, 842].map(function (y) { return '<path d="M' + x(i + w * .28) + " " + y + "L" + x(i + w * .62) + " " + (y + 4) + '" stroke="' + (claro(c) ? "#5b6875" : "#f0d9a8") + '" stroke-width="2.200" stroke-linecap="round"/>'; }).join("");
+    if (m === "social") return corpo + '<path d="M' + x(i - 1) + " 865H" + x(a + 1) + '" stroke="' + (claro(c) ? "#5b6875" : "#11151a") + '" stroke-width="4"/><path d="M' + x(i + 3) + " 856Q" + x(i + w / 2) + " 848 " + x(a - 3) + ' 857" stroke="' + B + '" stroke-width="2" fill="none"/><path d="M' + x(a - 13) + " 846Q" + x(a - 7) + " 849 " + x(a - 5) + ' 854" stroke="#fff" stroke-width="2.200" opacity=".55" fill="none" stroke-linecap="round"/>';
+    return corpo + '<path d="M' + x(i) + " 863.500H" + x(a) + '" stroke="' + (claro(c) ? "#8fa3a2" : "#fff") + '" stroke-width="5"/><path d="M' + x(i + 9) + " 848h" + q * w * .4 + "M" + x(i + 8) + " 854.500h" + q * w * .48 + '" stroke="' + (claro(c) ? "#8fa3a2" : "#fff") + '" stroke-width="2.200" stroke-linecap="round"/>';
+  }
+  /* de perfil: calcanhar perto de x -20, ponta perto de x 48, chão em y 27 */
+  function peLado(m, c, sk, longe) {
+    if (longe) c = esc(c, .84); var B = borda(c), nu = '<path d="M-17 4C-22 22 -18 26 -10 26H40C50 26 48 15 36 12L14 0Z" fill="' + sk + '" stroke="' + esc(sk, .76) + '" stroke-width="2.400"/>', T = '" stroke="' + B + '" stroke-width="2.400" stroke-linejoin="round"/>';
+    if (m === "descalco") return nu;
+    if (m === "chinelo") return nu + '<path d="M-20 27H48" stroke="' + c + '" stroke-width="6" stroke-linecap="round"/><path d="M6 24Q14 6 34 16" stroke="' + B + '" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M6 24Q14 6 34 16" stroke="' + c + '" stroke-width="4.600" fill="none" stroke-linecap="round"/>';
+    if (m === "sandalia") return nu + '<path d="M-20 27H48" stroke="' + esc(c, .7) + '" stroke-width="6" stroke-linecap="round"/><path d="M27 10L32 25M8 2L4 25M-18 12L8 6" stroke="' + c + '" stroke-width="5.500" fill="none"/>';
+    if (m === "bota") return '<path d="M-19 -40Q0 -35 18 -40L18 -4L38 9C52 13 53 27 44 27H-12C-22 27 -21 10 -19 -40Z" fill="' + c + T + '<path d="M-20 27H48" stroke="#2a211c" stroke-width="5.500" stroke-linecap="round"/><path d="M9 -24L18 -27M9 -13L18 -16M12 -2L21 -6" stroke="' + (claro(c) ? "#5b6875" : "#f0d9a8") + '" stroke-width="2.400" stroke-linecap="round"/>';
+    if (m === "social") return '<path d="M-20 3C-23 20 -22 27 -14 27H46C56 26 53 16 38 12L13 -2Z" fill="' + c + T + '<path d="M-20 27H50" stroke="' + (claro(c) ? "#5b6875" : "#11151a") + '" stroke-width="4"/>';
+    return '<path d="M-20 4C-25 22 -22 27 -12 27H44C54 27 52 13 38 10L15 -3Z" fill="' + c + T + '<path d="M-21 24H49" stroke="' + (claro(c) ? "#8fa3a2" : "#fff") + '" stroke-width="5"/><path d="M14 6L22 1M22 11L30 6" stroke="' + (claro(c) ? "#8fa3a2" : "#fff") + '" stroke-width="2.400" stroke-linecap="round"/>';
+  }
+  function aba(d, c) { return '<path d="' + d + '" fill="' + esc(c, .84) + '" stroke="' + borda(c) + '" stroke-width="2" stroke-linejoin="round"/>'; }
+  function copa(d, c) { return '<path d="' + d + '" fill="' + c + '" stroke="' + borda(c) + '" stroke-width="2.200" stroke-linejoin="round"/>'; }
+  function tr1(d, c, w) { return '<path d="' + d + '" stroke="' + c + '" stroke-width="' + (w || 2) + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function chapeu(m, c) { /* de frente, centro x 0, testa em y 60 */
+    var B = borda(c);
+    if (m === "bone") return copa("M-42 62C-47 9 47 9 42 62Q0 48 -42 62Z", c) + tr1("M0 22V50M-24 28Q-19 40 -19 54M24 28Q19 40 19 54", B, 1.6) + aba("M-41 60Q0 42 41 60Q50 74 34 71Q0 58 -34 71Q-50 74 -41 60Z", c) + '<circle cx="0" cy="22" r="3.400" fill="' + B + '"/>';
+    if (m === "tras") return copa("M-42 64C-47 9 47 9 42 64Q0 50 -42 64Z", c) + '<path d="M-15 56C-14 38 14 38 15 56Q0 53 -15 56Z" fill="' + HAIR + '" stroke="' + B + '" stroke-width="2"/>' + tr1("M-15 56Q0 52 15 56", B, 5) + tr1("M-15 56Q0 52 15 56", c, 3) + tr1("M0 22V40", B, 1.6);
+    if (m === "viseira") return copa("M-42 64Q-43 52 -40 47Q0 32 40 47Q43 52 42 64Q0 46 -42 64Z", c) + aba("M-41 61Q0 42 41 61Q52 76 35 72Q0 58 -35 72Q-52 76 -41 61Z", c);
+    if (m === "chapeu") return copa("M-72 56C-60 70 60 70 72 56C62 44 40 50 0 50S-62 44 -72 56Z", c) + copa("M-36 54C-39 14 -24 4 0 15C24 4 39 14 36 54Q0 61 -36 54Z", c) + '<path d="M-36.500 44Q0 52 36.500 44L36 55Q0 62 -36 55Z" fill="' + (claro(c) ? "#5a3a22" : "#e9d9b8") + '"/>';
+    if (m === "bucket") return copa("M-34 24Q0 11 34 24L41 48L58 66Q0 48 -58 66L-41 48Z", c) + tr1("M-41 48Q0 38 41 48", B, 2) + tr1("M-50 59Q0 43 50 59", B, 1.3);
+    return copa("M-41 58C-48 4 48 4 41 58Z", c) + copa("M-44 47Q0 36 44 47L43 64Q0 53 -43 64Z", c) + [-28, -14, 0, 14, 28].map(function (x) { return tr1("M" + x + " " + (46 - (28 - Math.abs(x)) * .13) + "v13", B, 1.8); }).join("");
+  }
+  function chapeuLado(m, c) { /* de perfil, olhando para a direita */
+    var B = borda(c);
+    if (m === "bone") return copa("M-43 -10C-50 -68 36 -74 41 -20Q0 -26 -43 -10Z", c) + tr1("M0 -61Q8 -42 4 -24", B, 1.6) + aba("M34 -26Q66 -30 76 -12Q54 -18 34 -15Z", c);
+    if (m === "tras") return copa("M-43 -10C-50 -68 36 -74 41 -22Q0 -28 -43 -10Z", c) + tr1("M0 -61Q-6 -42 -4 -24", B, 1.6) + aba("M-38 -20Q-64 -20 -76 -2Q-54 -8 -40 -6Z", c);
+    if (m === "viseira") return copa("M-43 -10L-41 -26Q0 -44 40 -32L41 -19Q0 -28 -43 -10Z", c) + aba("M34 -27Q66 -30 76 -12Q54 -18 34 -15Z", c);
+    if (m === "chapeu") return copa("M-70 -24C-54 -12 54 -14 74 -28C54 -30 -48 -28 -70 -24Z", c) + copa("M-37 -24C-42 -72 -16 -76 2 -64C16 -74 36 -68 35 -26Q0 -18 -37 -24Z", c) + '<path d="M-38 -34Q0 -28 35.500 -36L35 -26Q0 -18 -37 -23Z" fill="' + (claro(c) ? "#5a3a22" : "#e9d9b8") + '"/>';
+    if (m === "bucket") return copa("M-32 -58Q0 -70 30 -58L39 -34L60 -14Q0 -28 -58 -8L-41 -32Z", c) + tr1("M-41 -32Q0 -42 39 -34", B, 2);
+    return copa("M-42 -14C-52 -72 40 -76 40 -24Z", c) + copa("M-45 -24Q0 -42 42 -34L42 -19Q0 -26 -44 -7Z", c) + [-28, -12, 4, 20, 34].map(function (x) { return tr1("M" + x + " " + (-31 - x * .08) + "l1 13", B, 1.8); }).join("");
+  }
+  function oculos(m, c, rx) {
+    if (m === "esporte") return tr1("M" + f1(-rx) + " 76L-28 74M28 74L" + f1(rx) + " 76", c, 3.4) + '<path d="M-31 72Q0 65 31 72Q32 86 20 89Q9 91 4 84Q0 80 -4 84Q-9 91 -20 89Q-32 86 -31 72Z" fill="' + c + '" stroke="' + borda(c) + '" stroke-width="2"/>' + tr1("M-25 76Q-16 73 -10 74M10 74Q16 73 22 75", "#ffffffaa", 2.4);
+    var s = m === "sol", l = function (z) { return '<path d="M' + z * 4.5 + " 73Q" + z * 15 + " 69 " + z * 27 + " 73Q" + z * 28 + " 91 " + z * 16 + " 91Q" + z * 5 + " 91 " + z * 4.5 + ' 73Z" fill="' + (s ? "#1b242c" : "#ffffff") + '" fill-opacity="' + (s ? .93 : .22) + '" stroke="' + c + '" stroke-width="' + (s ? 2.6 : 2.8) + '" stroke-linejoin="round"/>' + (s ? tr1("M" + (z * 15.5 - 6) + " 82l6 -6", "#ffffff88", 2.4) : ""); };
+    return tr1("M" + f1(-rx) + " 77L-27 75M27 75L" + f1(rx) + " 77M-5 76Q0 72 5 76", c, 2.8) + l(-1) + l(1);
+  }
+  function oculosLado(m, c) {
+    if (m === "esporte") return tr1("M18 -6L-6 -3", c, 3.4) + '<path d="M12 -11Q28 -15 40 -9Q40 4 31 7Q18 8 12 -11Z" fill="' + c + '" stroke="' + borda(c) + '" stroke-width="2"/>' + tr1("M19 -8Q27 -10 33 -8", "#ffffffaa", 2.4);
+    var s = m === "sol"; return tr1("M16 -6L-7 -3", c, 2.8) + '<path d="M15 -11Q26 -14 38 -10Q39 8 28 9Q16 9 15 -11Z" fill="' + (s ? "#1b242c" : "#ffffff") + '" fill-opacity="' + (s ? .93 : .22) + '" stroke="' + c + '" stroke-width="2.800"/>';
+  }
   function contraste(h) { var v = parseInt(String(h || "#888888").slice(1, 7), 16); return (((v >> 16) & 255) * 299 + ((v >> 8) & 255) * 587 + (v & 255) * 114) / 1000 > 150 ? "#20242b" : "#ffffff"; }
   function marca(h, n) { var v = parseInt(String(h).slice(1, 7), 16), b = v & 255; b = b >= 240 ? b - n : b + n; return "#" + ((v & 0xffff00) | b).toString(16).padStart(6, "0"); }
   function capi(c, o, lar) {
@@ -4651,8 +4639,84 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   }
   function estrela(x, y, r, c) { var p = []; for (var i = 0; i < 10; i++) { var a = Math.PI / 5 * i - Math.PI / 2, q = i % 2 ? r * .45 : r; p.push((x + Math.cos(a) * q).toFixed(1) + "," + (y + Math.sin(a) * q).toFixed(1)); } return '<polygon points="' + p.join(" ") + '" fill="' + c + '"/>'; }
   function coracao(x, y, s, c) { return '<path transform="translate(' + x + " " + y + ") scale(" + s + ')" d="M0 6C-8 0-6-7 0-3C6-7 8 0 0 6Z" fill="' + c + '"/>'; }
-  /* t: estampa; c: cor da estampa; id: único na página */
-  function padrao(t, c, id, g) {
+  /* estampas de uma imagem só, grande: [largura, altura, desenho] numa caixa a partir de 0,0; c: cor, o: contraste */
+  function li(d, c, w) { return '<path d="' + d + '" stroke="' + c + '" stroke-width="' + w + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function ch(d, c, e) { return '<path d="' + d + '" fill="' + c + '"' + (e || "") + "/>"; }
+  function bo(x, y, r, c, e) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"' + (e || "") + "/>"; }
+  var GRANDE = {
+    capigigante: [38, 26, function (c, o) { return capi(c, o, false); }],
+    prancha: [70, 150, function (c, o) {
+      var s = esc(c, .74), B = "M35 1C45 16 55 42 56 74C56.500 102 51 126 44 143Q35 149 26 143C19 126 13.500 102 14 74C15 42 25 16 35 1Z", k = "pr" + (++cont);
+      return '<g transform="rotate(14 35 75)"><clipPath id="' + k + '"><path d="' + B + '"/></clipPath>' + ch(B, c) + '<g clip-path="url(#' + k + ')">' + ch("M35 1C47 16 58 42 58 74C58 104 52 128 44 149L38 149C46 126 50 102 49.500 74C49 44 43 18 35 1Z", s, ' opacity=".8"') +
+        ch("M8 44Q35 28 62 44V55Q35 39 8 55Z", o) + ch("M8 59Q35 43 62 59V63Q35 47 8 63Z", o) + ch("M8 104L62 86V92L8 110Z", o, ' opacity=".75"') + li("M23 26C18 42 17 60 18 78", "#ffffff", 1.800).replace("/>", ' opacity=".55"/>') + "</g>" + li("M35 3V145", o, 1.100) +
+        ch("M26 121H33.500V139H28Q26 130 26 121ZM36.500 121H44Q44 130 42 139H36.500Z", o) + li("M27 126H33M27.300 131H33M37 126H43M37 131H42.700", c, .900) + bo(35, 116, 1.700, o) + '<path d="' + B + '" fill="none" stroke="' + s + '" stroke-width="1.500"/></g>';
+    }],
+    skate: [130, 84, function (c, o) {
+      var s = esc(c, .68), m = "#aeb6bd", me = "#6d767e", pr = parseInt(c.slice(1, 3), 16) + parseInt(c.slice(3, 5), 16) + parseInt(c.slice(5, 7), 16) < 170, gr = pr ? "#565e66" : "#2b2f33", gc = "#8b949c",
+        DK = "M6 26C2 18 12 14 22 18.500C28 22 31 25 37 25.500H97C104 25 110 21 116 17C127 12 134 18 127 26C121 33 115 40 109 44Q104 46.500 97 46.500H28C20 46 14 42 10 37C7 33 7 29 6 26Z";
+      function roda(x, y) { return '<ellipse cx="' + (x + 5) + '" cy="' + y + '" rx="8" ry="9.500" fill="' + esc(o, .8) + '"/><ellipse cx="' + x + '" cy="' + y + '" rx="8" ry="9.500" fill="' + o + '" stroke="' + s + '" stroke-width="1"/><ellipse cx="' + x + '" cy="' + y + '" rx="3.600" ry="4.400" fill="' + m + '"/><ellipse cx="' + x + '" cy="' + y + '" rx="1.400" ry="1.800" fill="' + me + '"/>'; }
+      function eixo(x, y) { return li("M" + (x + 22) + " " + (y - 13) + "L" + x + " " + y, m, 5) + ch("M" + (x + 3) + " " + (y - 19) + "h21l-5 11h-10Z", me); }
+      return '<g transform="rotate(-9 65 42)">' + roda(48, 54) + roda(106, 54) + eixo(30, 62) + eixo(88, 62) +
+        ch(DK, s, ' transform="translate(0 4)"') + ch(DK, c) + ch("M10 26C7 20 14 18 21 21.500C27 25 31 28 36 28.500H98C105 28 111 24 117 20C125 16 129 20 124 25.500C118 32 113 37 107 41Q102 43.500 96 43.500H29C22 43 17 40 13 35C11 32 11 29 10 26Z", gr) + li("M36 29C31 33 29 38 28 43M98 29C101 33 101 38 99 43", gc, .900) +
+        [[36, 33], [42, 33], [34, 38.500], [40, 38.500], [88, 33], [94, 33], [88, 38.500], [94, 38.500]].map(function (q) { return bo(q[0], q[1], 1.200, "#dfe4e8"); }).join("") + ch("M52 32H80L77 40H49Z", c) + li("M57 36H72", gr, 1.600) + roda(30, 62) + roda(88, 62) + "</g>";
+    }],
+    skatista: [110, 124, function (c, o) {
+      return li("M62 47L36 41L22 26M60 46L82 36L97 45", c, 7) + bo(20, 24, 4, c) + bo(99, 46, 4, c) +
+        ch("M50 41Q58 34 70 41L68 72Q58 78 48 72Z", c) + li("M53 46L52 68", o, 1.500) + li("M54 72L32 76L38 97", c, 10) + li("M62 72L84 72L82 90", c, 10) + li("M40 78L42 90M78 74L82 82", o, 1.400) +
+        ch("M27 97Q36 93 43 97L44 103H25ZM74 90Q82 86 90 91L93 97H75Z", c) + li("M27 100.500H43M76 94.500H91", o, 1.500) +
+        bo(64, 24, 10.500, c) + ch("M53 22Q54 10 66 11Q76 13 75 23Z", o) + ch("M53 21L75 23.500L75 26L45 24Q46 20 53 21Z", c) + ch("M55 19Q57 12.500 65 13Q73 14 73 20.500Z", c) + bo(66, 27, 1.300, o) +
+        '<g transform="rotate(-6 60 104)">' + ch("M12 98Q8 102 13 105L24 110H97L108 104Q112 100 107 98L95 104H26Z", c) + li("M28 107H94", o, 1.500) + bo(35, 116, 5.600, c) + bo(35, 116, 2, o) + bo(86, 116, 5.600, c) + bo(86, 116, 2, o) + "</g>" + li("M2 88L12 86M0 98L8 97M4 78L10 77", c, 2.200);
+    }],
+    cachorrosentado: [90, 116, function (c, o) {
+      var s = esc(c, .72);
+      return li("M70 100Q88 98 84 80", c, 8) + ch("M30 44C24 62 22 84 24 110H42L44 92L50 110H78Q84 90 72 74C64 64 60 56 60 44Z", c) + ch("M56 110C50 98 54 84 68 82C80 84 84 100 78 110Z", s) + li("M57 104C54 94 60 86 68 86", o, 1.500) + ch("M22 106Q34 100 43 106V113H20ZM52 106Q62 101 72 106L73 113H50Z", c, ' stroke="' + o + '" stroke-width="1.300"') + li("M28 109V113M35 109V113M59 109V113M66 109V113", o, 1.300) + li("M38 66C36 78 37 88 40 98", o, 1.500) +
+        ch("M33 54Q44 62 60 52L62 60Q46 70 32 62Z", o) + bo(45, 66, 4, "#f4c430") +
+        ch("M22 22C24 8 36 3 48 5C60 7 67 18 65 32C64 46 54 54 44 53C36 52 32 48 28 44C18 44 8 42 7 35Q6 28 14 27Q20 27 22 22Z", c) + ch("M46 9C60 2 74 14 74 32C74 44 68 50 62 45C54 38 56 22 46 9Z", s, ' stroke="' + o + '" stroke-width="1.300"') + ch("M5 30Q6 25 13 26Q16 29 12 33Q6 35 5 30Z", o) + bo(32, 23, 3.200, o) + bo(31, 22, 1.100, c) + li("M11 38Q20 42 30 36", o, 1.800) + ch("M17 40Q25 42 26 39Q28 51 22 52Q16 51 17 40Z", "#e8607a");
+    }],
+    cachorrobrincando: [128, 92, function (c, o) {
+      var s = esc(c, .72);
+      return li("M100 32C112 26 116 14 110 5", c, 8) + li("M96 42L108 60L102 84", s, 11) + ch("M30 54C44 44 62 40 78 28C92 18 108 24 108 40C108 56 92 60 78 62C62 66 48 78 34 78Q22 72 30 54Z", c) + li("M94 46L98 64L90 84", c, 12) + li("M44 66L36 82H18", c, 10) + li("M58 66L52 84H36", c, 10) + li("M84 88H94M98 87H106", c, 8) + li("M14 80V84M19 80V85M33 82V86M38 82V87", o, 1.300) + li("M88 50C92 56 94 62 92 70", o, 1.400) +
+        '<g transform="translate(-4 14)">' + ch("M20 18C24 8 36 4 46 9C56 14 58 28 52 38C46 48 34 50 26 44C16 46 6 44 4 37Q4 30 11 29Q17 27 20 18Z", c) + ch("M40 7C54 -2 68 10 66 26C65 36 58 40 53 34C47 27 49 14 40 7Z", s, ' stroke="' + o + '" stroke-width="1.300"') + ch("M2 33Q3 27 10 28Q13 31 9 35Q3 37 2 33Z", o) + li("M25 22Q29 18 33 22", o, 2.400) + li("M8 39Q18 44 28 36", o, 1.800) + ch("M14 41Q23 43 24 39Q27 51 20 53Q13 51 14 41Z", "#e8607a") + "</g>" + ch("M38 56Q50 58 56 44L61 47Q56 64 40 63Z", o) + li("M118 4L124 1M119 12L127 12M100 6L96 1", c, 2.200);
+    }],
+    gatosentado: [92, 118, function (c, o) {
+      var s = esc(c, .72);
+      return li("M62 106C86 112 92 92 80 80C74 72 80 62 86 66", c, 8) + ch("M32 46C20 62 18 88 24 112H68C78 92 70 64 58 46Z", c) + ch("M50 112C46 98 52 86 62 86C74 88 76 104 68 112Z", s) + li("M51 108C49 98 54 90 62 90", o, 1.400) + ch("M24 106Q32 101 38 106V114H22ZM38 106Q45 101 52 106L53 114H38Z", c, ' stroke="' + o + '" stroke-width="1.300"') + li("M38 74V104", o, 1.400) + li("M66 64L56 67M70 73L59 75M71 82L63 83", o, 2.600) + ch("M34 58Q44 66 54 58L50 78Q44 84 38 78Z", o, ' opacity=".28"') +
+        ch("M20 6Q21 1 25 4L36 13Q45 10 54 13L65 4Q69 1 70 6L71 30C70 46 58 54 45 54S20 46 19 30Z", c) + ch("M24 10L32 16L25 22ZM66 10L58 16L65 22Z", "#e8607a", ' opacity=".75"') + li("M45 14V21M39 15L40 20M51 15L50 20", o, 2) +
+        '<ellipse cx="34" cy="31" rx="5" ry="5.600" fill="' + o + '"/><ellipse cx="56" cy="31" rx="5" ry="5.600" fill="' + o + '"/><ellipse cx="34" cy="31" rx="1.500" ry="4.600" fill="' + c + '"/><ellipse cx="56" cy="31" rx="1.500" ry="4.600" fill="' + c + '"/>' + ch("M42 39H48L45 42.500Z", "#e8607a") + li("M45 43Q41 48 37 45M45 43Q49 48 53 45", o, 1.600) + li("M30 41L14 38M30 44L15 46M60 41L76 38M60 44L75 46", o, 1.200);
+    }],
+    gatoespreguicando: [132, 92, function (c, o) {
+      var s = esc(c, .72);
+      return li("M108 34C124 28 126 12 114 4C108 2 106 8 110 11", c, 7.500) + li("M100 44L112 62L106 84", s, 9) + ch("M34 62C48 58 58 46 74 34C88 22 108 22 112 38C114 52 102 58 90 60C74 64 62 76 46 80Q30 78 34 62Z", c) + li("M100 48L102 66L94 85", c, 10.500) + li("M48 70L32 84H10", c, 8.500) + li("M62 68L50 86H30", c, 8.500) + li("M88 88H97M101 87H109", c, 7) + li("M7 82V86M12 82V87M27 84V88M32 84V89", o, 1.200) + li("M78 36L82 48M87 30L91 43M97 28L100 41", o, 3) +
+        '<g transform="translate(2 30) rotate(-8 28 26)">' + ch("M8 6Q9 1 13 4L23 12Q31 9 38 12L48 4Q52 1 53 6L54 28C53 42 42 49 31 49S9 42 8 28Z", c, ' stroke="' + o + '" stroke-width="1.200"') + ch("M12 10L19 15L13 20ZM49 10L42 15L48 20Z", "#e8607a", ' opacity=".75"') + li("M31 13V19M26 14L27 18M36 14L35 18", o, 1.800) + li("M16 28Q20 32 25 28M37 28Q42 32 46 28", o, 2.200) + ch("M28 34H34L31 37Z", "#e8607a") + li("M31 37Q27 42 24 39M31 37Q35 42 38 39", o, 1.500) + li("M18 36L4 33M18 39L5 41M44 36L58 33M44 39L57 41", o, 1.100) + "</g>";
+    }],
+    capifrente: [104, 126, function (c, o) {
+      var s = esc(c, .78), e = esc(c, .5), p = [];
+      for (var i = 0; i < 26; i++) { var a = i * 2.4, r = Math.sqrt(i / 26); p.push([52 + Math.cos(a) * r * 38, 88 + Math.sin(a) * r * 20]); }
+      return ch("M20 54C4 68 2 98 16 114H88C102 98 100 68 84 54Z", c) + p.map(function (q) { return li("M" + f1(q[0]) + " " + f1(q[1]) + "l-.6 4.500", s, 1.300); }).join("") + ch("M40 100Q52 92 64 100V116H40Z", e, ' opacity=".75"') + ch("M20 92C20 102 21 110 22 116H42C44 108 44 100 43 92ZM84 92C84 102 83 110 82 116H62C60 108 60 100 61 92Z", s) +
+        ch("M17 121Q17 113 24 113H40Q47 113 47 121ZM57 121Q57 113 64 113H80Q87 113 87 121Z", e) + li("M27 115V120M37 115V120M67 115V120M77 115V120", c, 1.500) +
+        '<ellipse cx="25" cy="11" rx="6.500" ry="8" transform="rotate(-28 25 11)" fill="' + s + '"/><ellipse cx="79" cy="11" rx="6.500" ry="8" transform="rotate(28 79 11)" fill="' + s + '"/><ellipse cx="25.500" cy="12" rx="3.200" ry="4.600" transform="rotate(-28 25 12)" fill="' + e + '"/><ellipse cx="78.500" cy="12" rx="3.200" ry="4.600" transform="rotate(28 79 12)" fill="' + e + '"/>' +
+        ch("M30 9Q52 1 74 9C81 14 83 26 84 38C86 50 86 62 80 70Q70 78 52 78T24 70C18 62 18 50 20 38C21 26 23 14 30 9Z", c, ' stroke="' + s + '" stroke-width="1.600"') + li("M44 8L45 14M52 7V14M60 8L59 14M37 12L39 17M67 12L65 17M48 19V24M56 19V24", s, 1.400) +
+        ch("M33 40Q52 32 71 40C77 48 78 60 73 67Q64 74 52 74T31 67C26 60 27 48 33 40Z", s) + ch("M37 43Q52 36 67 43Q70 51 62 54Q52 57 42 54Q34 51 37 43Z", e) + li("M43 45Q40 47 42 50.500M61 45Q64 47 62 50.500", o, 2.600) + li("M52 56V64M52 64Q44 69 37 65.500M52 64Q60 69 67 65.500", e, 2.200) +
+        [25.5, 78.5].map(function (x) { return '<ellipse cx="' + x + '" cy="30" rx="4" ry="4.600" fill="' + o + '"/>' + bo(x, 30.500, 2.700, "#1d1512") + bo(x + 1, 29, .900, "#ffffff"); }).join("") + li("M20.500 27Q25 23.500 31 27M83.500 27Q79 23.500 73 27", e, 2) +
+        [[33, 57], [36, 61], [32, 63], [71, 57], [68, 61], [72, 63]].map(function (q) { return bo(q[0], q[1], .900, e); }).join("") + li("M31 59L14 57M31 62L15 65M73 59L90 57M73 62L89 65", e, .800);
+    }],
+    surfista: [110, 84, function (c, o) {
+      return ch("M2 78C4 34 30 4 66 3C88 2 102 14 104 28C97 19 84 17 75 23C62 32 66 50 82 58C92 63 102 64 108 62L108 78Q56 86 2 78Z", c) + li("M14 74C16 44 34 18 62 12", o, 2.600) + li("M27 76C28 54 40 34 57 26", o, 2.600) + li("M42 77C43 64 48 54 56 47", o, 2.200) +
+        '<g transform="translate(75 47) rotate(14)">' + ch("M-27 15Q0 23 29 12Q26 22 2 24Q-20 25 -27 15Z", o) + li("M-9 15L-6 5L3 1L10 7L13 14M3 1L6 -12", o, 5.400) + li("M6 -11L-8 -9M6 -11L18 -16", o, 4.200) + bo(9, -20, 5.200, o) + "</g>" + bo(96, 7, 3, c) + bo(108, 17, 2.200, c);
+    }],
+    bicicleta: [112, 72, function (c, o) {
+      return [24, 88].map(function (x) { return '<circle cx="' + x + '" cy="48" r="21" fill="none" stroke="' + c + '" stroke-width="5"/>' + li("M" + x + " 30V66M" + (x - 18) + " 48H" + (x + 18) + "M" + (x - 12.500) + " 35.500L" + (x + 12.500) + " 60.500M" + (x + 12.500) + " 35.500L" + (x - 12.500) + " 60.500", c, 1.100) + bo(x, 48, 4, c); }).join("") + li("M24 48L40 20H74L52 50ZM40 20L52 50M88 48L72 10", c, 5) + li("M36 11L40 20M27 11H44", c, 5) + li("M64 8L72 10Q80 6 84 14", c, 5) + bo(52, 50, 7, c) + bo(52, 50, 3, o) + li("M52 50L60 60M56 61H66", c, 3.600);
+    }],
+    cachorro: [96, 90, function (c, o) {
+      return ch("M20 26C22 8 34 3 48 3S74 8 76 26C79 40 78 56 72 68C66 82 58 88 48 88S30 82 24 68C18 56 17 40 20 26Z", c) + ch("M24 12C8 10 0 26 3 46C5 58 14 62 19 54C24 44 25 30 30 18ZM72 12C88 10 96 26 93 46C91 58 82 62 77 54C72 44 71 30 66 18Z", c, ' stroke="' + o + '" stroke-width="2.600" stroke-linejoin="round"') +
+        ch("M58 22C68 20 73 30 71 40C68 48 58 48 54 40C51 33 52 24 58 22Z", o, ' opacity=".3"') + bo(36, 37, 5, o) + bo(61, 37, 5, o) + bo(37.500, 35.500, 1.600, c) + bo(62.500, 35.500, 1.600, c) + ch("M38 52Q48 46 58 52Q58 61 48 63Q38 61 38 52Z", o) + li("M48 63V70M48 70Q41 78 34 71M48 70Q55 78 62 71", o, 3) + ch("M43 75Q48 78 53 75V81Q48 88 43 81Z", "#e8607a");
+    }],
+    gato: [96, 86, function (c, o) {
+      return ch("M12 6Q12 0 17 3L36 16Q48 13 60 16L79 3Q84 0 84 6L86 42C86 68 70 84 48 84S10 68 10 42Z", c) + ch("M18 12L30 20L19 30ZM78 12L66 20L77 30Z", o, ' opacity=".35"') + li("M48 17V27M39 18L41 26M57 18L55 26", o, 3) + '<ellipse cx="32" cy="43" rx="6.500" ry="8" fill="' + o + '"/><ellipse cx="64" cy="43" rx="6.500" ry="8" fill="' + o + '"/><ellipse cx="32" cy="43" rx="1.900" ry="6" fill="' + c + '"/><ellipse cx="64" cy="43" rx="1.900" ry="6" fill="' + c + '"/>' + ch("M42 57H54L48 63Z", o) + li("M48 63V67Q42 74 36 69M48 67Q54 74 60 69", o, 2.800) + li("M26 58L4 53M26 63L5 66M70 58L92 53M70 63L91 66", o, 2.200);
+    }]
+  };
+  /* t: estampa; c: cor da estampa; id: único na página; g: lugar da imagem grande; tf: movimento da peça */
+  function padrao(t, c, id, g, tf) {
     var W = 40, H = 40, z = "", o = contraste(c);
     if (t === "listras") { W = H = 26; z = '<rect width="26" height="10" fill="' + c + '"/>'; }
     else if (t === "bolinhas") { W = H = 30; z = '<circle cx="7.5" cy="7.5" r="5" fill="' + c + '"/><circle cx="22.5" cy="22.5" r="5" fill="' + c + '"/>'; }
@@ -4667,12 +4731,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     else if (t === "coracoes") { W = H = 44; z = coracao(11, 11, 1.2, c) + coracao(33, 33, 1.2, c); }
     else if (t === "capivara" || t === "capilaranja") { W = 80; H = 66; var l = t === "capilaranja"; z = '<g transform="translate(3 7)">' + capi(c, o, l) + '</g><g transform="translate(42 40)">' + capi(c, o, l) + "</g>"; }
     else if (t === "capirosto") { W = 64; H = 70; z = '<g transform="translate(3 3)">' + rosto(c, o) + '</g><g transform="translate(35 38)">' + rosto(c, o) + "</g>"; }
-    else if (t === "capigigante") {
-      g = g || { x: 0, y: 300, w: 120 }; var k = g.w / 38, cx = 1000 - g.w / 2, cy = 1000 - 13 * k;
-      return '<pattern id="' + id + '" patternUnits="userSpaceOnUse" x="' + (g.x - 1000).toFixed(1) + '" y="' + (g.y - 1000).toFixed(1) + '" width="2000" height="2000"><g transform="translate(' + cx.toFixed(1) + " " + cy.toFixed(1) + ") scale(" + k.toFixed(3) + ')">' + capi(c, o, false) + "</g></pattern>";
+    else if (GRANDE[t]) {
+      var G_ = GRANDE[t]; g = g || { x: 0, y: 300, w: 120 }; var k = Math.min(g.w / G_[0], g.w * 1.15 / G_[1]);
+      return '<pattern id="' + id + '" patternUnits="userSpaceOnUse" x="' + (g.x - 1000).toFixed(1) + '" y="' + (g.y - 1000).toFixed(1) + '" width="2000" height="2000"' + (tf ? ' patternTransform="' + tf + '"' : "") + '><g transform="translate(' + (1000 - G_[0] / 2 * k).toFixed(1) + " " + (1000 - G_[1] / 2 * k).toFixed(1) + ") scale(" + k.toFixed(3) + ')">' + G_[2](c, o) + "</g></pattern>";
     }
     else return "";
-    return '<pattern id="' + id + '" patternUnits="userSpaceOnUse" width="' + W + '" height="' + H + '">' + z + "</pattern>";
+    return '<pattern id="' + id + '" patternUnits="userSpaceOnUse" width="' + W + '" height="' + H + '"' + (tf ? ' patternTransform="' + tf + '"' : "") + ">" + z + "</pattern>";
+  }
+  /* padrão preso a uma peça que se move: nasce na articulação (x, y) e gira com ela. geo: onde fica a imagem grande; null: peça sem imagem grande */
+  function mov(p, k, uid, x, y, gr, geo) {
+    var e = p.est && p.est[k]; if (!e) return ""; if (GRANDE[e.t] && !geo) return ' data-e=""';
+    var id = "em" + k + uid + "n" + (p.nE = (p.nE || 0) + 1); p.defsE = (p.defsE || "") + padrao(e.t, e.cor, id, geo, "translate(" + f1(x) + " " + f1(y) + ") rotate(" + f1(gr) + ")"); return ' data-e="' + id + '"';
   }
   /* cobre com a estampa cada peça pintada com a cor da roupa (a cor recebe uma marca única quando há estampa) */
   function estampa(s, p, uid, pares, geo) {
@@ -4682,19 +4751,21 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     pares.forEach(function (pr) {
       var k = pr[1]; if (!p.est[k] || !pr[0]) return;
       var re = new RegExp("<(path|circle|ellipse|rect)\\b([^>]*?)\\sfill=\"" + pr[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\"([^>]*?)/>", "g");
-      s = s.replace(re, function (m, tg, a, b) { var g = ((a + " " + b).match(/\s(d|cx|cy|r|rx|ry|x|y|width|height|transform)="[^"]*"/g) || []).join(""); return m + "<" + tg + g + ' fill="url(#es' + k + uid + ')"/>'; });
+      s = s.replace(re, function (m, tg, a, b) { var pr_ = /data-e="([^"]*)"/.exec(m); if (pr_ && !pr_[1]) return m; var g = ((a + " " + b).match(/\s(d|cx|cy|r|rx|ry|x|y|width|height|transform)="[^"]*"/g) || []).join(""); return m + "<" + tg + g + ' fill="url(#' + (pr_ ? pr_[1] : "es" + k + uid) + ')"/>'; });
     });
-    return "<defs>" + defs + "</defs>" + s;
+    return "<defs>" + defs + (p.defsE || "") + "</defs>" + s;
   }
   /* modelo escolhido vale em qualquer fase: manga e comprimento da perna */
   function vestir(p, o) {
-    var MC = { curta: .3, longa: .97, sem: 0 }, MB = { bermuda: 640, calca: 836 }, mc = MC[o.mCima], mb = MB[o.mBaixo];
+    var MC = { curta: .3, longa: .97, polo: .3, sem: 0, regata: 0 }, MB = { bermuda: 640, calca: 836, bermudalarga: 652, calcasolta: 843, cargo: 843 }, mc = MC[o.mCima], mb = MB[o.mBaixo];
     if (mc != null || mb != null) {
       if (p.roupa !== "comum") { p.roupa = "comum"; p.hem = Math.max(p.hem || 0, 450); if (mc == null) p.manga = .3; if (mb == null && !(p.perna >= 560)) p.perna = 640; }
       if (mc != null) p.manga = mc; if (mb != null) p.perna = mb;
     }
+    p.solta = /^(bermudalarga|calcasolta|cargo)$/.test(o.mBaixo || ""); p.cargo = o.mBaixo === "cargo"; p.polo = o.mCima === "polo";
+    p.pe = o.pe || null; p.corPe = o.cPe || CORPAD[o.pe]; p.cab = o.cab || null; p.corCab = o.cCab || CORPAD[o.cab]; p.oc = o.oc || null; p.corOc = o.cOc || CORPAD[o.oc];
     var conv = false;
-    if (mc === 0 && /^(comum|regata|cavada|semcamisa|topcalca|topshort)$/.test(p.roupa)) { conv = p.roupa === "comum"; p.roupa = o.sexo === "m" ? (p.roupa === "cavada" ? "cavada" : "regata") : (p.perna >= 700 ? "topcalca" : "topshort"); }
+    if (mc === 0 && /^(comum|regata|cavada|semcamisa|topcalca|topshort)$/.test(p.roupa)) { conv = p.roupa === "comum"; p.roupa = o.sexo === "m" || o.mCima === "regata" ? (p.roupa === "cavada" ? "cavada" : "regata") : (p.perna >= 700 ? "topcalca" : "topshort"); }
     p.est = {};
     if (o.eCima && o.eCima !== "lisa") { p.est.c = { t: o.eCima, cor: o.ecCima || contraste(p.cor[0]) }; p.cor[0] = marca(p.cor[0], 1); }
     if (o.eBaixo && o.eBaixo !== "lisa") { p.est.b = { t: o.eBaixo, cor: o.ecBaixo || contraste(p.cor[1]) }; p.cor[1] = marca(p.cor[1], 2); }
@@ -4725,15 +4796,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   /* ---------- caminhando, de perfil, virado para a direita ----------
      ph: fase do passo em radianos; v: 0 parado a 1 andando. Cada perna é quadril, joelho e tornozelo; o pé mais baixo fica no chão. */
   function anda(o, ph, v) {
-    var p = param(o), M = o.sexo === "m", g = p.g, t = p.t, mu = p.mu, ml = p.ml, lo = p.loose, ro = p.roupa, c1 = p.cor[0], c2 = p.cor[1], c3 = p.cor[2], G = Math.min(1, g), RD = Math.PI / 180, gym = ro !== "comum", nu = ro === "sunga" || ro === "biquini", s = "";
+    var p = param(o), M = o.sexo === "m", g = p.g, t = p.t, mu = p.mu, ml = p.ml, lo = p.loose, ro = p.roupa, c1 = p.cor[0], c2 = p.cor[1], c3 = p.cor[2], G = Math.min(1, g), RD = Math.PI / 180, gym = ro !== "comum", nu = ro === "sunga" || ro === "biquini", s = "", ue = "p" + (++cont), DE = "";
     function P(x, y) { return f1(x) + " " + f1(y); }
     function ponta(a, c, l) { return [a[0] + Math.sin(c * RD) * l, a[1] + Math.cos(c * RD) * l]; }
     /* membro afinando de a até b, com saliência opcional (musculatura) atrás ou na frente */
     function membro(a, b, w0, w1, cor, bj, bk, reto) { /* reto: barra de calça, sem ponta redonda */
       var dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = dy / l, ny = -dx / l; bj = bj || 0; bk = bk || 0;
       function q(u, k) { return P(a[0] + dx * u + nx * k, a[1] + dy * u + ny * k); } var m = (w0 + w1) / 2;
-      var e = 'fill="' + cor + '" stroke="' + esc(cor, .76) + '" stroke-width="2.6"';
-      return (reto ? "" : '<circle cx="' + f1(b[0]) + '" cy="' + f1(b[1]) + '" r="' + f1(w1) + '" ' + e + '/>') + '<path d="M' + q(0, w0) + "Q" + q(.38, m + bj) + " " + q(1, w1) + "L" + q(1, -w1) + "Q" + q(.34, -m - bk) + " " + q(0, -w0) + 'Z" ' + e + ' stroke-linejoin="round"/><circle cx="' + f1(a[0]) + '" cy="' + f1(a[1]) + '" r="' + f1(w0 - 1.2) + '" fill="' + cor + '"/>' + (reto ? "" : '<circle cx="' + f1(b[0]) + '" cy="' + f1(b[1]) + '" r="' + f1(w1 - 1.2) + '" fill="' + cor + '"/>');
+      var e = 'fill="' + cor + '" stroke="' + esc(cor, .76) + '" stroke-width="2.6"' + DE, f_ = '" fill="' + cor + '"' + DE + "/>";
+      return (reto ? "" : '<circle cx="' + f1(b[0]) + '" cy="' + f1(b[1]) + '" r="' + f1(w1) + '" ' + e + '/>') + '<path d="M' + q(0, w0) + "Q" + q(.38, m + bj) + " " + q(1, w1) + "L" + q(1, -w1) + "Q" + q(.34, -m - bk) + " " + q(0, -w0) + 'Z" ' + e + ' stroke-linejoin="round"/><circle cx="' + f1(a[0]) + '" cy="' + f1(a[1]) + '" r="' + f1(w0 - 1.2) + f_ + (reto ? "" : '<circle cx="' + f1(b[0]) + '" cy="' + f1(b[1]) + '" r="' + f1(w1 - 1.2) + f_);
     }
     var am = lerp(25, 16, G) * v, LC = 185, LP = 176, pe = 26, HX = -4;
     function perna(f) { var a = am * Math.sin(f) + 2 * v, fl = 4 + lerp(52, 34, G) * v * Math.pow(Math.max(0, Math.cos(f + .3)), 1.6), H = [HX, 470], K = ponta(H, a, LC), sh = a - fl, T = ponta(K, sh, LP), ro_ = -sh * .72 * v; return { H: H, K: K, T: T, r: ro_, y: T[1] + pe + Math.max(0, Math.sin(Math.abs(ro_) * RD)) * (ro_ > 0 ? 38 : 8) }; }
@@ -4741,15 +4812,18 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     [A, B].forEach(function (q) { [q.H, q.K, q.T].forEach(function (n) { n[1] += dy; }); });
     var wq = 33 + g * 27 + mu * 11 + ml * 6 - t * 7 + (M ? 0 : 4), wk = 21 + g * 10 + ml * 4 - t * 2, wt = 13 + g * 5 - t, bar = ml * 9 + g * 6;
     function desPerna(q, longe) {
-      var sk = longe ? esc(SK, .84) : SK, cp = longe ? esc(c2, .8) : c2, z = "", pd = 3 + lo * 9, ex = p.perna;
+      var sk = longe ? esc(SK, .84) : SK, cp = longe ? esc(c2, .8) : c2, z = "", pd = p.solta ? 13 : 3 + lo * 9, ex = p.perna;
       z += membro(q.K, q.T, wk, wt, sk, 1, 7 + bar) + membro(q.H, q.K, wq, wk, sk, 5 + ml * 8, 2 + ml * 5);
-      z += '<g transform="translate(' + P(q.T[0], q.T[1]) + ") rotate(" + f1(q.r) + ')">' + (nu ? '<path d="M-17 4C-22 22 -18 27 -10 27H40C50 27 48 15 36 12L14 0Z" fill="' + sk + '" stroke="' + esc(sk, .76) + '" stroke-width="2.4"/>' : '<path d="M-20 4C-25 22 -22 27 -12 27H44C54 27 52 13 38 10L15 -3Z" fill="' + (longe ? "#dfe8e8" : "#fff") + '" stroke="#9fb4b2" stroke-width="2.4"/><path d="M-21 23H49" stroke="' + c3 + '" stroke-width="4.5"/>') + "</g>";
+      z += '<g transform="translate(' + P(q.T[0], q.T[1]) + ") rotate(" + f1(q.r) + ')">' + (p.pe ? peLado(p.pe, p.corPe, sk, longe) : nu ? '<path d="M-17 4C-22 22 -18 27 -10 27H40C50 27 48 15 36 12L14 0Z" fill="' + sk + '" stroke="' + esc(sk, .76) + '" stroke-width="2.4"/>' : '<path d="M-20 4C-25 22 -22 27 -12 27H44C54 27 52 13 38 10L15 -3Z" fill="' + (longe ? "#dfe8e8" : "#fff") + '" stroke="#9fb4b2" stroke-width="2.4"/><path d="M-21 23H49" stroke="' + c3 + '" stroke-width="4.5"/>') + "</g>"; var bota = p.pe === "bota" ? z.slice(z.lastIndexOf('<g transform')) : "";
       if (!nu) {
         var na = Math.min(1, (ex - 470) / 185), nb = Math.max(0, (ex - 655) / 180);
         function em(a, b, u) { return [lerp(a[0], b[0], u), lerp(a[1], b[1], u)]; }
-        if (nb > 0) z += membro(q.K, em(q.K, q.T, Math.min(1.02, nb + .02)), wk + pd + 2, lerp(wk, wt + 6, nb) + pd * 1.1, cp, 1, 5 + bar * .6, true);
-        z += membro(q.H, em(q.H, q.K, na), wq + pd * .5, lerp(wq, wk, na) + pd + (nb > 0 ? 2 : 4), cp, 5, 3, !(nb > 0));
-        if (gym && c3) z += '<path d="M' + P(q.H[0], q.H[1] + 6) + "L" + P(em(q.H, q.K, na)[0], em(q.H, q.K, na)[1]) + '" stroke="' + c3 + '" stroke-width="5" opacity="' + (longe ? ".5" : "1") + '"/>';
+        var gC = giro(q.H, q.K), gP = giro(q.K, q.T), DB = mov(p, "b", ue, q.K[0], q.K[1], gP, null), DC = mov(p, "b", ue, q.H[0], q.H[1], gC, null);
+        DE = DB; if (nb > 0) z += membro(q.K, em(q.K, q.T, Math.min(1.02, nb + .02)), wk + pd + 2, lerp(wk, wt + 6, nb) + pd * 1.1, cp, 1, 5 + bar * .6, true);
+        DE = DC; z += membro(q.H, em(q.H, q.K, na), wq + pd * .5, lerp(wq, wk, na) + pd + (nb > 0 ? 2 : 4), cp, 5, 3, !(nb > 0)); DE = "";
+        if (p.cargo) { var Q1 = em(q.H, q.K, .55), Q2 = em(q.H, q.K, .92), an = -Math.atan2(Q2[0] - Q1[0], Q2[1] - Q1[1]) * 180 / Math.PI, ce = esc(cp, .72); z += '<g transform="translate(' + P(Q1[0], Q1[1]) + ") rotate(" + f1(an) + ')"><path data-e="" d="M-19 0H19V60H-19Z" fill="' + cp + '" stroke="' + ce + '" stroke-width="2.200"/><path data-e="" d="M-21 -2H21V15H-21Z" fill="' + cp + '" stroke="' + ce + '" stroke-width="2.200"/></g>'; }
+        z += bota;
+        if (gym && c3 && !p.solta) z += '<path d="M' + P(q.H[0], q.H[1] + 6) + "L" + P(em(q.H, q.K, na)[0], em(q.H, q.K, na)[1]) + '" stroke="' + c3 + '" stroke-width="5" opacity="' + (longe ? ".5" : "1") + '"/>';
       }
       return z;
     }
@@ -4760,7 +4834,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       var X = a.map(function (y) { var f = interp(ty, fr, y) + pad * (y < 170 ? .4 : 1), c = interp(ty, co, y) - pad * (y < 170 ? .4 : 1); mf = Math.max(mf, f); mc = Math.min(mc, c); return [lerp(f, mf, solto), lerp(c, mc, solto), y + dy]; });
       X.forEach(function (q) { b.push([q[0], q[2]]); }); return smooth(b) + "L" + smooth(X.reverse().map(function (q) { return [q[1], q[2]]; })).slice(1) + "Z";
     }
-    function pano(d, c) { return '<path d="' + d + '" fill="' + c + '" stroke="' + esc(c) + '" stroke-width="2.4" stroke-linejoin="round"/>'; }
+    function pano(d, c, de) { return '<path' + (de || "") + ' d="' + d + '" fill="' + c + '" stroke="' + esc(c) + '" stroke-width="2.4" stroke-linejoin="round"/>'; }
+    function giro(a, b) { return -Math.atan2(b[0] - a[0], b[1] - a[1]) / RD; }
     /* braços: balançam ao contrário da perna do mesmo lado */
     var wo = 17 + g * 15 + mu * 13 - t * 3, we = 12.5 + g * 9 + mu * 5 - t * 1.5, wp = 8.5 + g * 4 + mu * 2;
     function braco(f, longe, item) {
@@ -4768,7 +4843,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       z += membro(E, W, we, wp, sk, 2 + mu * 4, 3 + mu * 4) + membro(S, E, wo, we, sk, 3 + mu * 8, 3 + mu * 7);
       if (item === "hamburguer") z += '<g transform="translate(' + P(W[0] + 10, W[1] - 20) + ') rotate(8) scale(3.3)">' + HAMB + "</g>"; else if (item) z += '<g transform="translate(' + P(W[0] + 7, W[1] - 22) + ') rotate(6) scale(3.1)">' + GARR + "</g>";
       z += '<circle cx="' + f1(W[0] + 3) + '" cy="' + f1(W[1] + 2) + '" r="' + f1(wp + 5.5) + '" fill="' + sk + '" stroke="' + esc(sk, .76) + '" stroke-width="2.4"/>';
-      if (!gym && p.manga > 0) z += membro(S, [lerp(S[0], E[0], .5 + p.manga * .38), lerp(S[1], E[1], .5 + p.manga * .38)], wo + 4 + lo * 4, lerp(wo, we, .6) + 6 + lo * 6, cb, 3, 3);
+      if (!gym && p.manga > .6) { DE = mov(p, "c", ue, E[0], E[1], giro(E, W), null); z += membro(E, [lerp(E[0], W[0], .97), lerp(E[1], W[1], .97)], we + 6 + lo * 5, wp + 5 + lo * 3, cb, 2, 2, true) + membro(S, E, wo + 4 + lo * 4, we + 6 + lo * 5, cb, 3, 3); DE = ""; }
+      else if (!gym && p.manga > 0) DE = mov(p, "c", ue, S[0], S[1], giro(S, E), null), z += membro(S, [lerp(S[0], E[0], .5 + p.manga * .38), lerp(S[1], E[1], .5 + p.manga * .38)], wo + 4 + lo * 4, lerp(wo, we, .6) + 6 + lo * 6, cb, 3, 3), DE = "";
       return z;
     }
     s += '<ellipse cx="0" cy="868" rx="' + f0(80 + g * 40) + '" ry="9" fill="#0d2b33" opacity=".14"/>';
@@ -4780,11 +4856,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     s += '<path d="M-17 ' + f1(108 + dy) + "L" + P(-21 - g * 12, 168 + dy) + "L" + P(22 + g * 14, 168 + dy) + "L" + P(21 + g * 12, 118 + dy) + 'Z" fill="' + SK + '" stroke="' + SK2 + '" stroke-width="2.4"/>';
     s += pano(tr(0, 150, 500, 0), SK);
     s += desPerna(A, false);
-    if (!gym) s += pano(tr(2 + lo * 3, 430, 500, 0), c2); else if (!nu) s += pano(tr(3, 424, 496, 0), c2) + '<path d="' + tr(3.4, 424, 436, 0) + '" fill="' + esc(c2) + '"/>';
+    /* de lado, a estampa de uma imagem só não aparece: ela fica na frente da roupa */
+    var DT = mov(p, "c", ue, 0, dy, 0, null), DQ = mov(p, "b", ue, 0, dy, 0, null);
+    if (!gym) s += pano(tr(2 + lo * 3, 430, 500, 0), c2, DQ); else if (!nu) s += pano(tr(3, 424, 496, 0), c2, DQ) + '<path d="' + tr(3.4, 424, 436, 0) + '" fill="' + esc(c2) + '"/>';
     if (nu) s += '<path d="' + tr(1.5, 442, 500, 0) + '" fill="' + c2 + '" stroke="' + esc(c2) + '" stroke-width="2"/>';
-    if (ro === "comum") s += pano(tr(4 + lo * 8, 150, p.hem, lo * .72), c1);
-    else if (ro === "regata" || ro === "cavada") s += pano(tr(2.5, 154, 452, 0), c1);
-    else if (ro === "topcalca" || ro === "topshort") s += pano(tr(2.5, 160, 284, 0), c1);
+    if (ro === "comum") s += pano(tr(4 + lo * 8, 150, p.hem, lo * .72), c1, DT);
+    else if (ro === "regata" || ro === "cavada") s += pano(tr(2.5, 154, 452, 0), c1, DT);
+    else if (ro === "topcalca" || ro === "topshort") s += pano(tr(2.5, 160, 284, 0), c1, DT);
     else if (ro === "biquini") s += pano(tr(2, 218, 276, 0), c1);
     if (ro === "semcamisa" || nu || ro === "topcalca" || ro === "topshort") for (var n = 0; n < 4; n++) { var ay = [300, 330, 360, 392][n], ax = interp(ty, fr, ay); if (p.d > .2) s += '<path d="M' + P(ax - 1, ay + dy) + "Q" + P(ax - 10, ay + dy + 3) + " " + P(ax - 19, ay + dy - 2) + '" stroke="' + SK2 + '" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="' + (p.d * .7).toFixed(2) + '"/>'; }
     /* cabeça de perfil */
@@ -4794,6 +4872,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     rosto += '<path d="M' + (27 - fz * 9).toFixed(1) + " " + (28 - fz * 1).toFixed(1) + "Q" + (30 - fz * 2).toFixed(1) + " " + (29 + fz * 8).toFixed(1) + ' 39 26" stroke="' + (M ? "#7c3b2a" : "#a8433d") + '" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="25" cy="-3" rx="4.4" ry="5.2" fill="#fff"/><circle cx="26.6" cy="-2.500" r="3.500" fill="#2b1a13"/><path d="M16 -14Q24 -19 33 -14" stroke="' + HAIR + '" stroke-width="' + (M ? 3.4 : 2.4) + '" fill="none" stroke-linecap="round"/>';
     rosto += M ? '<path d="M38 -22C36 -62 -20 -66 -38 -34C-46 -14 -40 14 -33 24C-28 22 -24 16 -22 8C-18 4 -14 0 -14 -14C-12 -24 0 -24 10 -27C22 -26 32 -26 38 -22Z" fill="' + HAIR + '"/>' : '<path d="M38 -20C38 -62 -18 -66 -38 -34C-48 -12 -42 22 -32 32C-20 26 -16 12 -15 -4C-4 -10 14 -22 20 -34C26 -26 32 -22 38 -20Z" fill="' + HAIR + '"/>';
     rosto += '<ellipse cx="-9" cy="3" rx="7" ry="9.500" fill="' + SK + '"' + K2 + "/>";
+    if (p.oc) rosto += oculosLado(p.oc, p.corOc); if (p.cab) rosto += chapeuLado(p.cab, p.corCab);
+    if (p.polo && ro === "comum") s += '<path d="M' + P(-24 - g * 11, 150 + dy) + "L" + P(24 + g * 12, 152 + dy) + "L" + P(30 + g * 14, 176 + dy) + "L" + P(8, 166 + dy) + "L" + P(-27 - g * 11, 163 + dy) + 'Z" fill="' + esc(c1, .9) + '" stroke="' + esc(c1, .7) + '" stroke-width="2" stroke-linejoin="round"/>';
     s += cab(rosto) + braco(ph, false, o.item);
     return estampa(s, p, "w" + (++cont), [[c1, "c"], [esc(c1, .84), "c"], [c2, "b"], [esc(c2, .8), "b"]]);
   }
@@ -4826,10 +4906,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   window.DiarioPerfil.onMuda(avisa); window.DiarioSexo.onChange(avisa);
   function pesos() { return D.pesos.concat(D.injecoes).filter(function (r) { return r && r.data && typeof r.peso === "number" && r.peso > 0; }).sort(function (a, b) { var x = a.data + (a.hora || "99"), y = b.data + (b.hora || "99"); return x < y ? -1 : x > y ? 1 : 0; }); }
   function meds() { return D.medidas.filter(function (r) { return r && r.data; }).sort(function (a, b) { return a.data < b.data ? -1 : 1; }); }
-  function base() { return { sexo: window.DiarioSexo.get() === "masculino" ? "m" : "f", cima: window.DiarioPerfil.dado("roupaCima"), baixo: window.DiarioPerfil.dado("roupaBaixo"), mCima: window.DiarioPerfil.dado("modCima"), mBaixo: window.DiarioPerfil.dado("modBaixo"), eCima: window.DiarioPerfil.dado("estCima"), eBaixo: window.DiarioPerfil.dado("estBaixo"), ecCima: window.DiarioPerfil.dado("estCorCima"), ecBaixo: window.DiarioPerfil.dado("estCorBaixo") }; }
+  function base() { return { sexo: window.DiarioSexo.get() === "masculino" ? "m" : "f", cima: window.DiarioPerfil.dado("roupaCima"), baixo: window.DiarioPerfil.dado("roupaBaixo"), mCima: window.DiarioPerfil.dado("modCima"), mBaixo: window.DiarioPerfil.dado("modBaixo"), eCima: window.DiarioPerfil.dado("estCima"), eBaixo: window.DiarioPerfil.dado("estBaixo"), ecCima: window.DiarioPerfil.dado("estCorCima"), ecBaixo: window.DiarioPerfil.dado("estCorBaixo"), pe: window.DiarioPerfil.dado("modPe"), cPe: window.DiarioPerfil.dado("roupaPe"), cab: window.DiarioPerfil.dado("modCab"), cCab: window.DiarioPerfil.dado("roupaCab"), oc: window.DiarioPerfil.dado("modOc"), cOc: window.DiarioPerfil.dado("roupaOc") }; }
   function opc(e, x) { var o = base(); o.imc = e ? e.vis : 23; o.forte = !!(e && e.forte); for (var k in x) o[k] = x[k]; return o; }
   window.DiarioFigura = {
-    estampas: ESTAMPAS, padrao: padrao, contraste: contraste,
+    estampas: ESTAMPAS, padrao: padrao, contraste: contraste, corPadrao: CORPAD,
     pesos: pesos,
     agora: function () { return avalia(pesos(), meds(), window.DiarioPerfil.altura()); },
     inicio: function () { return avalia(pesos().slice(0, 1), meds(), window.DiarioPerfil.altura(), true); },
@@ -4860,7 +4940,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     list: '<path d="M9 6.500h11M9 12h11M9 17.500h11"/><circle cx="4.800" cy="6.500" r="1"/><circle cx="4.800" cy="12" r="1"/><circle cx="4.800" cy="17.500" r="1"/>',
     more: '<circle cx="9" cy="8" r="3.500"/><path d="M3 20c.4-3.700 2.700-5.800 6-5.800s5.600 2.100 6 5.800M16 5.200a3.300 3.300 0 0 1 0 5.800M18 14.800c1.800.8 2.800 2.600 3 5.200"/>',
     plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
-    bk: '<path d="M12 3.500l7 2.700v5.300c0 4.300-2.800 7.300-7 9-4.200-1.700-7-4.700-7-9V6.200z"/><path d="M9 12l2.200 2.200L15.200 10"/>',
+    bk: '<path d="M12 4v11m-4.500-4.300L12 15.200l4.500-4.500M4.500 16.500v2.200c0 .9.600 1.500 1.500 1.500h12c.9 0 1.500-.6 1.500-1.500v-2.200"/>',
     go: '<path d="M9 5l7 7-7 7"/>',
     fita: '<path d="M3 9h18v7H3zM7 9v3M11 9v4M15 9v3M19 9v4"/>',
     sacola: '<path d="M5 8h14l-1 12.500H6zM9 8V7a3 3 0 0 1 6 0v1M12 11.500v4M12 18v.1"/>',
@@ -5010,9 +5090,6 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if (!rola) ["aglist", "list", "plist"].forEach(function (id) { var b = document.querySelector('.foldbtn[aria-controls="' + id + '"]'); if (b.getAttribute("aria-expanded") !== "true") b.dispatchEvent(new MouseEvent("click", { bubbles: false })); });  /* sem propagar: senão fecha a engrenagem */
   }
   arruma();
-  function backup(salvar) { ir("cadastros", "backup-card"); if ($("bk-body").hidden) $("bk-toggle").click(); }
-  $("ir-bk").addEventListener("click", function () { backup(); });
-  $("bk-warn-btn").addEventListener("click", function () { ir("cadastros", "backup-card"); });
 
   /* ---------- período do gráfico em botões ---------- */
   var sel = $("flt-per"), seg = $("perseg");
@@ -5318,7 +5395,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   }
   var principal = document.querySelector('main');
   function topo() { document.documentElement.style.setProperty('--topo', ($('falta-topo').offsetHeight ? Math.round($('hero').getBoundingClientRect().top + window.scrollY) : principal.offsetTop) + 'px'); }
-  { topo(); window.addEventListener('resize', topo); new MutationObserver(topo).observe($('bk-warn'), { attributes: true }); if (document.fonts) document.fonts.ready.then(topo); }
+  { topo(); window.addEventListener('resize', topo); if (document.fonts) document.fonts.ready.then(topo); }
   var tm = null;
   window.DiarioFaltaMuda = function () { pintar(); };
   function botaoFalta() {
@@ -5419,7 +5496,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       b.addEventListener("click", function () { tabela(r[0]); }); m.appendChild(b); if (foco === r[0]) b.focus({ preventScroll: true });
     });
     var ul = regs[regs.length - 1]; $("med-dica").textContent = ul ? "Valores mais recentes de cada região. Última medição: " + fd(ul.data) + ". Toque em uma região para ver a evolução." : "Registre suas medidas e elas aparecem aqui, no desenho. Uma vez a cada 2 a 4 semanas é suficiente.";
-    indices(e); if (aberta === "m-cor") previa();
+    indices(e);
   }
 
   /* ---------- índices: cintura/altura, IMC e relação cintura-quadril ---------- */
@@ -5584,40 +5661,87 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   $("mh-pdf").addEventListener("click", pdfMed);
   window.DiarioMedidasHist = { dados: dadosHist, abrir: historicoMed, pdf: pdfMed, info: infoIx };
 
-  /* ---------- roupas: modelo, cor, estampa e cor da estampa (v69) ---------- */
-  var CORES = [["#ffffff", "Branco"], ["#20242b", "Preto"], ["#8a94a0", "Cinza"], ["#d7263d", "Vermelho"], ["#f2762e", "Laranja"], ["#f4c430", "Amarelo"], ["#2f9e4f", "Verde"], ["#12a5a5", "Turquesa"], ["#2f7de1", "Azul"], ["#24386b", "Azul-marinho"], ["#7d55c7", "Roxo"], ["#ea5c9a", "Rosa"], ["#8b5a2b", "Marrom"]];
-  var GRUPOS = [["Cima", "Parte de cima", [["", "Automático"], ["curta", "Manga curta"], ["longa", "Manga longa"], ["sem", "Sem manga"]], "#1f9d8f"], ["Baixo", "Parte de baixo", [["", "Automático"], ["bermuda", "Bermuda"], ["calca", "Calça"]], "#2d3560"]];
-  var CHAVES = ["roupaCima", "roupaBaixo", "modCima", "modBaixo", "estCima", "estBaixo", "estCorCima", "estCorBaixo"], nsw = 0;
-  function amostra(t, cor, fundo) { var id = "sw" + (++nsw), pd = FG.padrao(t, cor, id, { x: 40, y: 42, w: 64 }); return '<svg viewBox="0 0 80 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + (pd ? "<defs>" + pd + "</defs>" : "") + '<rect width="80" height="80" fill="' + fundo + '"/>' + (pd ? '<rect width="80" height="80" fill="url(#' + id + ')"/>' : "") + "</svg>"; }
-  function radio(grupo, rotulo, cls) { var d = h("div", cls); d.setAttribute("role", "radiogroup"); d.setAttribute("aria-label", rotulo); return d; }
-  function previa() {
-    $("mc-fig").innerHTML = FG.svg(FG.agora(), {}, "");
-    Array.prototype.forEach.call(document.querySelectorAll("#mc-op [data-campo]"), function (b) { var v = PF.dado(b.dataset.campo) || ""; b.setAttribute("aria-checked", String(v === b.dataset.valor)); });
-    GRUPOS.forEach(function (g) {
-      var fundo = PF.dado("roupa" + g[0]) || g[3], est = PF.dado("est" + g[0]) || "lisa", ce = PF.dado("estCor" + g[0]);
-      Array.prototype.forEach.call(document.querySelectorAll('#mc-op [data-campo="est' + g[0] + '"]'), function (b) { b.querySelector(".estbx").innerHTML = amostra(b.dataset.valor || "lisa", ce || FG.contraste(fundo), fundo); });
-      var w = $("mc-ec" + g[0]); w.hidden = est === "lisa";
-    });
-    $("mc-orig").disabled = !CHAVES.some(function (k) { return PF.dado(k); });
-  }
-  GRUPOS.forEach(function (g) {
-    var op = $("mc-op"), X = g[0], d;
-    op.appendChild(h("p", "mgrupo", g[1]));
-    op.appendChild(h("p", "rpsub", "Modelo")); d = radio(X, "Modelo da " + g[1].toLowerCase(), "rpchips");
-    g[2].forEach(function (m) { var b = h("button", "rpchip", m[1]); b.type = "button"; b.dataset.campo = "mod" + X; b.dataset.valor = m[0]; b.setAttribute("role", "radio"); b.addEventListener("click", function () { PF.guarda("mod" + X, m[0] || null); }); d.appendChild(b); });
-    op.appendChild(d);
-    op.appendChild(h("p", "rpsub", "Cor")); d = radio(X, "Cor da " + g[1].toLowerCase(), "corgr");
-    CORES.forEach(function (c) { var b = h("button", "corop"); b.type = "button"; b.style.background = c[0]; b.dataset.campo = "roupa" + X; b.dataset.valor = c[0]; b.title = c[1]; b.setAttribute("role", "radio"); b.setAttribute("aria-label", c[1]); b.addEventListener("click", function () { PF.guarda("roupa" + X, c[0]); }); d.appendChild(b); });
-    op.appendChild(d);
-    op.appendChild(h("p", "rpsub", "Estampa")); d = radio(X, "Estampa da " + g[1].toLowerCase(), "estgr");
-    FG.estampas.forEach(function (e) { var b = h("button", "estop"); b.type = "button"; b.dataset.campo = "est" + X; b.dataset.valor = e[0] === "lisa" ? "" : e[0]; b.title = e[1]; b.setAttribute("role", "radio"); b.setAttribute("aria-label", e[1]); b.addEventListener("click", function () { PF.guarda("est" + X, e[0] === "lisa" ? null : e[0]); }); var c = h("span", "estnm", e[1]); var f = h("span", "estbx"); b.appendChild(f); b.appendChild(c); d.appendChild(b); });
-    op.appendChild(d);
-    var w = h("div"); w.id = "mc-ec" + X; w.appendChild(h("p", "rpsub", "Cor da estampa")); d = radio(X, "Cor da estampa da " + g[1].toLowerCase(), "corgr");
-    CORES.forEach(function (c) { var b = h("button", "corop"); b.type = "button"; b.style.background = c[0]; b.dataset.campo = "estCor" + X; b.dataset.valor = c[0]; b.title = c[1]; b.setAttribute("role", "radio"); b.setAttribute("aria-label", c[1]); b.addEventListener("click", function () { PF.guarda("estCor" + X, c[0]); }); d.appendChild(b); });
-    w.appendChild(d); op.appendChild(w);
-  });
-  $("mc-orig").addEventListener("click", function () { CHAVES.forEach(function (k) { PF.guarda(k, null); }); });
-  $("med-cor").addEventListener("click", function () { abre("m-cor"); previa(); });
+  /* ---------- roupas: looks prontos, sorteio, cabeça, óculos, roupas e calçado (v72) ---------- */
+  (function () {
+const CH = ["Cima", "Baixo"].flatMap(p => ["roupa" + p, "mod" + p, "est" + p, "estCor" + p]).concat("roupaPe", "modPe", "roupaCab", "modCab", "roupaOc", "modOc"), ROUPA = {};
+const le = () => CH.forEach(k => { const v = PF.dado(k); if (v) ROUPA[k] = v; else delete ROUPA[k]; });
+const CORES = [["#ffffff","Branco"],["#20242b","Preto"],["#8a94a0","Cinza"],["#d9b679","Bege"],["#8b5a2b","Marrom"],["#d7263d","Vermelho"],["#f2762e","Laranja"],["#f4c430","Amarelo"],["#2f9e4f","Verde"],["#12a5a5","Turquesa"],["#2f7de1","Azul"],["#24386b","Azul-marinho"],["#7d55c7","Roxo"],["#ea5c9a","Rosa"]];
+const H = () => window.DiarioSexo.get() === "masculino", EST = FG.estampas.map(e => [e[0] === "lisa" ? "" : e[0], e[1]]);
+const MOD = {
+  Cab: () => [["","Nada"],["bone","Boné"],["tras","Boné para trás"],["viseira","Viseira de sol"],["chapeu","Chapéu"],["bucket","Chapéu bucket"],["gorro","Gorro"]],
+  Oc: () => [["","Sem óculos"],["sol","Óculos de sol"],["esporte","Esportivo"],["grau","De grau"]],
+  Cima: () => [["","Automático"],["curta","Camiseta"],["longa","Manga longa"],["polo","Polo"]].concat(H() ? [["sem","Regata"]] : [["regata","Regata"],["sem","Top"]]),
+  Baixo: () => [["","Automático"],["bermuda","Bermuda justa"],["bermudalarga","Bermuda solta"],["calca","Calça justa"],["calcasolta","Calça solta"],["cargo","Calça cargo"]],
+  Pe: () => [["","Automático"],["tenis","Tênis"],["bota","Bota"],["social","Sapato social"],["chinelo","Chinelo de dedo"],["sandalia","Sandália"],["descalco","Descalço"]]
+};
+const PAD = { Cima: "#1f9d8f", Baixo: "#2d3560" }, cor = p => ROUPA["roupa" + p] || PAD[p] || FG.corPadrao[ROUPA["mod" + p]] || "#ffffff", corE = p => ROUPA["estCor" + p] || FG.contraste(cor(p));
+const L = (n, c, b, p, cab, oc) => [n, Object.assign({ modCima: c[0], roupaCima: c[1], modBaixo: b[0], roupaBaixo: b[1], modPe: p[0], roupaPe: p[1] }, c[2] ? { estCima: c[2], estCorCima: c[3] } : {}, b[2] ? { estBaixo: b[2], estCorBaixo: b[3] } : {}, cab ? { modCab: cab[0], roupaCab: cab[1] } : {}, oc ? { modOc: oc[0], roupaOc: oc[1] } : {})];
+const W = "#ffffff", P = "#20242b", Z = "#8a94a0", BG = "#d9b679", M = "#8b5a2b", V = "#d7263d", LA = "#f2762e", AM = "#f4c430", VE = "#2f9e4f", T = "#12a5a5", A = "#2f7de1", N = "#24386b", R = "#7d55c7", RS = "#ea5c9a";
+const LOOKS = {
+  h: [L("Rua",["curta",P],["calcasolta",Z],["tenis",W],["tras",V]), L("Capivara",["curta",A,"capifrente",W],["bermudalarga",N],["tenis",W],["bone",N]), L("Surfe",["sem",T,"surfista",W],["bermudalarga",N,"prancha",LA],["chinelo",P],null,["sol",P]), L("Skate",["curta",P,"skatista",AM],["calcasolta",A],["tenis",V],["tras",V]), L("Bike",["curta",LA,"bicicleta",P],["bermuda",P],["tenis",P],["viseira",P],["esporte",P]), L("Cachorro",["longa",N,"cachorrosentado",W],["cargo",BG],["bota",M]), L("Trilha",["curta",VE],["cargo",M],["bota",M],["bucket",BG],["esporte",P]), L("Praia",["sem",W],["bermudalarga",A,"listras",N],["chinelo",A],["bone",V],["sol",P]), L("Fazenda",["longa",V,"xadrez",P],["calca",N],["bota",M],["chapeu",BG]), L("Trabalho",["polo",N],["calcasolta",BG],["social",M],null,["grau",P]), L("Treino",["sem",P],["bermudalarga",Z],["tenis",V],null,["esporte",V]), L("Camuflado",["curta",P],["cargo",VE,"camuflado",P],["bota",P],["tras",P]), L("Inverno",["longa",Z],["calcasolta",N],["bota",P],["gorro",V])],
+  m: [L("Rua",["curta",W],["calcasolta",A],["tenis",W],["bone",P]), L("Capivara",["curta",AM,"capigigante",M],["bermuda",N],["tenis",W],["bone",M]), L("Gato",["curta",P,"gatosentado",RS],["calcasolta",Z],["tenis",RS]), L("Surfe",["regata",A,"surfista",W],["bermudalarga",LA],["chinelo",W],["bone",W],["sol",P]), L("Treino",["sem",R],["calca",P],["tenis",RS],["viseira",W]), L("Praia",["regata",T],["bermudalarga",W,"bolinhas",T],["sandalia",M],["chapeu",BG],["sol",P]), L("Trilha",["regata",VE],["cargo",BG],["bota",M],["bucket",VE],["esporte",P]), L("Trabalho",["polo",W],["calcasolta",N],["social",P],null,["grau",P]), L("Fazenda",["longa",V,"xadrez",N],["calca",N],["bota",M],["chapeu",M]), L("Festa",["longa",R,"estrelas",AM],["calca",P],["social",P]), L("Inverno",["longa",RS],["calcasolta",Z],["bota",M],["gorro",W])]
+};
+const PECAS = [["cabeca","Cabeça"],["cima","Cima"],["baixo","Baixo"],["pes","Pés"]], NP = { cabeca: "Cabeça", cima: "Parte de cima", baixo: "Parte de baixo", pes: "Calçado" };
+const est = { modo: "partes", peca: "cima", aberta: "", anda: false, look: -1 };
+let uid = 0, fase = 0, tempo = 0;
+const amostra = (p, t) => { const id = "am" + ++uid, d = t ? FG.padrao(t, corE(p), id, { x: 40, y: 42, w: 64 }) : ""; return `<svg viewBox="0 0 80 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${d}</defs><rect width="80" height="80" fill="${cor(p)}"/>${d ? `<rect width="80" height="80" fill="url(#${id})"/>` : ""}</svg>`; };
+/* uma linha com setas; tocar no nome mostra todas as opções */
+const linha = (k, lista, tit, tipo, atual, am) => {
+  const i = Math.max(0, lista.findIndex(x => x[0] === atual)), n = lista.length, v = j => lista[(j + n) % n][0], ab = est.aberta === k;
+  const op = (x, cls, h, al) => `<button class="${cls}" role="radio" aria-checked="${x[0] === atual}" data-k="${k}" data-v="${x[0]}" ${al ? `aria-label="${x[1]}" title="${x[1]}"` : ""}>${h}</button>`;
+  return `<div class="ln"><div class="lt"><button class="st" data-k="${k}" data-v="${v(i - 1)}" data-id="${k}-" aria-label="${tit}: anterior">‹</button><button class="me" data-abre="${k}" aria-expanded="${ab}"><small>${tit}</small>${am || ""}<span>${lista[i][1]}</span></button><button class="st" data-k="${k}" data-v="${v(i + 1)}" data-id="${k}+" aria-label="${tit}: próxima">›</button></div>${ab ? `<div class="tds" role="radiogroup" aria-label="${tit}">${lista.map(x => tipo === "cor" ? op(x, "dot", `<i style="background:${x[0]}"></i>`, 1) : tipo === "est" ? op(x, "es", `<span>${amostra(k.slice(3), x[0])}</span>${x[1]}`) : op(x, "tx", x[1])).join("")}</div>` : ""}</div>`;
+};
+const cores = (k, c, tit) => linha(k, CORES.some(x => x[0] === c) ? CORES : [[c, "Original"]].concat(CORES), tit, "cor", c, `<i class="am" style="background:${c}"></i>`);
+const modelo = (p, tit) => linha("mod" + p, MOD[p](), tit, "mod", ROUPA["mod" + p] || "");
+const temCor = p => ROUPA["mod" + p] && ROUPA["mod" + p] !== "descalco";
+const roupa = p => modelo(p, "Modelo") + cores("roupa" + p, cor(p), "Cor") + linha("est" + p, EST, "Estampa", "est", ROUPA["est" + p] || "", `<i class="am">${amostra(p, ROUPA["est" + p])}</i>`) + (ROUPA["est" + p] ? cores("estCor" + p, corE(p), "Cor da estampa") : "");
+const SEC = { cabeca: () => modelo("Cab", "Chapéu") + (temCor("Cab") ? cores("roupaCab", cor("Cab"), "Cor do chapéu") : "") + modelo("Oc", "Óculos") + (temCor("Oc") ? cores("roupaOc", cor("Oc"), "Cor dos óculos") : ""), cima: () => roupa("Cima"), baixo: () => roupa("Baixo"), pes: () => modelo("Pe", "Modelo") + (temCor("Pe") ? cores("roupaPe", cor("Pe"), "Cor") : "") };
+const sec = k => `<section class="sec"><h3>${NP[k]}</h3>${SEC[k]()}</section>`;
+const tr = d => `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICO = { cabeca: tr("M5 21C4 5 23 4 23 20M4 21Q14 17 23 20L30 22Q23 25 18 23"), cima: tr("M11 5Q16 9 21 5L29 10L26 16L23 14V27H9V14L6 16L3 10Z"), baixo: tr("M9 5H23L25 28H18L16 13L14 28H7Z"), pes: tr("M4 11V23H28Q29 18 23 17L15 10Q9 14 4 11ZM4 23V26H28V23") };
+const DE = { modCima: "mCima", roupaCima: "cima", estCima: "eCima", estCorCima: "ecCima", modBaixo: "mBaixo", roupaBaixo: "baixo", estBaixo: "eBaixo", estCorBaixo: "ecBaixo", modPe: "pe", roupaPe: "cPe", modCab: "cab", roupaCab: "cCab", modOc: "oc", roupaOc: "cOc" };
+const mini = l => { const x = {}; for (const k in DE) x[DE[k]] = l[1][k] || null; return FG.svg(null, x, ""); };
+const looks = () => LOOKS[H() ? "h" : "m"];
+const corpo = () => { const e = FG.agora(); return e && e.vis ? e : { vis: 23, imc: 23, forte: false }; };
+const boneco = () => est.anda ? `<svg viewBox="${FG.VB}" aria-hidden="true">${FG.anda(corpo(), fase, 1, null)}</svg>` : FG.svg(FG.agora(), {}, "");
+const par = (a) => `<div class="par">${a.map(x => `<button aria-pressed="${x[2]}" ${x[1]}>${x[0]}</button>`).join("")}</div>`;
+const pinta = () => {
+  const t = $("mc-op"), a = document.activeElement, d = a && t.contains(a) ? a.dataset : {}, foco = d.id ? `[data-id="${d.id}"]` : d.abre ? `[data-abre="${d.abre}"]` : d.k ? `[data-k="${d.k}"][data-v="${d.v}"][role]` : "", fita = t.querySelector(".lks"), rol = fita ? fita.scrollLeft : 0;
+  t.innerHTML = `<div class="lh"><h2>Looks prontos</h2><button class="sort" data-sorte><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l9 10h5M3 17h4l3-3.300M13 9.500L16 7h5M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Sortear look</button></div>
+  <div class="lks">${looks().map((l, i) => `<button class="lk" data-look="${i}" aria-pressed="${est.look === i}">${mini(l)}<b>${l[0]}</b></button>`).join("")}</div>
+  <div class="cols"><div class="bon"><div id="mc-fig">${boneco()}</div>${par([["Parado", 'data-anda="0"', !est.anda], ["Andando", 'data-anda="1"', est.anda]])}</div>
+  <div>${est.modo === "partes" ? `<div class="pecas">${PECAS.map(p => `<button data-peca="${p[0]}" aria-pressed="${est.peca === p[0]}">${ICO[p[0]]}${p[1]}</button>`).join("")}</div>${sec(est.peca)}` : PECAS.map(p => sec(p[0])).join("")}
+  ${`<p class="dica">Toque no nome da opção para ver todas de uma vez.</p>`}${par([["Por partes", 'data-modo="partes"', est.modo === "partes"], ["Lista única", 'data-modo="lista"', est.modo !== "partes"]]).replace('class="par"', 'class="par" style="margin:12px 0 0;background:var(--s2)"')}</div></div>`;
+  t.querySelector(".lks").scrollLeft = rol; if (foco) { const e = t.querySelector(foco); if (e) e.focus({ preventScroll: true }); }
+  $("mc-orig").disabled = !Object.keys(ROUPA).length;
+};
+const limpa = () => { for (const k in ROUPA) delete ROUPA[k]; }, um = l => l[Math.floor(Math.random() * l.length)][0];
+const sorteia = () => {
+  limpa(); est.look = -1;
+  ["Cima", "Baixo"].forEach(p => { ROUPA["mod" + p] = um(MOD[p]().slice(1)); const c = ROUPA["roupa" + p] = um(CORES); if (Math.random() < .5) { ROUPA["est" + p] = um(EST.slice(1)); do ROUPA["estCor" + p] = um(CORES); while (ROUPA["estCor" + p] === c); } });
+  if (ROUPA.estCima && ROUPA.estBaixo) { delete ROUPA.estBaixo; delete ROUPA.estCorBaixo; }
+  ROUPA.modPe = um(MOD.Pe().slice(1, -1)); ROUPA.roupaPe = um(CORES);
+  if (Math.random() < .6) { ROUPA.modCab = um(MOD.Cab().slice(1)); ROUPA.roupaCab = um(CORES); } if (Math.random() < .4) { ROUPA.modOc = um(MOD.Oc().slice(1)); ROUPA.roupaOc = um([[P], [V], [A], [M], [LA]]); }
+};
+const salva = () => { const o = {}; CH.forEach(k => { o[k] = ROUPA[k] || null; }); gravando++; PF.guardaVarios(o).then(() => { gravando--; }); };
+$("mc-op").addEventListener("click", e => {
+  e.stopPropagation(); const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if ("k" in d) { est.look = -1; if (d.v) ROUPA[d.k] = d.v; else delete ROUPA[d.k]; if (/^mod(Cab|Oc|Pe)$/.test(d.k)) delete ROUPA["roupa" + d.k.slice(3)]; }
+  else if (d.abre) est.aberta = est.aberta === d.abre ? "" : d.abre;
+  else if (d.peca) { est.peca = d.peca; est.aberta = ""; }
+  else if (d.modo) est.modo = d.modo;
+  else if (d.anda) { est.anda = d.anda === "1"; }
+  else if (d.look) { limpa(); est.look = +d.look; Object.assign(ROUPA, looks()[+d.look][1]); }
+  else if ("sorte" in d) sorteia(); else return;
+  pinta(); if ("k" in d || d.look || "sorte" in d) salva();
+});
+const passo = t => { if ($("m-cor").hidden) { rodando = false; return; } if (est.anda && t - tempo > 45) { fase += Math.min(.3, (t - tempo) * .0045); tempo = t; $("mc-fig").innerHTML = boneco(); } requestAnimationFrame(passo); };
+let gravando = 0, rodando = false;
+const abreRoupas = () => { le(); est.look = looks().findIndex(l => CH.every(k => (l[1][k] || "") === (ROUPA[k] || ""))); est.aberta = ""; abre("m-cor"); pinta(); if (!rodando && !matchMedia("(prefers-reduced-motion:reduce)").matches) { rodando = true; requestAnimationFrame(passo); } };
+PF.onMuda(() => { if (gravando || $("m-cor").hidden) return; le(); pinta(); });
+$("mc-orig").addEventListener("click", () => { limpa(); est.look = -1; pinta(); salva(); });
+$("med-cor").addEventListener("click", abreRoupas);
+  })();
 
   /* ---------- telas ---------- */
   var app = document.querySelector(".wrap"), nav = $("nav"), aberta = null, volta = null, sujo = false, depois = null;
@@ -5886,11 +6010,13 @@ html .nav button{font-size:min(.72rem,2.95vw);padding-left:1px;padding-right:1px
   }
   var PREFIXO = "DA1.";
   /* monta o código de um envio: [credencial, assinatura do admin, dados, assinatura de quem emitiu] */
-  function emitir(conta, d) {
+  function emitir(conta, d, lib, cod) {
     var ds = JSON.stringify(d);
     return sign(conta.priv, ds).then(function (s) {
       var partes = { c: conta.c, a: conta.a, d: ds, s: s };
-      return deflate(JSON.stringify([conta.c, conta.a, ds, s])).then(function (z) { return { codigo: PREFIXO + b64u(z), partes: partes }; });
+      if (lib) partes.t = lib;
+      /* lib (liberação do save) e cod (código novo do paciente) vão fora dos dados assinados: não chegam à planilha */
+      return deflate(JSON.stringify([conta.c, conta.a, ds, s].concat(lib ? [lib] : [], lib && cod ? [cod] : []))).then(function (z) { return { codigo: PREFIXO + b64u(z), partes: partes }; });
     });
   }
   /* aceita o código puro, um link com #código ou texto com o código no meio */
@@ -5905,7 +6031,8 @@ html .nav button{font-size:min(.72rem,2.95vw);padding-left:1px;padding-right:1px
       }).then(function (ok) {
         if (!ok) throw new Error("Este código foi alterado e não pode ser usado.");
         var e = confereLimite(cred, d); if (e) throw new Error("Código recusado: " + e);
-        return { cred: cred, d: d, codigo: cod, partes: { c: cs, a: as, d: ds, s: ss } };
+        var base = { cred: cred, d: d, codigo: cod, lib: a[4] || "", novo: a[5] || "", partes: { c: cs, a: as, d: ds, s: ss } };
+        return a.length > 4 ? deflate(JSON.stringify([cs, as, ds, ss])).then(function (z) { base.codigo = PREFIXO + b64u(z); return base; }) : base;
       });
     });
   }
@@ -6069,7 +6196,7 @@ html .nav button{font-size:min(.72rem,2.95vw);padding-left:1px;padding-right:1px
           return { msg: (troca ? "Atendimento de " + DC.br(d.dt) + " atualizado pelo consultório" : "Atendimento de " + DC.br(d.dt) + " recebido") + (p.length ? ": " + p.join(", ") : "") + "." + (d.ret ? " Seu retorno: " + DC.br(d.ret) + "." : "") + " Seus outros registros continuam como estavam." };
         });
       });
-    }).then(function (res) { return maxDia(diaDe(info.d.em)).then(recalcula).then(function () { return res; }); });
+    }).then(function (res) { return maxDia(diaDe(info.d.em)).then(recalcula).then(function () { res.lib = info.lib; res.novo = info.novo; return res; }); });
   }
   function textoObs(d, a) {
     var t = ["Aplicado em consultório" + (d.med ? ", " + d.med : "")];
@@ -6117,9 +6244,9 @@ html .nav button{font-size:min(.72rem,2.95vw);padding-left:1px;padding-right:1px
     bx.appendChild(ln); bg.appendChild(bx); bg.addEventListener("click", function (e) { if (e.target === bg) fecha(); });
     document.body.appendChild(bg); var f = bx.querySelector("button.primary, button"); if (f) f.focus(); return { fecha: fecha, box: bx };
   }
-  function aviso(t, erro) { janela(erro ? "Não deu certo" : "Pronto", "<p>" + esc(t) + "</p>", [{ t: "OK", pri: true }]); }
+  function aviso(t, erro, f) { janela(erro ? "Não deu certo" : "Pronto", "<p>" + esc(t) + "</p>", [{ t: "OK", pri: true, f: f }]); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function processa(txt) { if (!ADMIN) return aviso("O consultório ainda não ativou o envio por QR code.", true); return receber(txt).then(function (r) { aviso(r.msg); }, function (e) { aviso(e && e.message || "Código inválido.", true); }); }
+  function processa(txt) { if (!ADMIN) return aviso("O consultório ainda não ativou o envio por QR code.", true); return receber(txt).then(function (r) { aviso(r.msg, false, function () { if (window.DiarioSave && r.lib) window.DiarioSave.recebeu(r.lib, r.novo); }); }, function (e) { aviso(e && e.message || "Código inválido.", true); }); }
   function lerCamera() { DCQR.camera(processa, function (e) { aviso(e.message, true); }); }
   function lerImagem() {
     var i = el("input"); i.type = "file"; i.accept = "image/*"; i.addEventListener("change", function () { if (i.files[0]) DCQR.lerImagem(i.files[0]).then(processa, function (e) { aviso(e.message, true); }); }); i.click();
@@ -6361,5 +6488,291 @@ html .nav button{font-size:min(.72rem,2.95vw);padding-left:1px;padding-right:1px
 </script>
 <style>.rpsub{font-size:.9rem;font-weight:700;opacity:.8;margin:12px 0 4px}.rpchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}.rpchip{min-height:42px;padding:8px 16px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--fg) 30%,transparent);background:transparent;color:inherit;font:inherit;font-weight:600}.rpchip[aria-checked=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg,#fff)}.estgr{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:2px 0 4px}.estop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:transparent;color:inherit;font:inherit;min-height:0}.estbx{display:block;width:100%;max-width:58px;aspect-ratio:1;border-radius:12px;overflow:hidden;border:2px solid color-mix(in srgb,var(--fg) 25%,transparent)}.estbx svg{display:block;width:100%!important;height:100%!important;min-width:0!important}.estnm{font-size:.7rem;line-height:1.15;text-align:center}.estop[aria-checked=true] .estbx{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--accent)}.estop[aria-checked=true] .estnm{font-weight:800}#mc-op .corgr{grid-template-columns:repeat(7,1fr)}#mc-fig svg{min-width:0}</style>
 <style>/* v71: o ícone do calendário fica só dentro do campo de data */.dtw>button.dtc{overflow:hidden;width:46px!important;max-width:46px}.dtw>button.dtc svg,.cdtw>button svg{width:21px!important;height:21px!important;max-width:21px!important;min-width:0!important;flex:none;pointer-events:none}.field,.dtw{min-width:0}</style>
+<script>window.DS_CFG = { url: "https://diario-saves-default-rtdb.firebaseio.com" };</script>
+<script>/* Save no servidor: cópia automática e cifrada do diário, aberta só com o código do paciente.
+   O servidor recebe: um endereço sem nome, os dados embaralhados e a data de validade. Nada identifica o paciente.
+   A cópia do aparelho continua sendo a principal: sem internet, ou sem código, o diário funciona igual. */
+(function () {
+  "use strict";
+  var CF = window.DS_CFG || {}, URL_ = String(CF.url || "").replace(/\/+$/, ""), DB = window.LocalDB;
+  var DEMO = !!CF.demo, OK = !!((URL_ || DEMO) && DB && window.crypto && crypto.subtle && window.CompressionStream && window.DecompressionStream);
+  if (!OK) return;
+  var DIA = 864e5, GUARDA = 184 * DIA, ALFA = "23456789ABCDEFGHJKMNPQRSTUVWXYZ", te = new TextEncoder(), td = new TextDecoder(), S = crypto.subtle;
+  var st = null, livre = 0, ped = [], ocupado = false, denovo = false, falha = "", tEsp = 0, tRep = 0, tent = 0, nJan = 0;
+  var $ = function (i) { return document.getElementById(i); };
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === "button") e.type = "button"; return e; }
+
+  /* ---------- código ---------- */
+  function novo() { var s = "", b = new Uint8Array(1); while (s.length < 12) { crypto.getRandomValues(b); if (b[0] < 248) s += ALFA[b[0] % 31]; } return s; }
+  function limpo(t) { return String(t || "").toUpperCase().replace(/^\s*LIB\b/, "").replace(/[^0-9A-Z]/g, ""); }
+  function valido(c) { return c.length === 12 && c.split("").every(function (x) { return ALFA.indexOf(x) >= 0; }); }
+  function mostraCod(c) { return c.replace(/(.{4})(?=.)/g, "$1-"); }
+  function b64(b) { var s = ""; for (var i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); return btoa(s); }
+  function unb64(s) { var r = atob(s), b = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) b[i] = r.charCodeAt(i); return b; }
+  function deriva(cod) {
+    return S.importKey("raw", te.encode(cod), "PBKDF2", false, ["deriveBits"]).then(function (k) { return S.deriveBits({ name: "PBKDF2", salt: te.encode("diario-aplicacoes/save/1"), iterations: 310000, hash: "SHA-256" }, k, 384); }).then(function (r) {
+      var b = new Uint8Array(r); return { id: Array.prototype.map.call(b.subarray(0, 16), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""), k: b64(b.subarray(16)) };
+    });
+  }
+  function chave() { return S.importKey("raw", unb64(st.k), "AES-GCM", false, ["encrypt", "decrypt"]); }
+  function passa(b, T) { return new Response(new Blob([b]).stream().pipeThrough(new T("deflate-raw"))).arrayBuffer().then(function (x) { return new Uint8Array(x); }); }
+  function cifra(o) {
+    return Promise.all([chave(), passa(te.encode(JSON.stringify(o)), CompressionStream)]).then(function (r) {
+      var iv = crypto.getRandomValues(new Uint8Array(12)); return S.encrypt({ name: "AES-GCM", iv: iv }, r[0], r[1]).then(function (c) { c = new Uint8Array(c); var j = new Uint8Array(12 + c.length); j.set(iv); j.set(c, 12); return b64(j); });
+    });
+  }
+  function decifra(t) { var b = unb64(t); return chave().then(function (k) { return S.decrypt({ name: "AES-GCM", iv: b.subarray(0, 12) }, k, b.subarray(12)); }).then(function (x) { return passa(new Uint8Array(x), DecompressionStream); }).then(function (x) { return JSON.parse(td.decode(x)); }); }
+
+  /* ---------- servidor ---------- */
+  function erro(c, m) { var e = new Error(m || c); e.code = c; return e; }
+  /* demonstração: um servidor de faz de conta, só na memória desta página */
+  var FC = { cfg: { livre: Date.now() + 30 * DIA } };
+  function finge(m, p, corpo) {
+    function poe(c, v) { var k = c.split("/").filter(Boolean), u = k.pop(), a = FC; k.forEach(function (x) { a = a[x] = a[x] || {}; }); a[u] = v && v.t ? Object.assign({}, v, { t: Date.now() }) : v; }
+    return new Promise(function (k) { setTimeout(k, 250); }).then(function () {
+      if (m === "GET") return p.split("/").reduce(function (a, k) { return a && a[k] !== undefined ? a[k] : null; }, FC);
+      if (m === "PUT") poe(p, corpo); else Object.keys(corpo).forEach(function (k) { poe(k, corpo[k]); }); return corpo;
+    });
+  }
+  function pede(m, p, corpo) {
+    if (DEMO) return finge(m, p, corpo); if (navigator.onLine === false) return Promise.reject(erro("rede"));
+    var ab = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ab) ab.abort(); }, 30000);
+    return fetch(URL_ + "/" + p + ".json", { method: m, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: ab ? ab.signal : undefined, body: corpo === undefined ? undefined : JSON.stringify(corpo) }).then(function (r) {
+      if (r.status === 401 || r.status === 403) throw erro("negado"); if (!r.ok) throw erro("servidor"); return r.json();
+    }, function () { throw erro("rede"); }).finally(function () { clearTimeout(to); });
+  }
+
+  /* ---------- registros: o que mudou desde a última cópia ---------- */
+  function canon(v) { if (Array.isArray(v)) return "[" + v.map(canon).join(",") + "]"; if (v && typeof v === "object") return "{" + Object.keys(v).sort().map(function (k) { return JSON.stringify(k) + ":" + canon(v[k]); }).join(",") + "}"; return JSON.stringify(v === undefined ? null : v); }
+  function hash(v) { var s = canon(v), a = 0xdeadbeef, b = 0x41c6ce57; for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } return (a >>> 0).toString(36) + "." + (b >>> 0).toString(36); }
+  function locais() { return DB.exportAll().then(function (o) { var r = {}; Object.keys(o.colecoes).forEach(function (c) { Object.keys(o.colecoes[c]).forEach(function (i) { r[c + "/" + i] = o.colecoes[c][i]; }); }); return r; }); }
+  /* anota em st.m a hora de cada mudança (e das exclusões) */
+  function anota(L, hora) {
+    var n = 0, m = st.m;
+    Object.keys(L).forEach(function (p) { var h = hash(L[p]); if (!m[p] || m[p][1] !== h) { m[p] = [m[p] ? Math.max(hora, m[p][0] + 1) : hora, h]; n++; } });
+    Object.keys(m).forEach(function (p) { if (m[p][1] !== null && !(p in L)) { m[p] = [Math.max(hora, m[p][0] + 1), null]; n++; } });
+    if (n) st.sujo = true; return n;
+  }
+  function guarda() { return DB.meta.set("ds", st); }
+
+  /* ---------- sincronização ---------- */
+  function usaLiberacoes() {
+    if (!ped.length) return Promise.resolve();
+    var t = ped[0]; function tira() { ped.shift(); return DB.meta.set("ds-ped", ped).then(usaLiberacoes); }
+    return pede("GET", "a/" + t.t + "/ate").then(function (ate) {
+      if (!ate) { if (Date.now() - t.q > 60 * DIA) return tira(); st.espera = true; return; }     // o consultório ainda não enviou; tenta de novo depois
+      st.espera = false; if (st.ate && st.ate >= ate) return tira();
+      var c = {}; c["a/" + t.t + "/u"] = st.id; c["l/" + st.id] = { ate: ate, a: t.t };
+      return pede("PATCH", "", c).then(function () { st.ate = ate; st.noar = true; st.fim = false; return guarda().then(tira); }, function (e) { if (e.code === "negado") { st.recusada = true; return tira(); } throw e; });
+    });
+  }
+  function abreVaga() {
+    return pede("GET", "l/" + st.id + "/ate").then(function (ate) {
+      if (ate) { st.ate = ate; st.noar = true; return true; }
+      if (st.noar) { st.fim = true; return false; }                                                // existia e foi apagado pelo prazo
+      return pede("GET", "cfg/livre").then(function (l) {
+        livre = +l || 0; if (livre < Date.now()) return false;
+        var a = Date.now() + 365 * DIA; return pede("PUT", "l/" + st.id, { ate: a }).then(function () { st.ate = a; st.noar = true; return true; });
+      });
+    });
+  }
+  function rodada(vez) {
+    var zero = false;
+    return pede("GET", "s/" + st.id + "/n").then(function (n) {
+      n = +n || 0; if (n === st.n) return null; if (!n) { zero = true; return null; }
+      return pede("GET", "s/" + st.id);
+    }).then(function (r) {
+      if (r && r.x) throw erro("apagado");
+      return Promise.all([r ? decifra(r.v) : null, locais()]).then(function (z) {
+        var R = z[0] ? z[0].r : null, L = z[1], jobs = [], subir; anota(L, Date.now());
+        if (!r && !zero) subir = st.sujo || !st.n; if (zero) { st.n = 0; subir = true; }
+        if (R) {
+          st.n = r.n;
+          Object.keys(R).forEach(function (p) {
+            var a = R[p], b = st.m[p], h = a[1] === null ? null : hash(a[1]);
+            if (b && (b[0] > a[0] || (b[0] === a[0] && String(b[1]) >= String(h)))) return;
+            st.m[p] = [a[0], h]; if (b && b[1] === h) return;
+            if (h === null) { if (p in L) { delete L[p]; jobs.push(DB.doc(p).delete()); } } else { L[p] = a[1]; jobs.push(DB.doc(p).set(a[1])); }
+          });
+          subir = Object.keys(st.m).some(function (p) { var a = R[p]; return !a || a[0] !== st.m[p][0]; });
+        }
+        return Promise.all(jobs).then(guarda).then(function () {
+          if (!subir) { st.sujo = false; return guarda(); } var o = {}, velho = Date.now() - 400 * DIA;
+          Object.keys(st.m).forEach(function (p) { var x = st.m[p]; if (x[1] === null) { if (x[0] > velho) o[p] = [x[0], null]; else delete st.m[p]; } else if (p in L) o[p] = [x[0], L[p]]; });
+          return cifra({ v: 1, r: o }).then(function (v) { return pede("PUT", "s/" + st.id, { n: st.n + 1, t: { ".sv": "timestamp" }, v: v }); }).then(function () { st.n++; st.sujo = false; return guarda(); }, function (e) {
+            if (e.code === "negado" && vez < 4) return new Promise(function (k) { setTimeout(k, 200 + Math.random() * 600); }).then(function () { return rodada(vez + 1); }); throw e;   // outro aparelho salvou antes: junta e tenta de novo
+          });
+        });
+      });
+    });
+  }
+  function sincroniza() {
+    if (!st) return Promise.resolve(); if (ocupado) { denovo = true; return Promise.resolve(); }
+    ocupado = true; pinta(); clearTimeout(tRep);
+    return locais().then(function (L) { if (anota(L, Date.now())) return guarda(); }).then(usaLiberacoes).then(abreVaga).then(function (tem) {
+      if (!tem) { falha = st.fim ? "fim" : "vaga"; return guarda(); }
+      return rodada(0).then(function () { st.ok = Date.now(); falha = ""; tent = 0; return guarda(); });
+    }).catch(function (e) {
+      falha = e && e.code || "erro"; if (falha === "apagado") return desliga(true);
+      if (window.console && falha === "erro") console.warn("save", e);
+    }).then(function () {
+      ocupado = false; pinta(); avisosPrazo();
+      if (denovo) { denovo = false; agenda(1500); }
+      else if (falha && falha !== "fim" && st) { tent++; if (tent < 7) tRep = setTimeout(sincroniza, Math.min(3e5, 4000 * Math.pow(2, tent))); }
+    });
+  }
+  function agenda(ms) { if (!st) return; clearTimeout(tEsp); tEsp = setTimeout(sincroniza, ms || 4000); }
+
+  /* ---------- criar, entrar, desligar ---------- */
+  function criar(cod) {
+    cod = cod || novo();
+    return deriva(cod).then(function (d) { st = { cod: cod, id: d.id, k: d.k, n: 0, m: {}, ate: 0, ok: 0, noar: false }; return guarda(); }).then(function () { sincroniza(); return cod; });
+  }
+  function entrar(txt) {
+    var cod = limpo(txt); if (!valido(cod)) return Promise.reject(erro("formato", "O código tem 12 letras e números. Confira e digite de novo."));
+    return deriva(cod).then(function (d) {
+      return Promise.all([pede("GET", "l/" + d.id + "/ate"), pede("GET", "s/" + d.id)]).then(function (r) {
+        if (!r[0] || !r[1] || r[1].x) throw erro("nada", "Não encontrei um save com este código. Confira cada letra. Se o save foi apagado, ele não pode ser recuperado.");
+        var novoSt = { cod: cod, id: d.id, k: d.k, n: 0, m: {}, ate: r[0], ok: 0, noar: true }, ant = st; st = novoSt;
+        return decifra(r[1].v).then(function (o) {
+          return locais().then(function (L) { anota(L, 1); return guarda(); }).then(sincroniza).then(function () { if (falha) throw erro(falha, "O código está certo, mas a cópia não terminou de chegar. O diário tenta de novo sozinho."); return Object.keys(o.r).filter(function (p) { return o.r[p][1] !== null; }).length; });
+        }, function () { st = ant; throw erro("nada", "Não consegui abrir este save."); });
+      });
+    });
+  }
+  function desliga(deLonge) { st = null; falha = ""; clearTimeout(tEsp); return Promise.all([DB.meta.set("ds", null), DB.meta.set("ds-nao", 9)]).then(function () { pinta(); if (deLonge) janela("Save apagado", ["O save foi apagado em outro aparelho. Os dados deste aparelho continuam aqui, mas não há mais cópia no servidor."], [{ t: "Entendi", pri: true }]); }); }
+  function apagar() { return pede("GET", "s/" + st.id + "/n").then(function (n) { return pede("PUT", "s/" + st.id, { n: (+n || 0) + 1, t: { ".sv": "timestamp" }, x: true }); }).then(function () { return desliga(false); }); }
+
+  /* ---------- janelas ---------- */
+  function janela(tit, corpo, bts) {
+    var bg = el("div", "ds-bg"), bx = el("div", "ds-box"), h = el("h2", "", tit), vol = document.activeElement; h.id = "ds-t" + (++nJan);
+    bg.setAttribute("role", "dialog"); bg.setAttribute("aria-modal", "true"); bg.setAttribute("aria-labelledby", h.id); bx.appendChild(h);
+    (Array.isArray(corpo) ? corpo : [corpo]).forEach(function (c) { bx.appendChild(typeof c === "string" ? el("p", "", c) : c); });
+    var ln = el("div", "ds-bts"); function fecha() { bg.remove(); document.removeEventListener("keydown", tecla, true); if (vol && vol.focus) try { vol.focus({ preventScroll: true }); } catch (e) {} }
+    function tecla(e) { if (e.key === "Escape" && bg === document.querySelector(".ds-bg:last-of-type")) { e.stopPropagation(); fecha(); } }
+    bts.forEach(function (o) { var b = el("button", o.pri ? "primary" : "", o.t); b.addEventListener("click", function () { if (!o.fica) fecha(); if (o.f) o.f(b, fecha); }); ln.appendChild(b); });
+    bx.appendChild(ln); bg.appendChild(bx); bg.addEventListener("click", function (e) { if (e.target === bg) fecha(); }); document.addEventListener("keydown", tecla, true);
+    document.body.appendChild(bg); var f = bx.querySelector("input,button"); if (f) f.focus(); return { fecha: fecha, box: bx };
+  }
+  function dt(ms) { return new Date(ms).toLocaleDateString("pt-BR"); }
+  function convite(cod, titulo) {
+    if (st || document.querySelector(".ds-bg")) return;
+    janela(titulo || "Novo: seu diário com cópia automática", [
+      "O diário pode guardar sozinho uma cópia dos seus registros no servidor. Se você trocar ou perder o aparelho, basta digitar o seu código, no celular ou no computador, e tudo volta.",
+      "A cópia vai embaralhada. Sem o seu código ninguém lê, nem o consultório, e o seu nome não aparece no servidor, que é do Google e fica nos Estados Unidos.",
+      "Guarde bem o código: se você perder, ninguém consegue recuperar.",
+      "Ao tocar em “Criar meu código”, você autoriza guardar essa cópia dos seus dados de saúde. Você pode apagar quando quiser."],
+      [{ t: "Criar meu código", pri: true, f: function () { criar(cod).then(function () { DB.meta.set("ds-codpend", null); mostraCodigo(true); }); } }, { t: "Já tenho um código", f: function () { telaCodigo(); } }, { t: "Agora não", f: function () { if (cod) DB.meta.set("ds-codpend", cod); } }]);
+  }
+  function mostraCodigo(primeiro) {
+    var c = el("div", "ds-cod", mostraCod(st.cod)); c.setAttribute("aria-label", "Código: " + st.cod.split("").join(" "));
+    janela(primeiro ? "Este é o seu código" : "Seu código", [c, "Guarde em lugar seguro, fora deste aparelho: imprima a folha ou anote. Quem tiver o código consegue ver os seus dados.", "Para usar em outro aparelho: abra o diário nele, toque em “Já tenho um código” e digite."],
+      [{ t: "Baixar folha para imprimir (PDF)", pri: true, fica: true, f: folha }, { t: "Copiar", fica: true, f: function (b) { copia(b); } }, { t: "Fechar" }]);
+  }
+  function copia(b) { var t = b.textContent; (navigator.clipboard ? navigator.clipboard.writeText(mostraCod(st.cod)) : Promise.reject()).then(function () { b.textContent = "Copiado"; setTimeout(function () { b.textContent = t; }, 1800); }, function () { prompt("Copie o código:", mostraCod(st.cod)); }); }
+  function folha(b) {
+    var J = window.jspdf && window.jspdf.jsPDF || window.jsPDF, t = b.textContent;
+    if (!J) return copia(b);
+    var d = new J({ unit: "mm", format: "a4" }), y = 30;
+    d.setFont("helvetica", "bold"); d.setFontSize(24); d.text("Diário de Aplicações", 105, y, { align: "center" }); d.setFontSize(17); d.text("Código do seu save", 105, y += 14, { align: "center" });
+    d.setLineWidth(.8); d.roundedRect(25, y += 9, 160, 32, 5, 5); d.setFont("courier", "bold"); d.setFontSize(34); d.text(mostraCod(st.cod), 105, y + 20, { align: "center" }); y += 46;
+    d.setFont("helvetica", "normal"); d.setFontSize(13);
+    ["Guarde esta folha em casa, em lugar seguro. Este código abre a cópia dos seus registros. Quem tiver o código consegue ver os seus dados.",
+      "Se você perder o código, ninguém consegue recuperar, nem o consultório.",
+      "Trocou de celular ou quer usar no computador? Abra o Diário de Aplicações, vá em Cadastros, “Cópia no servidor”, toque em “Já tenho um código” e digite o código acima.",
+      "Quando terminar o seu período de acesso, a cópia no servidor fica guardada por mais 6 meses. Sem renovação, ela é apagada e não pode ser recuperada. Não perca todos os seus dados!"].forEach(function (x) { var l = d.splitTextToSize(x, 160); d.text(l, 25, y); y += l.length * 6.2 + 4; });
+    Promise.resolve(window.LocalDownloads.save({ filename: "codigo-do-save.pdf", data: d.output("arraybuffer") })).then(function () { b.textContent = "Folha pronta"; setTimeout(function () { b.textContent = t; }, 2000); }, function (e) { if (e && e.code === "demonstracao") { b.textContent = "Na demonstração o PDF não é salvo"; setTimeout(function () { b.textContent = t; }, 2500); } else copia(b); });
+  }
+  function campo(tit, txt, ph, bt, fn) {
+    var w = el("div"), i = el("input", "ds-in"), m = el("p", "ds-msg"); i.type = "text"; i.placeholder = ph; i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("autocapitalize", "characters"); i.setAttribute("aria-label", tit); m.setAttribute("role", "status");
+    w.appendChild(el("p", "", txt)); w.appendChild(i); w.appendChild(m);
+    var J = janela(tit, w, [{ t: bt, pri: true, fica: true, f: function (b, fecha) { b.disabled = true; m.className = "ds-msg"; m.textContent = "Um momento…"; fn(i.value).then(function (r) { fecha(); if (r) janela("Pronto", r, [{ t: "OK", pri: true }]); }, function (e) { b.disabled = false; m.className = "ds-msg err"; m.textContent = e.code === "rede" ? "Sem internet agora. Tente de novo em instantes." : e.code === "servidor" ? "O servidor não respondeu. Tente de novo em instantes." : e.message; }); } }, { t: "Cancelar" }]);
+    i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); J.box.querySelector(".primary").click(); } });
+  }
+  function telaCodigo() {
+    var n = DB.contar ? DB.contar() : 0;
+    campo("Já tenho um código", "Digite o código do seu save. Tudo o que está guardado nele vem para este aparelho." + (n ? " Os registros que já estão aqui serão juntados aos do save." : ""), "XXXX-XXXX-XXXX", "Trazer meus dados", function (v) { return entrar(v).then(function (q) { return "Seus dados estão neste aparelho: " + q + " itens. A partir de agora, a cópia é automática aqui também."; }); });
+  }
+  function telaLib() {
+    campo("Código de liberação", "Digite o código que o consultório passou (começa com LIB). Ele autoriza criar ou renovar a sua cópia no servidor.", "LIB-XXXX-XXXX-XXXX", "Usar", function (v) {
+      var t = limpo(v); if (!valido(t)) return Promise.reject(erro("formato", "O código de liberação tem 12 letras e números depois de LIB."));
+      return pede("GET", "a/" + t + "/ate").then(function (a) {
+        if (!a) throw erro("nada", "Não encontrei esta liberação. Confira cada letra ou fale com o consultório.");
+        return junta(t).then(function () { if (!st) { setTimeout(function () { convite(null, "Liberação recebida"); }, 100); return ""; } st.recusada = false; return sincroniza().then(function () { if (st.recusada) throw erro("usada", "Esta liberação já foi usada em outro save. Peça uma nova ao consultório."); return "Sua cópia no servidor vale até " + dt(st.ate) + "."; }); });
+      });
+    });
+  }
+  function telaApagar() {
+    janela("Apagar o save do servidor?", ["A cópia no servidor é apagada agora e não pode ser recuperada. Os outros aparelhos que usam este código também param de salvar.", "Os registros deste aparelho continuam aqui."], [{ t: "Manter o save", pri: true }, { t: "Apagar do servidor", f: function () { apagar().then(function () { janela("Save apagado", "A cópia saiu do servidor. Seus registros continuam neste aparelho.", [{ t: "OK", pri: true }]); }, function () { janela("Não deu certo", "Não consegui falar com o servidor. Nada foi apagado. Tente de novo em instantes.", [{ t: "OK", pri: true }]); }); } }]);
+  }
+
+  /* ---------- avisos de validade: na virada, 30 e 7 dias antes de apagar ---------- */
+  function avisosPrazo() {
+    if (!st || !st.ate || document.body.classList.contains("lock") || document.querySelector(".ds-bg,.dc-jan")) return; var ag = Date.now(), some = st.ate + GUARDA, falta = Math.ceil((some - ag) / DIA);
+    if (st.fim) { if (st.av !== "fim") { st.av = "fim"; guarda(); janela("O save foi apagado do servidor", ["O período de 6 meses sem renovação terminou, e a cópia do servidor foi apagada.", "Os registros deste aparelho continuam aqui. Baixe todos os dados e fale com o consultório para voltar a ter a cópia automática."], [{ t: "Entendi", pri: true }]); } return; }
+    if (ag < st.ate) return; var et = st.ate + ":" + (falta <= 7 ? 7 : falta <= 30 ? 30 : 0); if (st.av === et) return; st.av = et; guarda();
+    janela("Não perca todos os seus dados!", ["Seu período de acesso terminou em " + dt(st.ate) + ".", "Sem renovação, a cópia no servidor será apagada em " + dt(some) + (falta <= 30 ? " (" + (falta <= 1 ? "falta 1 dia" : "faltam " + falta + " dias") + ")" : "") + " e não poderá ser recuperada.", "Para manter, volte ao consultório e renove. O que está neste aparelho continua aqui."], [{ t: "Entendi", pri: true }, { t: "Tenho uma liberação", f: telaLib }]);
+  }
+
+  /* ---------- cartão na tela de Cadastros ---------- */
+  function pinta() {
+    var c = $("ds-card"); if (!c) return; var s = $("ds-st"), b = $("ds-bts"); b.textContent = "";
+    function bt(t, f, k) { var x = el("button", k || "", t); x.addEventListener("click", function () { f(x); }); b.appendChild(x); }
+    c.classList.toggle("ds-on", !!st);
+    if (!st) {
+      s.textContent = "Guarde uma cópia automática e protegida por um código só seu. Se trocar ou perder o aparelho, é só digitar o código e tudo volta.";
+      if (livre > Date.now() || ped.length) bt("Criar meu código", function () { convite(null); }, "primary");
+      bt("Já tenho um código", telaCodigo); bt("Tenho uma liberação do consultório", telaLib); return;
+    }
+    s.textContent = ocupado ? "Salvando…" : falha === "vaga" ? (ped.length ? "Seu código está pronto. A primeira cópia sobe assim que o consultório confirmar a liberação." : "Ainda não há cópia no servidor: falta a liberação do consultório.") : falha === "fim" ? "A cópia no servidor foi apagada porque o período não foi renovado. Os registros deste aparelho continuam aqui." :
+      falha ? (st.ok ? "Última cópia: " + quando(st.ok) + ". " : "Ainda não há cópia no servidor. ") + (falha === "rede" ? "Sem internet agora; o diário salva sozinho quando ela voltar." : "O diário vai tentar de novo sozinho.") : st.ok ? "Tudo salvo no servidor. Última cópia: " + quando(st.ok) + "." : "Preparando a primeira cópia…";
+    if (DEMO) s.appendChild(el("span", "ds-ate", "Demonstração: nada sai deste aparelho."));
+    if (st.ate) s.appendChild(el("span", "ds-ate", Date.now() < st.ate ? "Vale até " + dt(st.ate) + "." : "Período encerrado em " + dt(st.ate) + ". Sem renovação, será apagada em " + dt(st.ate + GUARDA) + "."));
+    bt("Ver meu código", function () { mostraCodigo(false); }, "primary"); bt("Salvar agora", function () { tent = 0; sincroniza(); }); bt("Tenho uma liberação", telaLib); bt("Apagar o save", telaApagar);
+  }
+  function quando(ms) { var d = new Date(ms); return (d.toDateString() === new Date().toDateString() ? "hoje" : dt(ms)) + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); }
+  function card() {
+    var c = el("section", "card ds-card"); c.id = "ds-card"; c.setAttribute("aria-labelledby", "ds-h"); var h = el("h2", "", "Cópia no servidor"); h.id = "ds-h"; c.appendChild(h);
+    var s = el("p", "ds-st"); s.id = "ds-st"; s.setAttribute("role", "status"); c.appendChild(s); var b = el("div", "ds-bts"); b.id = "ds-bts"; c.appendChild(b);
+    var bk = $("backup-card"); if (bk) bk.parentNode.insertBefore(c, bk); else document.body.appendChild(c);
+    var css = el("style"); css.textContent = ".ds-card h2{margin:0 0 6px}.ds-st{margin:0 0 12px;line-height:1.5}.ds-ate{display:block;margin-top:4px;font-size:.92em;opacity:.8}.ds-bts{display:flex;flex-wrap:wrap;gap:10px}.ds-bts button{flex:1 1 150px;min-height:46px}" +
+      ".ds-bg{position:fixed;inset:0;z-index:2147483000;background:rgba(5,25,30,.6);display:flex;align-items:center;justify-content:center;padding:16px}.ds-box{background:var(--surface,var(--card,#fff));color:var(--fg,var(--ink,#14303a));border-radius:20px;width:min(100%,460px);max-height:92vh;max-height:92dvh;overflow:auto;padding:22px 20px 18px;box-shadow:0 18px 60px rgba(0,0,0,.4)}.ds-box h2{margin:0 0 12px;font-size:1.3rem;line-height:1.25}.ds-box p{margin:0 0 12px;line-height:1.5}.ds-box .ds-bts{margin-top:16px;flex-direction:column}.ds-box .ds-bts button{flex:none;width:100%}" +
+      ".ds-cod{font:700 clamp(1.35rem,7vw,1.95rem)/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;text-align:center;padding:18px 6px;border:2px solid var(--accent,#0f7c82);border-radius:14px;margin:0 0 14px;user-select:all;-webkit-user-select:all;white-space:nowrap}.ds-in{width:100%;box-sizing:border-box;font:600 1.15rem ui-monospace,Menlo,Consolas,monospace;padding:14px 12px;text-transform:uppercase}.ds-msg{min-height:1.5em;margin:8px 0 0!important}.ds-msg.err{color:var(--danger,#b3261e);font-weight:600}";
+    document.head.appendChild(css);
+  }
+
+  /* ---------- liberações que chegam pelo QR do consultório ---------- */
+  function junta(t) { if (!ped.some(function (x) { return x.t === t; })) ped.push({ t: t, q: Date.now() }); return DB.meta.set("ds-ped", ped); }
+  function recebeu(t, cod) {
+    if (!t && !cod) return Promise.resolve(false);
+    return (valido(t || "") ? junta(t) : Promise.resolve()).then(function () {
+      if (st) { sincroniza(); if (cod && cod !== st.cod) janela("Continue com o seu código", "Você já tem um save. O código que vale é o seu, de antes: o código da folha nova não será usado.", [{ t: "Ver meu código", pri: true, f: function () { mostraCodigo(false); } }, { t: "Fechar" }]); return true; }
+      pinta(); convite(valido(cod || "") ? cod : null, "Guarde seus dados com um código"); return true;
+    });
+  }
+
+  /* ---------- início ---------- */
+  /* espera a pessoa terminar o que está fazendo: não abre por cima de outra tela */
+  function quandoLivre(ms, f) { setTimeout(function () { if (document.body.classList.contains("lock") || document.querySelector(".ds-bg,.dc-jan,.dc-gate,.cal-bg")) return quandoLivre(1500, f); f(); }, ms); }
+  var naoQuis = 0, perguntou = false;
+  DB.ready.then(function () { return Promise.all([DB.meta.get("ds"), DB.meta.get("ds-ped"), DB.meta.get("ds-nao"), DB.meta.get("ds-codpend")]); }).then(function (r) {
+    st = r[0] || null; ped = r[1] || []; naoQuis = +r[2] || 0; var cp = r[3]; card(); pinta();
+    DB.onChange(function () {
+      if (st) return agenda(); if (naoQuis >= 2 || perguntou || !(livre > Date.now() || ped.length) || !(DB.contar && DB.contar() > 0)) return; perguntou = true;   // primeiro registro salvo: oferece o código
+      quandoLivre(1200, function () { if (st) return; naoQuis = 2; DB.meta.set("ds-nao", 2); convite(cp); });
+    });
+    document.addEventListener("visibilitychange", function () { if (st) { if (document.visibilityState === "hidden") { if (tEsp) { clearTimeout(tEsp); sincroniza(); } } else { tent = 0; agenda(300); } } });
+    window.addEventListener("online", function () { tent = 0; agenda(500); }); setInterval(function () { if (document.visibilityState === "visible") agenda(100); }, 3e5);
+    if (st) return sincroniza();
+    return pede("GET", "cfg/livre").then(function (l) {
+      livre = +l || 0; pinta(); if (naoQuis || !(livre > Date.now() || ped.length) || !(DB.contar && DB.contar() > 0)) return;
+      naoQuis = 1; DB.meta.set("ds-nao", 1); quandoLivre(2500, function () { convite(cp); });
+    }, function () {});
+  });
+  window.DiarioSave = { recebeu: recebeu, telaCodigo: telaCodigo, sincroniza: sincroniza, criar: criar, entrar: entrar, apagar: apagar, novo: novo, mostraCod: mostraCod, estado: function () { return { st: st, falha: falha, ped: ped, ocupado: ocupado }; } };
+})();
+</script>
+<style>/* v72: tela de roupas */#mc-op{--rps:color-mix(in srgb,var(--fg) 8%,var(--surface));color:var(--fg);line-height:1.35}#mc-op *{box-sizing:border-box;min-width:0}#mc-op button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:center}#mc-op button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}#mc-op h2,#mc-op h3,#mc-op p{margin:0}#mc-op svg{display:block;min-width:0!important}#m-cor #mc-orig{margin-top:18px}#mc-op .lh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}#mc-op .lh h2{font-size:18px;font-weight:800}#mc-op .sort{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:14px;background:var(--accent);color:var(--accent-fg);font-weight:800;font-size:15px}#mc-op .lks{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 14px;padding:3px 20px}#mc-op .lk{flex:0 0 84px;border-radius:16px;background:#c9e1ee;overflow:hidden;font-size:13px;font-weight:700;box-shadow:0 0 0 2.5px #0000}#mc-op .lk svg{height:108px;width:100%;margin-top:5px}#mc-op .lk b{display:block;background:var(--rps);padding:6px 2px;line-height:1.1}#mc-op .lk[aria-pressed=true]{box-shadow:0 0 0 3px var(--accent)}#mc-op .cols{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:12px;align-items:start}#mc-op .bon{position:sticky;top:78px;border-radius:22px;overflow:hidden;background:radial-gradient(130% 30% at 50% 100%,#5d8f86 98%,#0000),#c9e1ee;padding:14px 0 8px}#mc-op .bon svg{width:100%;height:auto;max-height:64vh}#mc-op .par{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin:8px 6px 0;background:var(--surface);border-radius:13px;padding:3px}#mc-op .par button{min-height:38px;border-radius:10px;font-size:14px;font-weight:700}#mc-op .par [aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}#mc-op .pecas{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--rps);border-radius:16px;padding:3px;margin-bottom:12px}#mc-op .pecas button{min-height:58px;border-radius:13px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;font-weight:700}#mc-op .pecas svg{width:30px;height:30px}#mc-op .pecas [aria-pressed=true]{background:var(--surface);box-shadow:0 0 0 2.5px var(--accent)}#mc-op .sec+.sec{margin-top:18px}#mc-op .sec h3{font-size:18px;font-weight:800;margin-bottom:8px}#mc-op .ln{border-radius:16px;background:var(--rps);margin-top:7px;overflow:hidden}#mc-op .lt{display:grid;grid-template-columns:44px 1fr 44px;align-items:stretch;min-height:60px}#mc-op .st{font-size:28px;font-weight:700;color:var(--accent);line-height:1}#mc-op .me{display:grid;justify-items:center;align-content:center;text-align:center;font-weight:800;font-size:15px;line-height:1.12;gap:3px;padding:7px 0}#mc-op .me small{font-weight:500;font-size:13px;color:var(--muted)}#mc-op .am{width:44px;height:20px;border-radius:7px;overflow:hidden;box-shadow:inset 0 0 0 1.5px #0003;display:block}#mc-op .am svg{width:44px;height:44px;margin-top:-12px}#mc-op .tds{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 3px;padding:4px 5px 12px}#mc-op .dot{width:36px;height:40px;display:grid;place-items:center}#mc-op .dot i{width:29px;height:29px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #0003,0 0 0 1px #fff3}#mc-op .dot[aria-checked=true] i{box-shadow:0 0 0 3px var(--rps),0 0 0 6px var(--accent)}#mc-op .tx{min-height:40px;padding:0 12px;border-radius:12px;background:var(--surface);font-size:14px;font-weight:700}#mc-op .tx[aria-checked=true]{background:var(--accent);color:var(--accent-fg)}#mc-op .es{width:58px;hyphens:auto;font-size:13px;line-height:1.05;display:grid;justify-items:center;gap:4px;align-content:start;margin-bottom:3px}#mc-op .es span{width:46px;height:46px;border-radius:13px;overflow:hidden}#mc-op .es svg{width:46px;height:46px}#mc-op .es[aria-checked=true] span{outline:3px solid var(--accent);outline-offset:2px}#mc-op .es[aria-checked=true]{font-weight:800}#mc-op .dica{font-size:14px;color:var(--muted);margin-top:12px}#mc-op .bon,#mc-op .lk svg{color:#14303a}#mc-op .bon .par{color:var(--fg)}#mc-op .par button,#mc-op .pecas button{display:grid;place-items:center;align-content:center}#mc-op .lk b{color:var(--fg)}#mc-op .bon svg{overflow:hidden}#mc-op .st{display:grid;place-items:center}#mc-op .tx{display:grid;place-items:center}#mc-op [aria-pressed=true]:is(.par button),#mc-op .tx[aria-checked=true]{color:var(--accent-fg)}@media(max-width:360px){#mc-op .pecas button{font-size:12px}#mc-op .par button{font-size:11.5px}#mc-op .par{margin-left:4px;margin-right:4px}}#mc-op .sort{white-space:nowrap}#mc-op .sort svg{width:20px!important;height:20px!important;flex:none}#mc-op .pecas button{font-size:12.5px}</style>
+<style>/* v73 */.ds-bg{position:fixed;inset:0;z-index:2147483000;background:rgba(5,25,30,.6);display:flex;align-items:center;justify-content:center;padding:16px}.ds-box{background:var(--surface,#fff);color:var(--fg,#14303a);border-radius:20px;width:min(100%,460px);max-height:92dvh;overflow:auto;padding:22px 20px 18px;box-shadow:0 18px 60px rgba(0,0,0,.4)}.ds-box h2{margin:0 0 12px;font-size:1.3rem;line-height:1.25}.ds-box p{margin:0 0 12px;line-height:1.5}.bd-ops{display:grid;gap:10px;margin:0 0 14px}.bd-op{display:flex!important;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px!important;min-height:68px;border-radius:16px!important;white-space:normal}.bd-op svg{width:32px!important;height:32px!important;min-width:0!important;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.bd-op span{display:grid;gap:2px;min-width:0}.bd-op b{font-size:1.05rem;line-height:1.25}.bd-op small{font-size:.88rem;font-weight:400;line-height:1.3;opacity:.85}.bd-nota{font-size:.88rem}.bd-x{width:100%;min-height:46px}#bk-body[hidden],#in-body[hidden],#in-ja[hidden],#bk-auto-cx[hidden]{display:none!important}#in-body .in-d svg{min-width:0!important}#in-body .bktab[aria-selected=true]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}.in-g{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:4px 0 12px}.in-d svg{display:block;width:100%;height:auto;max-width:210px;margin:auto}.in-d.in-pc svg{max-width:320px}.in-p{list-style:none;counter-reset:p;margin:0!important;padding:0!important;display:grid;gap:12px;align-content:start}.in-p li{counter-increment:p;position:relative;padding:2px 0 0 40px;margin:0!important;min-height:28px;line-height:1.45}.in-p li:before{content:counter(p);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#d7263d;color:#fff;font-weight:700;display:grid;place-items:center}.in-n{margin:0;padding:12px 14px 12px 30px;border-radius:14px;background:color-mix(in srgb,currentColor 7%,transparent);display:grid;gap:8px;line-height:1.45;font-size:.95em}@media(min-width:620px){.in-g{grid-template-columns:220px minmax(0,1fr);align-items:center}.in-g:has(.in-pc){grid-template-columns:300px minmax(0,1fr)}}</style>
 </body>
 </html>
