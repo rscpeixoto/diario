@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Consultório (teste C_v4) · Diário de Aplicações</title>
+<title>Consultório (teste C_v8) · Diário de Aplicações</title>
 <link rel="icon" href="../icon-192.png">
 <style>
 :root{--bg:#eef4f5;--card:#fff;--tx:#14303a;--sub:#4d6670;--pri:#0f7c82;--pri2:#0b5f64;--bd:#cfdfe2;--err:#b3261e;--ok:#1d7a3a;--warn:#9a5b00;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -40,8 +40,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 details summary{cursor:pointer;font-weight:700;margin:6px 0}
 code.cod{display:block;word-break:break-all;font-size:12px;background:#f2f5f6;border-radius:8px;padding:8px;max-height:120px;overflow:auto}
 #imp{display:none}
-@media print{body>*:not(#imp){display:none!important}#imp{display:block;text-align:center;font:16px system-ui,sans-serif;color:#000}#imp svg{width:9cm;height:9cm}#imp h1{font-size:22px}#imp p{margin:6px 0}}
-</style>
+@media print{body>*:not(#imp){display:none!important}#imp{display:block;text-align:center;font:16px system-ui,sans-serif;color:#000}#imp svg{width:9cm;height:9cm}#imp h1{font-size:22px}#imp p{margin:6px 0}@page{size:A4;margin:16mm}#imp .fl{break-after:page;page-break-after:always}#imp .fl:last-child{break-after:auto;page-break-after:auto}#imp h2{font-size:18pt;margin:6mm 0}#imp .cx{border:1mm solid #000;border-radius:5mm;padding:8mm 2mm;font:700 32pt ui-monospace,Consolas,monospace;white-space:nowrap}#imp .tx{text-align:left;font-size:13pt;line-height:1.5;margin-top:8mm}#imp .tx p{margin:0 0 5mm}}
+.ck-save{display:flex!important;gap:10px;align-items:flex-start;margin:14px 0;padding:12px;border:1.5px dashed currentColor;border-radius:12px;font-weight:400;line-height:1.45}.ck-save.oculto{display:none!important}.ck-save input{width:22px;height:22px;min-height:0;flex:none;margin:2px 0 0}.codsave{font:700 1.5rem ui-monospace,Consolas,monospace;text-align:center;padding:16px 8px;border:2px solid currentColor;border-radius:12px;user-select:all}</style>
 </head>
 <body>
 <header><h1>Consultório · Diário de Aplicações</h1><span class="teste" id="selo-teste">VERSÃO DE TESTE</span><span class="quem" id="quem"></span><button type="button" class="mini oculto" id="sair">Sair</button></header>
@@ -82,6 +82,7 @@ code.cod{display:block;word-break:break-all;font-size:12px;background:#f2f5f6;bo
     <button type="button" data-aba="at" aria-pressed="true">Atendimento</button>
     <button type="button" data-aba="pr" aria-pressed="false">Prorrogar prazo</button>
     <button type="button" data-aba="ex" aria-pressed="false">Excluir atendimento</button>
+    <button type="button" data-aba="sv" aria-pressed="false" class="oculto" id="aba-save">Código do save</button>
     <button type="button" data-aba="hi" aria-pressed="false">Histórico deste computador</button>
     <button type="button" data-aba="ad" aria-pressed="false" class="oculto" id="aba-adm">Administração</button>
   </nav>
@@ -110,6 +111,7 @@ code.cod{display:block;word-break:break-all;font-size:12px;background:#f2f5f6;bo
     </div>
     <p class="nota" id="lim-nota"></p>
     <div class="ate" id="a-ate">Pode registrar até: —</div>
+    <label class="ck-save oculto" for="at-save"><input type="checkbox" id="at-save"> <span><b>Criar o código do save deste paciente</b> e imprimir em folha A4 para ele guardar em casa. Marque só se ele ainda não tem um código.</span></label>
     <div class="linha"><button type="submit" class="pri">Gerar QR code</button><button type="button" id="at-limpa">Limpar</button></div>
     <div class="msg" id="at-msg" role="status" aria-live="polite"></div>
   </form>
@@ -128,6 +130,7 @@ code.cod{display:block;word-break:break-all;font-size:12px;background:#f2f5f6;bo
       <div><label for="pr-medico">Médico responsável</label><select id="pr-medico"></select></div>
     </div>
     <div class="ate" id="pr-ate">Pode registrar até: —</div>
+    <label class="ck-save oculto" for="pr-save"><input type="checkbox" id="pr-save"> <span><b>Criar o código do save deste paciente</b> e imprimir em folha A4 para ele guardar em casa. Marque só se ele ainda não tem um código.</span></label>
     <div class="linha"><button type="submit" class="pri">Gerar QR e código</button></div>
     <div class="msg" id="pr-msg" role="status" aria-live="polite"></div>
   </form>
@@ -143,6 +146,16 @@ code.cod{display:block;word-break:break-all;font-size:12px;background:#f2f5f6;bo
     <div class="grid" style="margin-top:12px"><div><label for="ex-data">Data do atendimento a excluir</label><input type="date" id="ex-data"></div></div>
     <div class="linha"><button type="submit" class="pri perigo">Gerar QR de exclusão</button></div>
     <div class="msg" id="ex-msg" role="status" aria-live="polite"></div>
+  </form>
+  <form class="card aba oculto" id="a-sv" novalidate autocomplete="off">
+    <h2>Liberar cópia no servidor</h2>
+    <p class="nota">Para quem usa o diário sem QR code. Gera um código de liberação, que autoriza o paciente a criar ou renovar o save. Não pede o nome: a planilha anota só quem liberou e até quando.</p>
+    <label for="sv-meses">Válido por</label>
+    <select id="sv-meses"><option value="3">3 meses</option><option value="6" selected>6 meses</option><option value="12">12 meses</option></select>
+    <div class="linha"><button type="submit" class="pri">Gerar código de liberação</button></div>
+    <div class="msg" id="sv-msg" role="status" aria-live="polite"></div>
+    <div id="sv-res" class="oculto"><p class="codsave" id="sv-cod"></p><p class="nota" id="sv-ate"></p>
+      <div class="linha"><button type="button" class="pri" id="sv-imp">Imprimir</button><button type="button" id="sv-wpp">Copiar mensagem para WhatsApp</button></div></div>
   </form>
 
   <!-- histórico -->
@@ -207,6 +220,7 @@ code.cod{display:block;word-break:break-all;font-size:12px;background:#f2f5f6;bo
     <div class="resumo" id="res-resumo"></div>
     <div class="linha" style="justify-content:center">
       <button type="button" class="pri" id="r-imp">Imprimir</button>
+      <button type="button" class="pri oculto" id="r-cod">Imprimir QR e folha do código (A4)</button>
       <button type="button" id="r-wpp">Copiar mensagem para WhatsApp</button>
       <button type="button" id="r-png">Baixar imagem (e-mail)</button>
       <button type="button" id="r-comp" class="oculto">Compartilhar</button>
@@ -432,11 +446,13 @@ code.cod{display:block;word-break:break-all;font-size:12px;background:#f2f5f6;bo
   }
   var PREFIXO = "DA1.";
   /* monta o código de um envio: [credencial, assinatura do admin, dados, assinatura de quem emitiu] */
-  function emitir(conta, d) {
+  function emitir(conta, d, lib, cod) {
     var ds = JSON.stringify(d);
     return sign(conta.priv, ds).then(function (s) {
       var partes = { c: conta.c, a: conta.a, d: ds, s: s };
-      return deflate(JSON.stringify([conta.c, conta.a, ds, s])).then(function (z) { return { codigo: PREFIXO + b64u(z), partes: partes }; });
+      if (lib) partes.t = lib;
+      /* lib (liberação do save) e cod (código novo do paciente) vão fora dos dados assinados: não chegam à planilha */
+      return deflate(JSON.stringify([conta.c, conta.a, ds, s].concat(lib ? [lib] : [], lib && cod ? [cod] : []))).then(function (z) { return { codigo: PREFIXO + b64u(z), partes: partes }; });
     });
   }
   /* aceita o código puro, um link com #código ou texto com o código no meio */
@@ -451,11 +467,14 @@ code.cod{display:block;word-break:break-all;font-size:12px;background:#f2f5f6;bo
       }).then(function (ok) {
         if (!ok) throw new Error("Este código foi alterado e não pode ser usado.");
         var e = confereLimite(cred, d); if (e) throw new Error("Código recusado: " + e);
-        return { cred: cred, d: d, codigo: cod, partes: { c: cs, a: as, d: ds, s: ss } };
+        var base = { cred: cred, d: d, codigo: cod, lib: a[4] || "", novo: a[5] || "", partes: { c: cs, a: as, d: ds, s: ss } };
+        return a.length > 4 ? deflate(JSON.stringify([cs, as, ds, ss])).then(function (z) { base.codigo = PREFIXO + b64u(z); return base; }) : base;
       });
     });
   }
-  window.DC = { b64u: b64u, unb64u: unb64u, deflate: deflate, inflate: inflate, verify: verify, sign: sign, novoPar: novoPar, trancar: trancar, abrir: abrir,
+  /* tira do QR o código do paciente (6º campo) */
+  function semCodigo(cod) { return inflate(unb64u(cod.slice(PREFIXO.length))).then(function (j) { return deflate(JSON.stringify(JSON.parse(j).slice(0, 5))); }).then(function (z) { return PREFIXO + b64u(z); }); }
+  window.DC = { semCodigo: semCodigo, b64u: b64u, unb64u: unb64u, deflate: deflate, inflate: inflate, verify: verify, sign: sign, novoPar: novoPar, trancar: trancar, abrir: abrir,
     dia: dia, somaDias: somaDias, entre: entre, hoje: hoje, br: br, nomeChave: nomeChave, prontChave: prontChave, hash: hash, bloco: bloco, papel: papel,
     confereLimite: confereLimite, emitir: emitir, ler: ler, extrai: extrai };
 })();
@@ -530,7 +549,7 @@ code.cod{display:block;word-break:break-all;font-size:12px;background:#f2f5f6;bo
 })();
 </script>
 <script>
-var CFG = {"teste": true, "versao": "C_v4", "prefixo": "dct-", "adminPub": "BDliI2qvPoIfrObeuNZMG844iSUov3BRYHWT0DCclfD5vK0c4atQR5K8H0LFYZ7-FIM1jI5VRPps8J_9MjZVG5U", "adminBlob": {"s": "HPs-MyQsIonqV_vLfkQE5g", "v": "kr45ZPB6vU9mRWD9", "i": 310000, "c": "90Vq4FnCD8dDi_MJf1re3L62Ydov-3Efv856eQPu7_pO14DVA4NinRFEoAZxmpeOBegb-yX7OOvyzYcH9HopUpgH1aklga6oR8Z2Y3JbPxAu5eNoHaftcSumeNpX5BIMHYai56nmFIG9ihARbdo6thuT61XtJnaDnGECpEZyZQAdGXEIpQyWt4SWq1HeivPJ4W_fckP70ovAcQ"}, "demoContas": [{"c": "{\"n\":\"Ana Paula\",\"f\":\"func\",\"l\":60,\"r\":180,\"k\":\"BMVvypAI5bC6hR7ecTyCRKSJEvzyvsTO7VxUKLxlGcRJQuL6X20AniGUFTXqvA1dO4cbLOKdPYJNXbggdhGCDnM\",\"i\":\"FMxa73xTkpwt\",\"e\":1797829136856}", "a": "C0zST41DzonDcV0W0ev-8RRY6Sfvn_JzajS2r-WtLVzwwI1fRdwsNRjA0wPJBUrDSO45y9HL7igsZ2Mkxy8Gug", "kb": {"s": "_atYxXBxXlpaR8WA5cgF3Q", "v": "UjqylVcILMZyC0uF", "i": 310000, "c": "V1FSuSmzjn3DoQhz4PzskQCOFPfJqL_r6g55JF9XZeLec8jEi-ja9sMmHYHdDiYbKXhyUVh98FnGuk78pCWQLEsl55Md5AfbtuNIk8iJKnv2a1vakV6uuoU03pzln9UsoEeQhUSPnWml1GjdOg3nyCCu6GNA1kGNSJLL6sNNU_HKRgyRygPFkhYS_HNOr4S1NKwVzCIQRmdYig"}}, {"c": "{\"n\":\"Bruno Costa\",\"f\":\"func\",\"l\":60,\"r\":180,\"k\":\"BInEpYWEWu7_EnhxxGi4QxckJegmRkNezf8EMmxnP8Y8ZlprRNxC_H2zUe51a_Mc9DBSOYai5I6lJLxTxm2QDfQ\",\"i\":\"JkPmM34JN5VP\",\"e\":1797829136898}", "a": "fmerkw00GmphKfJ_P83yHuQJUr7pzLzQnbuejYI9-6M0KfWiT5tBd4ViEsXiKvnTQBrULyLrJoFvK1Sxc-P-oA", "kb": {"s": "MIPe7EjVvDyLRX30-ScE4w", "v": "BQ2Wk6tMR15o4_rS", "i": 310000, "c": "uIHCvdnNaby8ZnLnepM8o2uCw2fGtlMAtZztaGLcXtbxbYQNgnBy1F3fhI6rnTJGFtqv9jhDNA-4jwEdr6IagYpxhQ3EB1f6PMR3mB8e-83-ygZOQI1Ks3M6QXLhdoxtACZZJb8PTveFPP-1JVSYRGa16vH7kH6Nw5JM7uKJb5-r6lWfd3w_p1SQxr-_4ICyZ2sKhCkSHoX9sQ"}}, {"c": "{\"n\":\"Dr João Luiz\",\"f\":\"med\",\"l\":null,\"r\":null,\"k\":\"BDZlnrHClWK_s4KcS5ivfKzEnF2gA9sJcnjArIxNaRry3aR3MKBEwY0Bz89eTcG9uaUHEr_kBHOAI_v5ag_bylY\",\"i\":\"P8X3f8-B7Wki\",\"e\":1797829136937}", "a": "FFwA3_1ss4-z2w6cM4NgDQTOJQsRvuTruaWa4U7yUsxNuE8NdG0FA7RPfqa8PNSh5dA7aW8qJTuiOAt-iHo9rA", "kb": {"s": "-qI4-MbCNZw3G3oughxl5Q", "v": "HUWXCEdvaGZf00Qs", "i": 310000, "c": "nKVhH2U6OpRP9t2fsF_FchvvW-OkjPJiu5jz7m8KCiHJBIgMIkAVS_b6wVXq7d89gWvfuJQ7-zBGtvngeObGSI2jTc1xJdNoJDKkEBM6Q_Qs9KWNE6FvZ4n-xP-8Ual3_qgNmKa4Zzyk5fdtonZoc4g6yPMGYPjhdeIpIHOtqPSMRQmJWHxOvaUVI0sA2PnqP8MFV9b0ypMGsA"}}], "medicos": ["Dr João Luiz"], "meds": ["Complexo B", "Tirzepatida", "Vitamina B12", "Vitamina D3"], "pacienteUrl": "https://rscpeixoto.github.io/diario/paciente-teste/", "dica": "senhas da demonstração — Administrador: <b>admin123</b> · Ana Paula: <b>ana123</b> · Bruno Costa: <b>bruno123</b> · Dr João Luiz: <b>joao123</b>. Os funcionários podem liberar até 60 dias a mais; médico e administrador, sem limite."};
+var CFG = {"saveUrl": "https://diario-saves-default-rtdb.firebaseio.com", "teste": true, "versao": "C_v8", "prefixo": "dct-", "adminPub": "BDliI2qvPoIfrObeuNZMG844iSUov3BRYHWT0DCclfD5vK0c4atQR5K8H0LFYZ7-FIM1jI5VRPps8J_9MjZVG5U", "adminBlob": {"s": "HPs-MyQsIonqV_vLfkQE5g", "v": "kr45ZPB6vU9mRWD9", "i": 310000, "c": "90Vq4FnCD8dDi_MJf1re3L62Ydov-3Efv856eQPu7_pO14DVA4NinRFEoAZxmpeOBegb-yX7OOvyzYcH9HopUpgH1aklga6oR8Z2Y3JbPxAu5eNoHaftcSumeNpX5BIMHYai56nmFIG9ihARbdo6thuT61XtJnaDnGECpEZyZQAdGXEIpQyWt4SWq1HeivPJ4W_fckP70ovAcQ"}, "demoContas": [{"c": "{\"n\":\"Ana Paula\",\"f\":\"func\",\"l\":60,\"r\":180,\"k\":\"BMVvypAI5bC6hR7ecTyCRKSJEvzyvsTO7VxUKLxlGcRJQuL6X20AniGUFTXqvA1dO4cbLOKdPYJNXbggdhGCDnM\",\"i\":\"FMxa73xTkpwt\",\"e\":1797829136856}", "a": "C0zST41DzonDcV0W0ev-8RRY6Sfvn_JzajS2r-WtLVzwwI1fRdwsNRjA0wPJBUrDSO45y9HL7igsZ2Mkxy8Gug", "kb": {"s": "_atYxXBxXlpaR8WA5cgF3Q", "v": "UjqylVcILMZyC0uF", "i": 310000, "c": "V1FSuSmzjn3DoQhz4PzskQCOFPfJqL_r6g55JF9XZeLec8jEi-ja9sMmHYHdDiYbKXhyUVh98FnGuk78pCWQLEsl55Md5AfbtuNIk8iJKnv2a1vakV6uuoU03pzln9UsoEeQhUSPnWml1GjdOg3nyCCu6GNA1kGNSJLL6sNNU_HKRgyRygPFkhYS_HNOr4S1NKwVzCIQRmdYig"}}, {"c": "{\"n\":\"Bruno Costa\",\"f\":\"func\",\"l\":60,\"r\":180,\"k\":\"BInEpYWEWu7_EnhxxGi4QxckJegmRkNezf8EMmxnP8Y8ZlprRNxC_H2zUe51a_Mc9DBSOYai5I6lJLxTxm2QDfQ\",\"i\":\"JkPmM34JN5VP\",\"e\":1797829136898}", "a": "fmerkw00GmphKfJ_P83yHuQJUr7pzLzQnbuejYI9-6M0KfWiT5tBd4ViEsXiKvnTQBrULyLrJoFvK1Sxc-P-oA", "kb": {"s": "MIPe7EjVvDyLRX30-ScE4w", "v": "BQ2Wk6tMR15o4_rS", "i": 310000, "c": "uIHCvdnNaby8ZnLnepM8o2uCw2fGtlMAtZztaGLcXtbxbYQNgnBy1F3fhI6rnTJGFtqv9jhDNA-4jwEdr6IagYpxhQ3EB1f6PMR3mB8e-83-ygZOQI1Ks3M6QXLhdoxtACZZJb8PTveFPP-1JVSYRGa16vH7kH6Nw5JM7uKJb5-r6lWfd3w_p1SQxr-_4ICyZ2sKhCkSHoX9sQ"}}, {"c": "{\"n\":\"Dr João Luiz\",\"f\":\"med\",\"l\":null,\"r\":null,\"k\":\"BDZlnrHClWK_s4KcS5ivfKzEnF2gA9sJcnjArIxNaRry3aR3MKBEwY0Bz89eTcG9uaUHEr_kBHOAI_v5ag_bylY\",\"i\":\"P8X3f8-B7Wki\",\"e\":1797829136937}", "a": "FFwA3_1ss4-z2w6cM4NgDQTOJQsRvuTruaWa4U7yUsxNuE8NdG0FA7RPfqa8PNSh5dA7aW8qJTuiOAt-iHo9rA", "kb": {"s": "-qI4-MbCNZw3G3oughxl5Q", "v": "HUWXCEdvaGZf00Qs", "i": 310000, "c": "nKVhH2U6OpRP9t2fsF_FchvvW-OkjPJiu5jz7m8KCiHJBIgMIkAVS_b6wVXq7d89gWvfuJQ7-zBGtvngeObGSI2jTc1xJdNoJDKkEBM6Q_Qs9KWNE6FvZ4n-xP-8Ual3_qgNmKa4Zzyk5fdtonZoc4g6yPMGYPjhdeIpIHOtqPSMRQmJWHxOvaUVI0sA2PnqP8MFV9b0ypMGsA"}}], "medicos": ["Dr João Luiz"], "meds": ["Complexo B", "Tirzepatida", "Vitamina B12", "Vitamina D3"], "pacienteUrl": "https://rscpeixoto.github.io/diario/paciente-teste/", "dica": "senhas da demonstração — Administrador: <b>admin123</b> · Ana Paula: <b>ana123</b> · Bruno Costa: <b>bruno123</b> · Dr João Luiz: <b>joao123</b>. Os funcionários podem liberar até 60 dias a mais; médico e administrador, sem limite."};
 (function () {
   "use strict";
   var $ = function (i) { return document.getElementById(i); };
@@ -584,8 +603,8 @@ var CFG = {"teste": true, "versao": "C_v4", "prefixo": "dct-", "adminPub": "BDli
     var url = (ls("cfg") || {}).url; var f = ls("fila") || []; notaFila();
     if (!url || !f.length || enviando || !navigator.onLine) return Promise.resolve(0);
     enviando = true; var x = f[0];
-    return fetch(url, { method: "POST", body: JSON.stringify({ tipo: "envio", c: x.c, a: x.a, d: x.d, s: x.s }) }).then(function (r) { return r.json(); })
-      .then(function (j) { var g = ls("fila") || []; g.shift(); ls("fila", g); if (j && j.ok === false) { var e = ls("recusados") || []; e.push({ quando: Date.now(), erro: j.erro }); ls("recusados", e); } enviando = false; return envia().then(function (n) { return n + 1; }); })
+    return fetch(url, { method: "POST", body: JSON.stringify({ tipo: "envio", c: x.c, a: x.a, d: x.d, s: x.s, b: x.b, t: x.t }) }).then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.tentar) throw new Error(j.erro); var g = ls("fila") || []; g.shift(); ls("fila", g); if (j && j.ok === false) { var e = ls("recusados") || []; e.push({ quando: Date.now(), erro: j.erro }); ls("recusados", e); } enviando = false; return envia().then(function (n) { return n + 1; }); })
       .catch(function () { enviando = false; notaFila(); return 0; });
   }
   function notaFila() { var n = (ls("fila") || []).length, u = (ls("cfg") || {}).url; var t = !u ? "Planilha ainda não configurada: " + n + " registro(s) guardados neste computador para enviar depois." : n ? n + " registro(s) aguardando envio para a planilha." : "Tudo enviado para a planilha."; if ($("fila-nota")) $("fila-nota").textContent = t; }
@@ -743,12 +762,32 @@ var CFG = {"teste": true, "versao": "C_v4", "prefixo": "dct-", "adminPub": "BDli
 
   /* ---------- gerar e mostrar ---------- */
   var atual = null;
+  function codSave() { var A = "23456789ABCDEFGHJKMNPQRSTUVWXYZ", s = "", b = new Uint8Array(1); while (s.length < 12) { crypto.getRandomValues(b); if (b[0] < 248) s += A[b[0] % 31]; } return s; }
+  function tr(c) { return c.replace(/(.{4})(?=.)/g, "$1-"); }
+  function imprime(h) { $("imp").innerHTML = h; setTimeout(function () { window.print(); }, 50); }
+  function folhaCod(c) {
+    return "<div class='fl'><h1>Diário de Aplicações</h1><h2>Código do seu save</h2><div class='cx'>" + tr(c) + "</div><div class='tx'><p><b>Guarde esta folha em casa, em lugar seguro.</b> Este código abre a cópia dos seus registros. Quem tiver o código consegue ver os seus dados.</p>" +
+      "<p><b>Se você perder o código, ninguém consegue recuperar,</b> nem o consultório. Nós não ficamos com ele.</p><p><b>Primeira vez:</b> leia o QR code da outra folha e toque em “Criar meu código”. O código acima passa a valer.</p>" +
+      "<p><b>Trocou de celular, ou quer usar também no computador?</b> Abra o Diário de Aplicações, toque em “Já tenho um código” e digite o código acima. Tudo volta.</p>" +
+      "<p><b>Não perca todos os seus dados!</b> Quando terminar o seu período de acesso, a cópia no servidor fica guardada por mais 6 meses. Sem renovação, ela é apagada e não pode ser recuperada.</p></div></div>";
+  }
+  if (CFG.saveUrl) { $("aba-save").classList.remove("oculto"); document.querySelectorAll(".ck-save").forEach(function (x) { x.classList.remove("oculto"); }); }
+  var libAtual = null;
+  $("a-sv").addEventListener("submit", function (ev) {
+    ev.preventDefault(); var x = new Date(); x.setMonth(x.getMonth() + (+$("sv-meses").value)); var ate = x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"), l = codSave(), d = { v: 1, t: "lib", id: rid(), em: Date.now(), dt: DC.hoje(), ate: ate };
+    DC.emitir(conta, d, l).then(function (r) { fila(r.partes); libAtual = { c: "LIB-" + tr(l), ate: ate }; $("sv-cod").textContent = libAtual.c; $("sv-ate").textContent = "Vale até " + DC.br(ate) + ". Funciona em um save só. O paciente digita em Cadastros › Cópia no servidor › Tenho uma liberação."; $("sv-res").classList.remove("oculto");
+      msg("sv-msg", (ls("cfg") || {}).url ? "" : "Atenção: a planilha não está ligada neste computador. A liberação só passa a valer depois de enviada.", "err"); });
+  });
+  $("sv-imp").onclick = function () { imprime("<div class='fl'><h1>Diário de Aplicações</h1><h2>Código de liberação</h2><div class='cx' style='font-size:27pt'>" + libAtual.c + "</div><div class='tx'><p>Vale até <b>" + DC.br(libAtual.ate) + "</b> e funciona em um save só.</p><p>No diário, abra Cadastros, “Cópia no servidor”, toque em “Tenho uma liberação” e digite o código acima. Depois, guarde bem o código do seu save, que o próprio diário mostra.</p></div></div>"); };
+  $("sv-wpp").onclick = function () { copia("Olá! Este é o seu código de liberação da cópia no servidor do Diário de Aplicações: " + libAtual.c + "\nVale até " + DC.br(libAtual.ate) + ". No diário, abra Cadastros › Cópia no servidor › Tenho uma liberação e digite o código.", "sv-msg"); };
   function gera(d, titulo) {
-    return Promise.all([DC.emitir(conta, d), DC.bloco(d.p, d.dt)]).then(function (r) {
-      var res = r[0]; res.partes.b = r[1]; atual = { d: d, codigo: res.codigo, url: CFG.pacienteUrl + "#" + res.codigo, titulo: titulo };
+    var cx = $(d.t === "pr" ? "pr-save" : "at-save"), lib = CFG.saveUrl && d.t !== "del" ? codSave() : "", novo = lib && cx.checked ? codSave() : ""; cx.checked = false;
+    return Promise.all([DC.emitir(conta, d, lib, novo), DC.bloco(d.p, d.dt)]).then(function (r) {
+      var res = r[0]; res.partes.b = r[1]; atual = { d: d, codigo: res.codigo, url: CFG.pacienteUrl + "#" + res.codigo, titulo: titulo, novo: novo };
       fila(res.partes);
-      var h = ls("hist") || [], lim = Date.now() - 30 * 864e5; h = h.filter(function (x) { return x.quando > lim; }); h.unshift({ quando: Date.now(), d: d, codigo: res.codigo, quem: conta.cred.n }); ls("hist", h.slice(0, 300));
-      mostra();
+      var semCod = novo ? DC.semCodigo(res.codigo) : Promise.resolve(res.codigo);
+      return semCod.then(function (cg) { var h = ls("hist") || [], lim = Date.now() - 30 * 864e5; h = h.filter(function (x) { return x.quando > lim; }); h.unshift({ quando: Date.now(), d: d, codigo: cg, quem: conta.cred.n }); ls("hist", h.slice(0, 300));
+      mostra(); });
     }).catch(function (e) { alert("Não foi possível gerar o código: " + (e && e.message || e)); });
   }
   function resumo(d) {
@@ -767,17 +806,18 @@ var CFG = {"teste": true, "versao": "C_v4", "prefixo": "dct-", "adminPub": "BDli
   function mostra() {
     var d = atual.d; document.querySelectorAll(".aba").forEach(function (s) { s.classList.add("oculto"); });
     $("res").classList.remove("oculto"); $("res-tit").textContent = atual.titulo + ": QR code pronto";
-    $("res-qr").innerHTML = DCQR.svg(atual.url, 420); $("res-resumo").innerHTML = resumo(d); $("res-cod").textContent = atual.url; msg("res-msg", "");
-    $("r-comp").classList.toggle("oculto", !(navigator.canShare && navigator.share)); window.scrollTo(0, 0);
+    $("res-qr").innerHTML = DCQR.svg(atual.url, 420); $("res-resumo").innerHTML = resumo(d); $("res-cod").textContent = atual.url; msg("res-msg", atual.novo && !(ls("cfg") || {}).url ? "Atenção: a planilha não está ligada neste computador. Depois do mês livre, a cópia no servidor só começa quando a liberação for enviada por ela." : "", "err");
+    $("r-comp").classList.toggle("oculto", !(navigator.canShare && navigator.share)); $("r-cod").classList.toggle("oculto", !atual.novo); $("r-imp").classList.toggle("oculto", !!atual.novo); window.scrollTo(0, 0);
   }
   $("r-volta").onclick = function () { limpaAt(); aba("at"); };
-  $("r-imp").onclick = function () {
+  function folhaQR() {
     var d = atual.d;
-    $("imp").innerHTML = "<h1>Diário de Aplicações</h1><p><b>" + esc(d.p.n) + "</b></p>" + DCQR.svg(atual.url, 340) +
+    return "<div class='fl'>" + "<h1>Diário de Aplicações</h1><p><b>" + esc(d.p.n) + "</b></p>" + DCQR.svg(atual.url, 340) +
       (d.t === "del" ? "<p>Este QR apaga do seu diário o atendimento de " + DC.br(d.dt) + ".</p>" : "<p style='font-size:20px'><b>Pode registrar até " + DC.br(d.ate) + "</b></p><p>Retorno: " + DC.br(d.ret) + "</p>") +
-      "<p>No celular, abra o Diário de Aplicações e toque em <b>Consultório › Ler QR code</b>.</p>";
-    setTimeout(function () { window.print(); }, 50);
-  };
+      "<p>No celular, abra o Diário de Aplicações e toque em <b>Consultório › Ler QR code</b>.</p></div>";
+  }
+  $("r-imp").onclick = function () { imprime(folhaQR()); };
+  $("r-cod").onclick = function () { imprime(folhaQR() + folhaCod(atual.novo)); };
   function textoWpp() {
     var d = atual.d, n = d.p.n.split(" ")[0];
     if (d.t === "del") return "Olá, " + n + "! Para corrigir o seu Diário de Aplicações, no diário toque em Consultório › Colar código e cole o código abaixo:\n" + atual.url;

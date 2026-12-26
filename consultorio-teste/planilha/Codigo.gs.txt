@@ -7,6 +7,8 @@
  * Como instalar: veja o arquivo LEIA-ME.txt.
  */
 var ADMIN_PUB = "BDliI2qvPoIfrObeuNZMG844iSUov3BRYHWT0DCclfD5vK0c4atQR5K8H0LFYZ7-FIM1jI5VRPps8J_9MjZVG5U";   // chave pública do administrador (vem pronta)
+var SAVE_URL = "";      // banco dos saves (Firebase, na mesma conta do Google)
+var GUARDA_DIAS = 184;             // dias que um save vencido fica guardado antes de ser apagado (6 meses)
 var LIMITE_PADRAO = 60;            // dias a mais acima disto aparecem como "acima do padrão"
 
 var ABAS = {
@@ -35,6 +37,7 @@ function doPost(e) {
     if (!NOBLE_P256.verify(o.s, o.d, cred.k)) return json_({ ok: false, erro: "assinatura inválida" });
     if (revogado_(cred.i)) return json_({ ok: false, erro: "acesso revogado" });
     var d = JSON.parse(o.d);
+    if (o.t) libera_(o.t, d, cred);
     if (jaTem_(d.id)) return json_({ ok: true, repetido: true });
     var quando = new Date(), papel = cred.f === "adm" ? "Administrador" : cred.f === "med" ? "Médico" : "Funcionário";
     if (d.t === "lista") {
@@ -42,6 +45,8 @@ function doPost(e) {
     } else if (d.t === "revogar") {
       if (cred.f !== "adm") return json_({ ok: false, erro: "só o administrador revoga" });
       aba_("revog").appendRow([d.alvo, d.nome, quando]);
+    } else if (d.t === "lib") {
+      aba_("prazos").appendRow([quando, "Liberação de save", cred.n, papel, "", "", data_(d.dt), "", "", data_(d.ate), Math.round((dia_(d.ate) - dia_(d.dt)) / 864e5), "", d.id]);
     } else if (d.t === "at" || d.t === "pr" || d.t === "del") {
       var tipo = d.t === "at" ? "Atendimento" : d.t === "pr" ? "Prorrogação" : "Exclusão de atendimento";
       var liberados = d.ate ? Math.round((dia_(d.ate) - dia_(d.dt)) / 864e5) : "";
@@ -50,8 +55,39 @@ function doPost(e) {
       if (d.t === "at") (d.ap || []).forEach(function (a) { aba_("atend").appendRow([quando, data_(d.dt), cred.n, papel, d.med || "", a.n, a.dose || "", a.via || "", "ativo", o.b || "", d.id]); });
     } else return json_({ ok: false, erro: "tipo desconhecido" });
     return json_({ ok: true });
-  } catch (err) { return json_({ ok: false, erro: String(err) }); }
+  } catch (err) { return json_({ ok: false, erro: String(err), tentar: /servidor dos saves/.test(String(err)) }); }
   finally { trava.releaseLock(); }
+}
+
+/* ---------- saves no servidor ----------
+   A liberação (12 letras e números) autoriza criar ou renovar um save. Ela não é anotada na planilha:
+   assim, nem quem tem a planilha consegue ligar um nome a um save. */
+function libera_(cod, d, cred) {
+  if (!/^https/.test(SAVE_URL)) return;
+  if (!/^[2-9A-HJKMNP-Z]{12}$/.test(cod) || ["at", "pr", "lib"].indexOf(d.t) < 0) throw new Error("liberação inválida");
+  var ate = dia_(d.ate) + 15 * 36e5;                                   // fim do dia (horário de Brasília)
+  if (cred.f !== "adm") ate = Math.min(ate, Date.now() + 400 * 864e5);
+  save_("patch", "a/" + cod, { ate: ate });
+}
+function save_(metodo, caminho, corpo, busca) {
+  var r = UrlFetchApp.fetch(SAVE_URL + "/" + caminho + ".json" + (busca || ""), { method: metodo, contentType: "application/json", payload: corpo === undefined ? undefined : JSON.stringify(corpo), headers: { Authorization: "Bearer " + ScriptApp.getOAuthToken() }, muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) throw new Error("servidor dos saves: " + r.getResponseCode());
+  return JSON.parse(r.getContentText());
+}
+/* Roda sozinha todo dia: apaga de vez os saves vencidos há mais de 6 meses. */
+function limparSaves() {
+  if (!/^https/.test(SAVE_URL)) return 0;
+  var lim = Date.now() - GUARDA_DIAS * 864e5, n = 0;
+  ["l", "a"].forEach(function (k) {
+    var v = save_("get", k, undefined, "?orderBy=" + encodeURIComponent('"ate"') + "&endAt=" + lim + "&limitToFirst=400") || {}, c = {};
+    Object.keys(v).forEach(function (i) { if (!(v[i] && v[i].ate > 0 && v[i].ate <= lim)) return; c[k + "/" + i] = null; if (k === "l") { c["s/" + i] = null; n++; } });
+    if (Object.keys(c).length) save_("patch", "", c);
+  });
+  return n;
+}
+function ligarLimpeza() {
+  ScriptApp.getProjectTriggers().forEach(function (g) { if (g.getHandlerFunction() === "limparSaves") ScriptApp.deleteTrigger(g); });
+  ScriptApp.newTrigger("limparSaves").timeBased().everyDays(1).atHour(4).create();
 }
 
 /* Rode esta função uma vez (menu Executar) para criar as abas, as contas e os gráficos. */
@@ -76,7 +112,7 @@ function configurar() {
   graf(Charts.ChartType.COLUMN, ["J2:K30"], "Aplicações por pessoa", 18, 8);
   graf(Charts.ChartType.LINE, ["M2:R40"], "Atendimentos por mês (comparação entre pessoas)", 35, 1);
   var p = ss.getSheetByName("Página1") || ss.getSheetByName("Sheet1"); if (p && ss.getSheets().length > 1) ss.deleteSheet(p);
-  SpreadsheetApp.flush();
+  SpreadsheetApp.flush(); if (/^https/.test(SAVE_URL)) ligarLimpeza();
 }
 
 function aba_(k) { var ss = SpreadsheetApp.getActiveSpreadsheet(), n = NOMES[k], sh = ss.getSheetByName(n); if (!sh) { sh = ss.insertSheet(n); if (ABAS[k]) sh.appendRow(ABAS[k]); } return sh; }
