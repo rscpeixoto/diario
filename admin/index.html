@@ -72,7 +72,7 @@ window.FolhaAtiva = function (o) {
 <script>
 (function () {
   "use strict";
-  var SV = "https://diario-saves-default-rtdb.firebaseio.com", SITE = "https://rscpeixoto.github.io/diario/", CLIN = SITE + "consultorio-teste/", DONO = "diariodeaplicacoes@gmail.com", VERSAO = "A_v3";
+  var SV = "https://diario-saves-default-rtdb.firebaseio.com", SITE = "https://rscpeixoto.github.io/diario/", CLIN = SITE + "consultorio-teste/", DONO = "diariodeaplicacoes@gmail.com", VERSAO = "A_v4";
   var DIA = 864e5, GUARDA = 184 * DIA, ALFA = "23456789ABCDEFGHJKMNPQRSTUVWXYZ", TS = { ".sv": "timestamp" };
   var $ = function (i) { return document.getElementById(i); }, eu = null, pode = {}, D = null, aba = "resumo", F = { q: "", st: "", c: "", o: "o" }, quantos = 40;
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === "button") e.type = "button"; return e; }
@@ -93,8 +93,8 @@ window.FolhaAtiva = function (o) {
   function grava(c) { return rq("PATCH", "", c); }
   function le(p, ok) { return ok ? rq("GET", p).then(function (x) { return x || {}; }) : Promise.resolve({}); }
   function carrega() {
-    return Promise.all([le("l", pode.v), le("p", pode.v), le("a", pode.v || pode.q), le("k", pode.v || pode.q || pode.c), le("ap", pode.dono), le("ci", pode.c), le("adm", pode.dono), le("pd", pode.q)]).then(function (r) {
-      D = { l: r[0], p: r[1], a: r[2], k: r[3], ap: r[4], ci: r[5], adm: r[6], pd: r[7], t: {} };
+    return Promise.all([le("l", pode.v), le("p", pode.v), le("a", pode.v || pode.q), le("k", pode.v || pode.q || pode.c), le("ap", pode.dono), le("ci", pode.c), le("adm", pode.dono), le("pd", pode.q), le("rn", pode.v || pode.q), le("vi/" + encodeURIComponent(chEmail(eu.email)), pode.v || pode.q)]).then(function (r) {
+      D = { l: r[0], p: r[1], a: r[2], k: r[3], ap: r[4], ci: r[5], adm: r[6], pd: r[7], rn: r[8], vi: typeof r[9] === "number" ? r[9] : 0, t: {} };
       /* saves de antes da v77 ainda não têm as datas anotadas: busca a última mudança um a um */
       var f = Object.keys(D.l).filter(function (i) { return !D.l[i].b && !(D.p[i] && D.p[i].m); }), n = 0;
       function um() { var i = f[n++]; if (!i) return Promise.resolve(); return rq("GET", "s/" + i + "/t").then(function (t) { if (t) D.t[i] = t; }, function () {}).then(um); }
@@ -103,7 +103,7 @@ window.FolhaAtiva = function (o) {
   }
   /* apaga de vez o que já passou do prazo: excluídos há 30 dias e vencidos há mais de 6 meses */
   function limpa() {
-    if (pode.q) { var lp = {}; Object.keys(D.pd).forEach(function (i) { if (D.pd[i].em < Date.now() - 60 * DIA) { lp["pd/" + i] = null; delete D.pd[i]; } }); if (Object.keys(lp).length) grava(lp).catch(function () {}); }
+    if (pode.q) { var lp = {}; Object.keys(D.pd).forEach(function (i) { if (D.pd[i].em < Date.now() - 60 * DIA) { lp["pd/" + i] = null; delete D.pd[i]; } }); Object.keys(D.rn).forEach(function (c) { Object.keys(D.rn[c]).forEach(function (i) { if (D.rn[c][i].em < Date.now() - 180 * DIA) { lp["rn/" + c + "/" + i] = null; delete D.rn[c][i]; } }); }); if (Object.keys(lp).length) grava(lp).catch(function () {}); }
     if (!pode.x || !pode.v) return; var ag = Date.now(), c = {}, n = 0;
     Object.keys(D.l).forEach(function (i) { var o = D.l[i]; if (o.x) { if (o.b < ag - 400 * DIA) c["l/" + i] = null; return; } if (o.b ? o.b <= ag : o.ate + GUARDA <= ag) { some(c, i); n++; } });
     if (!Object.keys(c).length) return; return grava(c).then(function () { Object.keys(c).forEach(function (k) { var x = k.split("/"); if (D[x[0]]) { if (c[k]) D[x[0]][x[1]] = c[k]; else delete D[x[0]][x[1]]; } }); if (n) diz(n + (n === 1 ? " perfil vencido foi apagado." : " perfis vencidos foram apagados."), "o"); }, function () {});
@@ -148,6 +148,14 @@ window.FolhaAtiva = function (o) {
   }
   var alvo = ""; function lePedido() { var m = (location.hash || "").match(/^#PD-([0-9A-Z]{20})$/); try { if (m) sessionStorage.setItem("adm-pd", m[1]); alvo = sessionStorage.getItem("adm-pd") || ""; } catch (e) { alvo = m ? m[1] : ""; } if (m) history.replaceState(null, "", location.pathname); if (alvo) aba = "pedidos"; }
   lePedido(); addEventListener("hashchange", function () { lePedido(); if (alvo && D) { carrega().then(pinta); } });
+  /* o que os consultórios fizeram: códigos dados e pedidos de renovação, do mais novo ao mais antigo */
+  function avisos() {
+    var l = []; Object.keys(D.a).forEach(function (i) { var o = D.a[i]; if (o.c && o.c !== "adm" && o.p) l.push({ t: "cod", i: i, c: o.c, p: o.p, q: o.em || 0, o: o }); });
+    Object.keys(D.rn).forEach(function (c) { Object.keys(D.rn[c]).forEach(function (i) { var o = D.rn[c][i]; l.push({ t: "ren", i: i, c: c, p: o.r && o.r.p, q: Math.max(o.em, o.r ? o.r.q : 0), o: o }); }); }); return l.sort(function (a, b) { return b.q - a.q; });
+  }
+  function novos() { return D && (pode.v || pode.q) ? avisos().filter(function (x) { return x.q > D.vi; }).length : 0; }
+  function quem(x) { return x.p === "resp" ? "Responsável" + (D.k[x.c] && D.k[x.c].d ? " (" + D.k[x.c].d + ")" : "") : "Alguém da equipe"; }
+  function esperaC(c) { return Object.keys(D.rn[c] || {}).filter(function (i) { return !D.rn[c][i].r; }).length; }
   function espera() { return Object.keys(D.pd).filter(function (i) { return !D.pd[i].t; }).sort(function (a, b) { return a === alvo ? -1 : b === alvo ? 1 : D.pd[b].em - D.pd[a].em; }); }
   function meses(p) { var s = el("select"); s.setAttribute("aria-label", "Prazo"); [[1, "1 mês"], [3, "3 meses"], [6, "6 meses"], [12, "12 meses"], [24, "2 anos"], [60, "5 anos"]].forEach(function (x) { var o = el("option", "", x[1]); o.value = x[0]; s.appendChild(o); }); s.value = p; return s; }
   function fimDe(m) { var d = new Date(); d.setMonth(d.getMonth() + +m); d.setHours(23, 59, 0, 0); return d.getTime(); }
@@ -186,6 +194,23 @@ window.FolhaAtiva = function (o) {
       }); add(T, L);
       if (alvo && ks.indexOf(alvo) < 0) diz(D.pd[alvo] ? "Este pedido já foi aprovado." : "Este pedido ainda não chegou ao servidor, ou já foi recusado. Se a pessoa estava sem internet, ele aparece quando ela abrir o diário.", D.pd[alvo] ? "o" : "e");
     },
+    avisos: function (T) {
+      var l = avisos(), c = card("Avisos dos consultórios", "Cada código que um consultório dá a um paciente e cada pedido de renovação aparecem aqui. O nome do paciente fica só com o consultório."), cs = {}, L = el("div", "lst dois"), visto = D.vi, m = el("div", "ln"); l.forEach(function (x) { cs[x.c] = 1; });
+      var s = sel([["", "Todos os consultórios"]].concat(Object.keys(cs).map(function (k) { return [k, nomeC(k)]; })), ""), tp = sel([["", "Tudo"], ["cod", "Códigos dados"], ["ren", "Pedidos de renovação"]], ""), f = el("div", "fil"), qt = 40; f.style.gridTemplateColumns = "1fr"; s.setAttribute("aria-label", "Consultório"); tp.setAttribute("aria-label", "Tipo"); add(f, s, tp); add(T, c, f, L, m);
+      function lista() {
+        var v = l.filter(function (x) { return (!s.value || x.c === s.value) && (!tp.value || x.t === tp.value); }); L.textContent = m.textContent = ""; if (!v.length) add(L, el("p", "sub", l.length ? "Nada com este filtro." : "Nenhum aviso ainda."));
+        v.slice(0, qt).forEach(function (x) {
+          var a = el("article", "it"), tt = el("div", "tp"), b = el("div", "ln"); add(tt, el("div", "nm", nomeC(x.c)), x.q > visto ? selo("s-av", "Novo") : null); add(a, tt);
+          if (x.t === "cod") {
+            var pf = x.o.u && D.l[x.o.u] && !D.l[x.o.u].x ? x.o.u : ""; add(a, el("p", "sub", "Deu um código a um paciente."), linhas([["Quando", dth(x.o.em)], ["Quem deu", quem(x)], ["Vale até", dt(x.o.ate)], ["Situação", x.o.u ? "Usado" + (pf ? " no perfil " + numero(pf) : "") : x.o.ate < Date.now() ? "Venceu sem uso" : "Ainda não usado"]]));
+            if (pf && pode.v) add(b, bt("Ver perfil", function () { F = { q: numero(pf), st: "", c: "", o: "o" }; vai("perfis"); })); if (!x.o.u && pode.q && x.o.ate > Date.now()) add(b, bt("Cancelar código", function (y) { faz(y, rq("PUT", "a/" + x.i, null), "Código cancelado: ele não cria mais cópia no servidor."); }, "per"));
+          } else { var r = x.o.r; add(a, el("p", "sub", "Um paciente pediu renovação. O pedido foi para o consultório."), linhas([["Pedido em", dth(x.o.em)], ["Situação", !r ? "Esperando o consultório" : r.s === 1 ? "Renovado" + (r.ate ? " até " + dt(r.ate) : "") : "Não renovado"]].concat(r ? [["Respondido em", dth(r.q)], ["Quem respondeu", quem(x)]] : []))); }
+          if (b.firstChild) add(a, b); add(L, a);
+        });
+        if (v.length > qt) add(m, bt("Mostrar mais", function () { qt += 40; lista(); }));
+      }
+      s.onchange = tp.onchange = lista; lista(); if (l.length && l[0].q > D.vi) { D.vi = l[0].q; rq("PUT", "vi/" + encodeURIComponent(chEmail(eu.email)), D.vi).catch(function () {}); }
+    },
     acessos: function (T) {
       var c = card("Dar acesso ao diário", "Gera um QR code para qualquer pessoa, sem consultório. Ela aponta a câmera e o diário fica liberado. Cada QR serve para uma pessoa só."), i = el("input"), m = meses(6); i.maxLength = 60; i.placeholder = "ex.: amigo da academia"; add(c, campo("Para quem? (opcional, só para você lembrar)", i), campo("Válido por", m));
       var l = el("div", "ln"); add(l, bt("Gerar QR code", function (b) { var t = sorteia(12, ALFA), ate = fimDe(m.value), o = { ate: ate, c: "adm", em: Date.now() }, n = i.value.trim(); if (n) o.n = n; faz(b, rq("PUT", "a/" + t, o), "Acesso criado.").then(function () { if (D.a[t]) mostraLib(t); }); }, "pri")); add(c, l); add(T, c);
@@ -198,7 +223,7 @@ window.FolhaAtiva = function (o) {
       var P = pode.v ? perfis() : [], L = el("div", "lst dois"), ks = Object.keys(D.k).sort(function (a, b) { return D.k[a].n.localeCompare(D.k[b].n, "pt-BR"); });
       ks.forEach(function (id) {
         var k = D.k[id], x = el("article", "it"), t = el("div", "tp"), b = el("div", "ln"), cv = Object.keys(D.ci).filter(function (y) { var o = D.ci[y]; return o.c === id && !o.u && o.ate > Date.now(); })[0]; add(t, el("div", "nm", k.n), k.off ? selo("s-av", "Pausado") : k.ch ? selo("s-ok", "Ativo") : selo("s-n", "Aguardando convite")); add(x, t);
-        var y = [["Responsável", k.d || "—"], ["Criado em", dt(k.em)]]; if (pode.v) y.push(["Perfis", String(P.filter(function (p) { return p.c === id; }).length)]); y.push(["Liberações em 30 dias", String(Object.keys(D.a).filter(function (z) { return D.a[z].c === id && D.a[z].em > Date.now() - 30 * DIA; }).length)]); if (!pode.v && !pode.q) y.pop(); add(x, linhas(y));
+        var y = [["Responsável", k.d || "—"], ["Criado em", dt(k.em)]]; if (pode.v) y.push(["Perfis", String(P.filter(function (p) { return p.c === id; }).length)]); y.push(["Liberações em 30 dias", String(Object.keys(D.a).filter(function (z) { return D.a[z].c === id && D.a[z].em > Date.now() - 30 * DIA; }).length)]); if (!pode.v && !pode.q) y.pop(); else y.push(["Renovações esperando", String(esperaC(id))]); add(x, linhas(y));
         if (cv) add(b, bt("Ver convite", function () { mostraConv(cv); }, "pri")); else add(b, bt(k.ch ? "Trocar responsável ou chave" : "Gerar convite", function (z) { function vai2(q, j) { var o = {}, tk = conv(o, id); faz(q, grava(o), "Convite criado.", j).then(function () { if (D.ci[tk]) mostraConv(tk); }); } if (!k.ch) return vai2(z); janela("Trocar a chave de " + k.n + "?", [el("p", "", "Use se o responsável perdeu a senha e o arquivo da chave, ou se mudou a pessoa."), el("p", "sub", "Quando o novo convite for usado, a chave antiga deixa de valer e a equipe toda precisa de convites novos. Os pacientes não perdem nada.")], [["Gerar convite novo", "pri", vai2]]); }));
         add(b, bt(k.off ? "Reativar" : "Pausar", function (z) { faz(z, rq("PATCH", "k/" + id, { off: k.off ? null : true }), k.off ? "Consultório reativado." : "Consultório pausado: não libera novos acessos nem prazos. Os pacientes atuais continuam."); })); 
         add(b, bt("Renomear", function () { var a = el("input"), d = el("input"); a.maxLength = d.maxLength = 80; a.value = k.n; d.value = k.d || ""; janela("Renomear", [campo("Nome do consultório", a), campo("Médico responsável", d)], [["Salvar", "pri", function (z, j) { if (a.value.trim()) faz(z, rq("PATCH", "k/" + id, { n: a.value.trim(), d: d.value.trim() || null }), "Nome salvo.", j); }]]); })); add(x, b); add(L, x);
@@ -225,13 +250,16 @@ window.FolhaAtiva = function (o) {
   function mostraLib(t) { var o = D.a[t], c = "LIB-" + tr(t), u = SITE + "#" + c; mostraQR("Acesso pronto" + (o.n ? ": " + o.n : ""), u, c, ["Vale até " + dt(o.ate) + ". Serve para uma pessoa só.", "Quem já usa o diário pode digitar o código em Consultório › Digitar ou colar um código."], "Olá! Este é o seu acesso ao Diário de Aplicações, válido até " + dt(o.ate) + ".\nAbra o link para ativar:\n" + u + "\n\nNo iPhone, ou se você já usa o diário pelo ícone, abra pelo ícone, toque em “Ativar agora” (ou em “Consultório”) e digite: " + c, ["Aponte a câmera do celular para o QR code e toque em “Usar neste aparelho”.", "Válido até " + dt(o.ate) + ". Serve para uma pessoa só."], function () { return FolhaAtiva({ site: SITE, url: u, cod: c, nome: "", de: "", ate: dt(o.ate) }); }); }
   function mostraConv(t) { var o = D.ci[t], k = D.k[o.c], u = CLIN + "#CI-" + t; mostraQR("Convite: " + k.n, u, "", ["Envie só para " + (k.d || "o responsável") + ". Quem abrir primeiro cria a senha do consultório.", "Vale até " + dt(o.ate) + " e funciona uma vez. O ideal é abrir no computador do consultório, pelo Chrome."], "Olá! Este é o convite para ativar “" + k.n + "” no Diário de Aplicações. Abra no computador do consultório, pelo Chrome, e crie a sua senha:\n" + u + "\n\nO convite funciona uma vez e vale até " + dt(o.ate) + ". Não repasse.", ["Convite para ativar: " + k.n, "Vale até " + dt(o.ate) + " e funciona uma vez."]); }
   /* ---------- navegação e entrada ---------- */
-  function abas() { return [["resumo", "Resumo", pode.v], ["perfis", "Perfis", pode.v], ["pedidos", "Pedidos" + (D && pode.q && espera().length ? " (" + espera().length + ")" : ""), pode.q], ["acessos", "Dar acesso", pode.q], ["consultorios", "Consultórios", pode.c], ["ajudantes", "Ajudantes", pode.dono]].filter(function (x) { return x[2]; }); }
+  function abas() { return [["resumo", "Resumo", pode.v], ["perfis", "Perfis", pode.v], ["pedidos", "Pedidos" + (D && pode.q && espera().length ? " (" + espera().length + ")" : ""), pode.q], ["avisos", "Avisos" + (novos() ? " (" + novos() + ")" : ""), pode.v || pode.q], ["acessos", "Dar acesso", pode.q], ["consultorios", "Consultórios", pode.c], ["ajudantes", "Ajudantes", pode.dono]].filter(function (x) { return x[2]; }); }
   function vai(a) { if (a !== "pedidos") { alvo = ""; try { sessionStorage.removeItem("adm-pd"); } catch (e) {} } aba = a; quantos = 40; diz(""); pinta(); scrollTo(0, 0); }
   function pinta() {
     var N = $("nav"), T = $("tela"), A = abas(); if (!A.some(function (x) { return x[0] === aba; })) aba = A[0][0]; N.textContent = "";
     A.forEach(function (x) { var b = bt(x[1], function () { vai(x[0]); }); b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(x[0] === aba)); add(N, b); if (x[0] === aba) setTimeout(function () { b.scrollIntoView({ block: "nearest", inline: "center" }); }, 0); });
     add(N, bt("Atualizar", function (b) { b.disabled = true; carrega().then(function () { pinta(); diz("Lista atualizada às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + ".", "o"); }, function (e) { b.disabled = false; diz(e.message, "e"); }); })); T.textContent = ""; TELAS[aba](T); if (aba === "resumo" && pode.q && espera().length) { var av = el("div", "card"); add(av, el("h2", "", espera().length === 1 ? "1 pedido de código esperando" : espera().length + " pedidos de código esperando"), add(el("div", "ln"), bt("Ver pedidos", function () { vai("pedidos"); }, "pri"))); T.insertBefore(av, T.firstChild); }
+    if (aba === "resumo" && novos()) { var nv = el("div", "card"), nn = novos(); add(nv, el("h2", "", nn === 1 ? "1 aviso novo dos consultórios" : nn + " avisos novos dos consultórios"), add(el("div", "ln"), bt("Ver avisos", function () { vai("avisos"); }, "pri"))); T.insertBefore(nv, T.firstChild); }
   }
+  /* com a página aberta, os números se atualizam sozinhos; não mexe em quem está digitando */
+  setInterval(function () { if (!D || document.visibilityState !== "visible" || document.querySelector(".jn")) return; var a = document.activeElement; if (a && /INPUT|SELECT|TEXTAREA/.test(a.tagName)) return; if (aba === "resumo" || aba === "avisos") { var y = scrollY; carrega().then(function () { pinta(); scrollTo(0, y); }, function () {}); } }, 12e4);
   function entrada(x, k) { $("app").hidden = true; $("entrada").hidden = false; $("ent-m").textContent = x || ""; $("ent-m").className = "msg " + (k || ""); $("entrar").disabled = false; }
   if (!window.AdmAuth) { $("ent-m").textContent = "Não consegui carregar o login. Confira a internet e abra a página de novo."; return; }
   $("entrar").onclick = function () { $("entrar").disabled = true; $("ent-m").textContent = "Abrindo o Google…"; AdmAuth.entrar().catch(falhou); };

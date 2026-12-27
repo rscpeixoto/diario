@@ -1144,7 +1144,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
       </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão O_v78</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão O_v79</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
@@ -6255,6 +6255,32 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
     confereLimite: confereLimite, emitir: emitir, ler: ler, extrai: extrai };
 })();
 </script>
+<script>/* pedidos entre o paciente e o consultório: só quem tem uma das chaves abre; o servidor e o administrador não leem */
+(function () {
+  "use strict";
+  var S = window.crypto && crypto.subtle, te = new TextEncoder(), td = new TextDecoder(), EC = { name: "ECDH", namedCurve: "P-256" };
+  function b(x) { return DC.b64u(x instanceof Uint8Array ? x : new Uint8Array(x)); }
+  function chave(raw) { return S.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]); }
+  function junta(priv, pub) { return S.importKey("raw", DC.unb64u(pub), EC, false, []).then(function (p) { return S.deriveBits({ name: "ECDH", public: p }, priv, 256); }).then(function (z) { return S.digest("SHA-256", z); }).then(chave); }
+  function fecha(k, bytes) { var iv = crypto.getRandomValues(new Uint8Array(12)); return S.encrypt({ name: "AES-GCM", iv: iv }, k, bytes).then(function (c) { return b(iv) + "." + b(c); }); }
+  function abre(k, t) { var x = String(t).split("."); return S.decrypt({ name: "AES-GCM", iv: DC.unb64u(x[0]) }, k, DC.unb64u(x[1])); }
+  window.DCL = {
+    nova: function () { return b(crypto.getRandomValues(new Uint8Array(32))); },
+    lacra: function (o, pubs) {
+      var raw = crypto.getRandomValues(new Uint8Array(32));
+      return S.generateKey(EC, true, ["deriveBits"]).then(function (par) {
+        return Promise.all([S.exportKey("raw", par.publicKey), chave(raw).then(function (k) { return fecha(k, te.encode(JSON.stringify(o))); }), Promise.all(pubs.map(function (p) { return junta(par.privateKey, p).then(function (k) { return fecha(k, raw); }).then(function (c) { return [p.slice(1, 13), c]; }); }))]);
+      }).then(function (r) { return JSON.stringify([b(r[0]), r[1], r[2]]); });
+    },
+    deslacra: function (t, pkcs8, pub) {
+      var x = JSON.parse(t), m = x[2].filter(function (y) { return y[0] === pub.slice(1, 13); })[0]; if (!m) return Promise.reject(new Error("outra chave"));
+      return S.importKey("pkcs8", pkcs8, EC, false, ["deriveBits"]).then(function (p) { return junta(p, x[0]); }).then(function (k) { return abre(k, m[1]); }).then(chave).then(function (k) { return abre(k, x[1]); }).then(function (r) { return JSON.parse(td.decode(r)); });
+    },
+    tranca: function (o, k) { return chave(DC.unb64u(k)).then(function (c) { return fecha(c, te.encode(JSON.stringify(o))); }); },
+    destranca: function (t, k) { return chave(DC.unb64u(k)).then(function (c) { return abre(c, t); }).then(function (r) { return JSON.parse(td.decode(r)); }); }
+  };
+})();
+</script>
 <script>/* QR code: desenhar (consultório) e ler pela câmera ou por imagem (paciente). */
 (function () {
   "use strict";
@@ -6371,14 +6397,14 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
   function recalcula() {
     return Promise.all([todos(), maxDia()]).then(function (r) {
       var docs = r[0]; estado.hojeEf = r[1];
-      var ac = docs.filter(function (x) { return x._id === "acesso"; })[0] || null; estado.acesso = ac;
+      var ac = docs.filter(function (x) { return x._id === "acesso"; })[0] || null; estado.acesso = ac; estado.cli = null;
       estado.blocos = docs.filter(function (x) { return x._id.indexOf("b-") === 0; }).sort(function (a, b) { return a.dt < b.dt ? 1 : -1; });
       if (!ac || !ac.entradas || !ac.entradas.length) { estado.ate = null; return; }
       /* confere de novo cada código guardado: um backup alterado à mão não libera nada */
-      return Promise.all(ac.entradas.map(function (e) { return DC.ler(e.cod, ADMIN).then(function (x) { return revogado(x.cred, x.d) ? null : x.d; }, function () { return null; }); })).then(function (ds) {
+      return Promise.all(ac.entradas.map(function (e) { return DC.ler(e.cod, ADMIN).then(function (x) { if (revogado(x.cred, x.d)) return null; x.d._c = x.cred.c; x.d._k = x.cred.k; x.d._i = x.cred.i; return x.d; }, function () { return null; }); })).then(function (ds) {
         /* vale o atendimento (ou prorrogação) mais recente; corrigir um atendimento antigo não mexe no prazo atual */
         var v = ds.filter(function (d) { return d && d.t !== "del"; }).sort(function (a, b) { return a.dt < b.dt ? -1 : a.dt > b.dt ? 1 : a.em - b.em; }), ult = v[v.length - 1];
-        estado.ate = ult ? ult.ate : null; if (ult) return maxDia(diaDe(ult.em)).then(function (m) { estado.hojeEf = m; });
+        estado.ate = ult ? ult.ate : null; if (ult && ult._c) estado.cli = { c: ult._c, k: ult._k, i: ult._i }; if (ult) return maxDia(diaDe(ult.em)).then(function (m) { estado.hojeEf = m; });
       });
     }).then(acesso).then(function () {
       estado.liberado = !!estado.ate; estado.vencido = !estado.ate || estado.hojeEf > estado.ate;
@@ -6394,7 +6420,7 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
     estado.cons = estado.ate; estado.tipo = estado.cons ? "cons" : ""; estado.bloq = false;
     if (window.DC_LIVRE) { estado.ate = "2099-12-31"; estado.tipo = "livre"; return; }
     return Promise.all([DB.meta.get("ac"), DB.meta.get("ds")]).then(function (r) {
-      ac7 = r[0] || null; var s = r[1], sv = s && s.ate ? diaDe(s.ate) : null; if (sv && s.bloq) { estado.bloq = true; sv = [sv, DC.somaDias(DC.hoje(), -1)].sort()[0]; }
+      ac7 = r[0] || null; var s = r[1]; if (!estado.cli && s && /^[A-Z0-9]{10}$/.test(s.c || "")) estado.cli = { c: s.c }; var sv = s && s.ate ? diaDe(s.ate - 1) : null; if (sv && s.bloq) { estado.bloq = true; sv = [sv, DC.somaDias(DC.hoje(), -1)].sort()[0]; }
       /* quem já usava antes desta versão ganha 7 dias a partir de hoje */
       if (ac7 || estado.cons || sv) return sv; return usava().then(function (u) { if (!u) return sv; ac7 = { dia: estado.hojeEf, ant: 1 }; return DB.meta.set("ac", ac7).then(function () { return sv; }); });
     }).then(function (sv) {
@@ -6501,12 +6527,45 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
     var l = el("div", "dc-gr"); l.appendChild(b("Ler QR code com a câmera", lerCamera, "primary")); l.appendChild(b("Usar foto do QR code", lerImagem)); w.appendChild(l);
     var lb = el("label", "dc-lb", "Ou digite o código"), i = el("input", "dc-cod"); i.id = "dc-at-cod"; i.type = "text"; lb.htmlFor = i.id; i.placeholder = "LIB-XXXX-XXXX-XXXX"; i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("autocapitalize", "characters"); w.appendChild(lb); w.appendChild(i);
     function usa() { if (!i.value.trim()) return i.focus(); var v = i.value; J.fecha(); ativa(v); } i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); usa(); } });
-    J = janela("Ativar o diário", w, [{ t: "Ativar com o código", pri: true, manter: true, f: usa }, { t: "Pedir um código", f: pedir }, { t: "Fechar" }]);
+    J = janela("Ativar o diário", w, [{ t: "Ativar com o código", pri: true, manter: true, f: usa }, { t: rotulo(), f: pedir }, { t: "Fechar" }]);
   }
 
   /* ---------- pedir um código: email pronto; quando o administrador aprova, o diário ativa sozinho ---------- */
   var EM = "diariodeaplicacoes@gmail.com", ADM = "https://rscpeixoto.github.io/diario/admin/";
-  function pedir() {
+  /* paciente de um consultório: a renovação vai direto para a página do consultório */
+  function pedir() { if (estado.cli && window.DCL && !window.DC_LIVRE) return renovar(); return pedirAdm(); }
+  function rotulo() { return estado.cli ? "Pedir renovação" : "Pedir um código"; }
+  function renovar() {
+    var S = window.DiarioSave; if (!S) return pedirAdm(); var cl = estado.cli, ac = estado.acesso;
+    Promise.all([DB.meta.get("rn"), S.pede("GET", "k/" + cl.c).catch(function () { return undefined; })]).then(function (r) {
+      var p = r[0], k = r[1]; if (k === undefined) return aviso("Sem internet agora. Conecte e tente de novo.", true); if (!k || !k.ch || k.off) return pedirAdm(); var nome = k.n || "seu consultório";
+      if (p && p.c === cl.c) return janela("Pedido enviado", "<p>Seu pedido de renovação foi para <b>" + esc(nome) + "</b> em " + new Date(p.q).toLocaleDateString("pt-BR") + ".</p><p>Quando o consultório responder, o diário avisa aqui e atualiza sozinho.</p>", [{ t: "Entendi", pri: true }, { t: "Enviar outro pedido", f: function () { DB.meta.set("rn", null).then(renovar); } }]);
+      var w = el("div"), ms = el("p", "dc-pm"), pw = el("p"); ms.setAttribute("role", "status"); pw.innerHTML = "Seu pedido vai direto para <b>" + esc(nome) + "</b>. Quando eles renovarem, o diário atualiza sozinho, sem código."; w.appendChild(pw);
+      function cp(t, v, id) { var l = el("label", "dc-lb", t), i = el("input"); i.type = "text"; i.id = id; i.value = v || ""; i.maxLength = 200; l.htmlFor = id; w.appendChild(l); w.appendChild(i); return i; }
+      var n = cp("Seu nome completo", ac && ac.p ? ac.p.n : "", "rn-n"), m = cp("Recado para o consultório (opcional)", "", "rn-m"); if (ac && ac.p) n.readOnly = true; m.placeholder = "ex.: posso ir na próxima terça"; w.appendChild(ms);
+      w.appendChild(el("p", "note", "Seu nome e o recado vão cifrados: só o consultório lê. O administrador do diário vê apenas que houve um pedido."));
+      var J = janela("Pedir renovação", w, [{ t: "Enviar pedido", pri: true, manter: true, f: envia }, { t: "Não sou mais paciente deles", f: pedirAdm }, { t: "Fechar" }]), indo = false;
+      function envia() {
+        var nm = n.value.trim().replace(/\s+/g, " "); if (nm.split(" ").length < 2) { ms.className = "dc-pm err"; ms.textContent = "Escreva o nome completo."; n.focus(); return; } if (indo) return; indo = true; ms.className = "dc-pm"; ms.textContent = "Enviando…";
+        var id = S.novo20(), kk = DCL.nova(), o = { n: nm, k: kk, ate: estado.ate || "" }; if (ac && ac.p && ac.p.r) o.r = ac.p.r; if (m.value.trim()) o.m = m.value.trim();
+        S.pede("GET", "pk/" + cl.c).then(function (eq) {
+          var rv = k.rv || {}, ps = [k.ch.pub]; Object.keys(eq || {}).forEach(function (i) { if (!rv[i] && ps.indexOf(eq[i]) < 0) ps.push(eq[i]); }); if (cl.k && !rv[cl.i] && ps.indexOf(cl.k) < 0) ps.push(cl.k); return DCL.lacra(o, ps.slice(0, 25));
+        }).then(function (v) { return S.pede("PUT", "rn/" + cl.c + "/" + id, { em: { ".sv": "timestamp" }, v: v }); }).then(function () { return DB.meta.set("rn", { c: cl.c, i: id, k: kk, q: Date.now(), n: nome }); }).then(function () { J.fecha(); aviso("Pedido enviado para " + nome + ". Quando eles responderem, o diário avisa aqui."); }, function () { indo = false; ms.className = "dc-pm err"; ms.textContent = "Não consegui enviar. Confira a internet e tente de novo."; });
+      }
+    });
+  }
+  /* resposta do consultório: o código assinado chega cifrado e é aplicado como se fosse lido do QR */
+  function olhaRenovacao() {
+    return DB.meta.get("rn").then(function (p) {
+      if (!p || !window.DiarioSave || !window.DCL) return; return window.DiarioSave.pede("GET", "rn/" + p.c + "/" + p.i + "/r").then(function (r) {
+        if (!r) { if (Date.now() - p.q > 90 * DIA) return DB.meta.set("rn", null); return; } if (document.querySelector(".ds-bg,.dc-jan,.cal-bg") || document.body.classList.contains("lock")) return;
+        return DCL.destranca(r.c, p.k).then(function (o) {
+          return DB.meta.set("rn", null).then(function () { if (o.cod) return processa(o.cod); janela("Resposta de " + (p.n || "seu consultório"), "<p>O consultório não renovou o acesso agora.</p>" + (o.m ? "<p><b>Recado:</b> " + esc(o.m) + "</p>" : "") + "<p>Seus registros continuam aqui.</p>", [{ t: "Entendi", pri: true }]); });
+        }, function () { return DB.meta.set("rn", null); });
+      });
+    }).catch(function () {});
+  }
+  function pedirAdm() {
     var S = window.DiarioSave; if (!S) return aviso("Escreva para " + EM + " pedindo o seu código.");
     DB.meta.get("pd").then(function (p) {
       p = p || { i: S.novo20(), q: Date.now() };
@@ -6530,9 +6589,9 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
   }
   var olhando = false;
   function olhaPedido() {
-    if (olhando || estado.ativado && !estado.vencido || window.DC_LIVRE || !window.DiarioSave) return; olhando = true;
-    DB.meta.get("pd").then(function (p) {
-      if (!p) return; var S = window.DiarioSave; if (!p.ok) return S.pede("PUT", "pd/" + p.i, { em: { ".sv": "timestamp" } }).then(function () { p.ok = 1; return DB.meta.set("pd", p); });
+    if (olhando || window.DC_LIVRE || !window.DiarioSave) return; olhando = true;
+    olhaRenovacao().then(function () { return DB.meta.get("pd"); }).then(function (p) {
+      if (!p || estado.ativado && !estado.vencido) return; var S = window.DiarioSave; if (!p.ok) return S.pede("PUT", "pd/" + p.i, { em: { ".sv": "timestamp" } }).then(function () { p.ok = 1; return DB.meta.set("pd", p); });
       return S.pede("GET", "pd/" + p.i + "/t").then(function (t) { if (!t || document.querySelector(".ds-bg,.dc-jan,.cal-bg") || document.body.classList.contains("lock")) return; return S.usaLib(t, "Seu pedido foi aprovado").then(function (r) { if (r) { DB.meta.set("pd", null); aviso(r); } }, function (e) { if (e.code !== "rede" && e.code !== "servidor") DB.meta.set("pd", null); }); });
     }).catch(function () {}).then(function () { olhando = false; });
   }
@@ -6601,13 +6660,13 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
   function contaRegistros() { return DB.contar ? DB.contar() : 0; }
   function motiva(origem) {
     if (!estado.cons || estado.bloq) {
-      var S7 = estado.tipo === "teste", ini = estado.bloq ? "<p>O administrador suspendeu o seu acesso.</p>" : "<p>" + (S7 ? "Os dias de uso sem código terminaram em <b>" : "Seu período terminou em <b>") + DC.br(estado.ate) + "</b>.</p>";
-      return janela(estado.bloq ? "Acesso suspenso" : S7 ? "Para registrar, ative o diário" : "Para registrar, renove o acesso", ini + "<p>Seus dados continuam aqui: você pode consultar e baixar tudo quando quiser. Para voltar a registrar, use um código do consultório ou do administrador.</p>", [{ t: "Ativar agora", pri: true, f: telaAtivar }, { t: "Pedir um código", f: pedir }, { t: "Fechar" }]);
+      var S7 = estado.tipo === "teste" && !estado.cli, ini = estado.bloq ? "<p>O administrador suspendeu o seu acesso.</p>" : "<p>" + (S7 ? "Os dias de uso sem código terminaram em <b>" : "Seu período terminou em <b>") + DC.br(estado.ate) + "</b>.</p>";
+      return janela(estado.bloq ? "Acesso suspenso" : S7 ? "Para registrar, ative o diário" : "Para registrar, renove o acesso", ini + "<p>Seus dados continuam aqui: você pode consultar e baixar tudo quando quiser. Para voltar a registrar, use um código do consultório ou do administrador.</p>", [{ t: "Ativar agora", pri: true, f: telaAtivar }, { t: rotulo(), f: pedir }, { t: "Fechar" }]);
     }
     var n = contaRegistros(), t = '<p>Seu período de registros terminou em <b>' + DC.br(estado.ate) + "</b>. Seus dados continuam aqui: você pode consultar tudo quando quiser.</p>" +
       "<p>Você já construiu um caminho importante" + (n > 3 ? " — são " + n + " registros" : "") + ". Não deixe esse esforço se perder: <b>volte ao consultório</b> para continuar o acompanhamento e liberar um novo período no diário.</p>" +
       (origem === "lembrete" ? "<p>Já faz um tempo desde o fim do período. Que tal marcar o retorno hoje?</p>" : "");
-    janela(origem === "lembrete" ? "Sentimos sua falta" : "Para registrar, volte ao consultório", t, [{ t: "Ler QR do consultório", pri: true, f: lerCamera }, { t: "Por que importa", f: seguranca }, { t: "Fechar" }]);
+    janela(origem === "lembrete" ? "Sentimos sua falta" : "Para registrar, volte ao consultório", t, (estado.cli ? [{ t: "Pedir renovação", pri: true, f: pedir }] : []).concat([{ t: "Ler QR do consultório", pri: !estado.cli, f: lerCamera }, { t: "Por que importa", f: seguranca }, { t: "Fechar" }]));
   }
 
   /* ---------- quando o período termina: bloqueia novos registros ---------- */
@@ -6629,7 +6688,7 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
     else if (estado.vencido) { st.innerHTML = '<span class="dc-venc">Período encerrado em ' + DC.br(estado.ate) + ".</span> Seus dados continuam aqui para consulta. Novos registros, só após o retorno ao consultório."; }
     else { var f = DC.entre(estado.hojeEf, estado.ate); st.innerHTML = "Pode registrar até <b>" + DC.br(estado.ate) + "</b> (" + (f === 0 ? "hoje é o último dia" : f === 1 ? "falta 1 dia" : "faltam " + f + " dias") + ")."; }
     $("dc-quem").textContent = ac && ac.p ? ac.p.n + (ac.p.r ? " · prontuário " + ac.p.r : "") : "";
-    $("dc-apaga").hidden = !estado.blocos.length;
+    $("dc-apaga").hidden = !estado.blocos.length; $("dc-pede").textContent = rotulo();
     var av = $("dc-inicio"); if (av) { var falta = estado.liberado && !estado.vencido ? DC.entre(estado.hojeEf, estado.ate) : null;
       av.hidden = !estado.liberado || (!estado.vencido && falta > 7);
       if (estado.tipo === "teste" && !estado.vencido) av.hidden = false; if (estado.tipo === "livre") av.hidden = true;
@@ -6649,7 +6708,7 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
     var av = el("button", "dc-inicio"); av.type = "button"; av.id = "dc-inicio"; av.hidden = true; av.onclick = function () { if (!estado.cons || estado.tipo === "teste") return estado.bloq ? motiva() : telaAtivar(); var b = document.querySelector('[data-ir="consultorio"]'); if (b) b.click(); };
     var hero2 = $("hero"); hero2.parentNode.insertBefore(av, hero2.nextSibling);
     $("dc-ler").onclick = lerCamera; $("dc-hist").onclick = historico; $("dc-img").onclick = lerImagem; $("dc-apaga").onclick = apagarRecebidos; $("dc-seg").onclick = seguranca;
-    $("dc-pr-ok").onclick = function () { var v = $("dc-pr").value; if (!v.trim()) return $("dc-pr").focus(); $("dc-pr").value = ""; ativa(v); }; $("dc-pede").onclick = pedir; $("dc-pede").hidden = !!window.DC_LIVRE;
+    $("dc-pr-ok").onclick = function () { var v = $("dc-pr").value; if (!v.trim()) return $("dc-pr").focus(); $("dc-pr").value = ""; ativa(v); }; $("dc-pede").onclick = pedir; $("dc-pede").textContent = rotulo(); $("dc-pede").hidden = !!window.DC_LIVRE;
   }
   function portao() {
     var g = el("div", "dc-gate"); g.id = "dc-gate"; g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-labelledby", "dc-gt");
@@ -6677,7 +6736,7 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
   var esp = 0; function depois() { clearTimeout(esp); esp = setTimeout(recalcula, 120); }
   DB.ready.then(function () { card(); return carregaRevog(); }).then(recalcula).then(function () { DB.collection(COL).onSnapshot(depois); doLink(); lembrete(); avisa7(); setTimeout(olhaPedido, 1200); });
   window.addEventListener("hashchange", doLink);
-  window.DiarioConsultorio = { estado: estado, receber: receber, recalcula: recalcula, historico: historico, ativar: telaAtivar, pedir: pedir, ativa: ativa };
+  window.DiarioConsultorio = { estado: estado, receber: receber, recalcula: recalcula, historico: historico, renovar: renovar, ativar: telaAtivar, pedir: pedir, ativa: ativa };
 })();
 </script>
 <script>if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) { navigator.serviceWorker.register("sw.js").catch(function () {}); }</script>
@@ -6902,7 +6961,7 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
 
   /* ---------- sincronização ---------- */
   /* o administrador pode suspender ou excluir um save: o aparelho continua com os dados dele */
-  function confere() { return pede("GET", "l/" + st.id).then(function (o) { if (o && o.b) { st.bloq = o.x ? "x" : o.b; throw erro("bloq"); } delete st.bloq; }); }
+  function confere() { return pede("GET", "l/" + st.id).then(function (o) { if (o && o.b) { st.bloq = o.x ? "x" : o.b; throw erro("bloq"); } delete st.bloq; if (o && o.a && st.oa !== o.a) { st.oa = o.a; origem(o.a); } }); }
   /* o servidor anota só datas: início, uso e última mudança */
   function presenca(salvou, novo, tam) {
     if (!st.avi) return Promise.resolve();
@@ -7056,11 +7115,13 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
       if (a < Date.now()) throw erro("vencida", "Este código venceu em " + dt(a) + ". Peça um novo.");
       if (!st) { setTimeout(function () { escolhe(t, a, tit); }, 100); return ""; }
       return junta(t).then(parado).then(function () { st.recusada = false; return sincroniza(); }).then(function () {
-        if (st.recusada) throw erro("usada", "Este código já foi usado por outra pessoa ou em outro aparelho. Peça um novo."); if (st.bloq) throw erro("bloq", "Seu acesso está suspenso pelo administrador."); return "Seu diário está liberado até " + dt(st.ate) + ".";
+        if (st.recusada) throw erro("usada", "Este código já foi usado por outra pessoa ou em outro aparelho. Peça um novo."); if (st.bloq) throw erro("bloq", "Seu acesso está suspenso pelo administrador."); return origem(t).then(mudou).then(function () { return "Seu diário está liberado até " + dt(st.ate) + "."; });
       });
     });
   }
   /* primeira ativação deste aparelho */
+  /* de quem veio o código: o pedido de renovação volta para o mesmo consultório */
+  function origem(t) { return pede("GET", "a/" + t + "/c").then(function (c) { if (st && c) { st.c = c; return guarda(); } }, function () {}); }
   function escolhe(t, a, tit) {
     janela(tit || "Código aceito", ["Seu diário fica liberado até " + dt(a) + ".", "Quer também a cópia automática no servidor? Se você trocar ou perder o aparelho, basta digitar o seu código e tudo volta.", el("p", "ds-mini", AUT)],
       [{ t: "Ativar com cópia automática", pri: true, f: function () { ativaNovo(t, false); } }, { t: "Ativar sem cópia", f: function () { ativaNovo(t, true); } }, { t: "Já tenho o meu código, de outro aparelho", f: function () { junta(t).then(telaCodigo); } }]);
@@ -7068,6 +7129,7 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
   function ativaNovo(t, so) {
     return junta(t).then(function () { return criar(null, so); }).then(parado).then(function () {
       if (st && st.recusada && !st.ate) { st = null; return DB.meta.set("ds", null).then(function () { pinta(); mudou(); janela("Este código já foi usado", ["Cada código serve para uma pessoa. Se foi você que usou, em outro aparelho, toque em “Já tenho o meu código” e digite o código do seu save.", "Se não, peça um novo a quem enviou."], [{ t: "Já tenho o meu código", pri: true, f: telaCodigo }, { t: "Fechar" }]); }); }
+      origem(t).then(mudou);
       if (!st.ate) return janela("Falta só a internet", ["O código está guardado. Assim que a internet voltar, o diário termina a ativação sozinho."], [{ t: "OK", pri: true }]);
       if (so) janela("Diário ativado", ["Você pode registrar até " + dt(st.ate) + ".", "Seus registros ficam só neste aparelho. Se quiser, ligue a cópia automática depois, em Cadastros › Cópia no servidor."], [{ t: "Começar", pri: true }]); else mostraCodigo(true);
     });
