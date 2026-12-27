@@ -53,11 +53,11 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:10px 0 0;font
   }
   window.DCQR = { svg: svg };
 })();</script>
-<script src="auth.js"></script>
+<script src="auth.js?v=2"></script>
 <script>
 (function () {
   "use strict";
-  var SV = "https://diario-saves-default-rtdb.firebaseio.com", SITE = "https://rscpeixoto.github.io/diario/", CLIN = SITE + "consultorio-teste/", DONO = "diariodeaplicacoes@gmail.com", VERSAO = "A_v1";
+  var SV = "https://diario-saves-default-rtdb.firebaseio.com", SITE = "https://rscpeixoto.github.io/diario/", CLIN = SITE + "consultorio-teste/", DONO = "diariodeaplicacoes@gmail.com", VERSAO = "A_v2";
   var DIA = 864e5, GUARDA = 184 * DIA, ALFA = "23456789ABCDEFGHJKMNPQRSTUVWXYZ", TS = { ".sv": "timestamp" };
   var $ = function (i) { return document.getElementById(i); }, eu = null, pode = {}, D = null, aba = "resumo", F = { q: "", st: "", c: "", o: "o" }, quantos = 40;
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === "button") e.type = "button"; return e; }
@@ -205,15 +205,18 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:10px 0 0;font
   }
   function entrada(x, k) { $("app").hidden = true; $("entrada").hidden = false; $("ent-m").textContent = x || ""; $("ent-m").className = "msg " + (k || ""); $("entrar").disabled = false; }
   if (!window.AdmAuth) { $("ent-m").textContent = "Não consegui carregar o login. Confira a internet e abra a página de novo."; return; }
-  $("entrar").onclick = function () { $("entrar").disabled = true; $("ent-m").textContent = "Abrindo o Google…"; AdmAuth.entrar().catch(function (e) { var c = e && e.code || ""; entrada(/popup-closed|cancelled/.test(c) ? "A janela do Google foi fechada antes de terminar." : /popup-blocked/.test(c) ? "O navegador bloqueou a janela do Google. Permita pop-ups para este site e tente de novo." : "Não deu certo entrar. Tente de novo. (" + c.replace("auth/", "") + ")", "e"); }); };
+  $("entrar").onclick = function () { $("entrar").disabled = true; $("ent-m").textContent = "Abrindo o Google…"; AdmAuth.entrar().catch(falhou); };
+  addEventListener("pageshow", function (e) { if (e.persisted && !eu) entrada(""); });
+  function falhou(e) { var c = e && e.code || ""; ultimo = /cancelled/.test(c) ? "Você voltou do Google sem escolher a conta." : /ida-vencida/.test(c) ? "Esta entrada venceu. Toque em Entrar de novo." : /network/.test(c) ? "Sem internet agora. Tente de novo." : "Não deu certo entrar. Tente de novo. (" + c.replace("auth/", "") + ")"; entrada(ultimo, "e"); }
+  var ultimo = "";
   $("sair").onclick = function () { AdmAuth.sair(); };
   AdmAuth.mudou(function (u) {
-    eu = u; D = null; $("tela").textContent = ""; $("sair").hidden = !u; $("quem").textContent = u ? u.email : ""; if (!u) return entrada(""); $("ent-m").textContent = "Conferindo o seu acesso…"; $("ent-m").className = "msg"; $("entrar").disabled = true;
+    eu = u; D = null; $("tela").textContent = ""; $("sair").hidden = !u; $("quem").textContent = u ? u.email : ""; if (!u) { entrada(ultimo, "e"); ultimo = ""; return; } $("ent-m").textContent = "Conferindo o seu acesso…"; $("ent-m").className = "msg"; $("entrar").disabled = true;
     var dono = u.email === DONO; (dono ? Promise.resolve({ v: true, q: true, x: true, c: true }) : rq("GET", "adm/" + encodeURIComponent(chEmail(u.email)))).then(function (o) {
       if (!o) { entrada("A conta " + u.email + " não tem acesso a esta página. Saia e entre com a conta certa, ou peça a autorização ao dono.", "e"); $("entrar").disabled = true; return; }
       pode = { dono: dono, v: !!o.v, q: !!o.q, x: !!o.x, c: !!o.c }; return carrega().then(function () { $("entrada").hidden = true; $("app").hidden = false; pinta(); });
     }).catch(function (e) { entrada(e.message, "e"); });
-  });
+  }, falhou);
 })();
 </script>
 </body>
