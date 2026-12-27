@@ -1144,7 +1144,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
       </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão O_v76</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão O_v77</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
@@ -6752,6 +6752,15 @@ html .nav button{font-size:min(.72rem,2.95vw);padding-left:1px;padding-right:1px
   function guarda() { return DB.meta.set("ds", st); }
 
   /* ---------- sincronização ---------- */
+  /* o administrador pode suspender ou excluir um save: o aparelho continua com os dados dele */
+  function confere() { return pede("GET", "l/" + st.id).then(function (o) { if (o && o.b) { st.bloq = o.x ? "x" : o.b; throw erro("bloq"); } delete st.bloq; }); }
+  /* o servidor anota só datas: início, uso e última mudança */
+  function presenca(salvou, novo, tam) {
+    if (!st.avi) return;
+    if (!salvou && Date.now() - (st.pres || 0) < 6 * 36e5) return; var c = {}, p = "p/" + st.id + "/", T = { ".sv": "timestamp" };
+    c[p + "o"] = T; if (salvou) { c[p + "m"] = T; c[p + "z"] = tam; } if (novo) c[p + "c"] = T;
+    return pede("PATCH", "", c).then(function () { st.pres = Date.now(); return guarda(); }, function () {});
+  }
   function usaLiberacoes() {
     if (!ped.length) return Promise.resolve();
     var t = ped[0]; function tira() { ped.shift(); return DB.meta.set("ds-ped", ped).then(usaLiberacoes); }
@@ -6793,9 +6802,9 @@ html .nav button{font-size:min(.72rem,2.95vw);padding-left:1px;padding-right:1px
           subir = Object.keys(st.m).some(function (p) { var a = R[p]; return !a || a[0] !== st.m[p][0]; });
         }
         return Promise.all(jobs).then(guarda).then(function () {
-          if (!subir) { st.sujo = false; return guarda(); } var o = {}, velho = Date.now() - 400 * DIA;
+          if (!subir) { st.sujo = false; return guarda().then(function () { return presenca(false); }); } var o = {}, tam = 0, velho = Date.now() - 400 * DIA;
           Object.keys(st.m).forEach(function (p) { var x = st.m[p]; if (x[1] === null) { if (x[0] > velho) o[p] = [x[0], null]; else delete st.m[p]; } else if (p in L) o[p] = [x[0], L[p]]; });
-          return cifra({ v: 1, r: o }).then(function (v) { return pede("PUT", "s/" + st.id, { n: st.n + 1, t: { ".sv": "timestamp" }, v: v }); }).then(function () { st.n++; st.sujo = false; return guarda(); }, function (e) {
+          return cifra({ v: 1, r: o }).then(function (v) { tam = v.length; return pede("PUT", "s/" + st.id, { n: st.n + 1, t: { ".sv": "timestamp" }, v: v }); }).then(function () { st.n++; st.sujo = false; return guarda().then(function () { return presenca(true, st.n === 1 && !st.pres, tam); }); }, function (e) {
             if (e.code === "negado" && vez < 4) return new Promise(function (k) { setTimeout(k, 200 + Math.random() * 600); }).then(function () { return rodada(vez + 1); }); throw e;   // outro aparelho salvou antes: junta e tenta de novo
           });
         });
@@ -6805,16 +6814,16 @@ html .nav button{font-size:min(.72rem,2.95vw);padding-left:1px;padding-right:1px
   function sincroniza() {
     if (!st) return Promise.resolve(); if (ocupado) { denovo = true; return Promise.resolve(); }
     ocupado = true; pinta(); clearTimeout(tRep);
-    return locais().then(function (L) { if (anota(L, Date.now())) return guarda(); }).then(usaLiberacoes).then(abreVaga).then(function (tem) {
+    return locais().then(function (L) { if (anota(L, Date.now())) return guarda(); }).then(confere).then(usaLiberacoes).then(abreVaga).then(function (tem) {
       if (!tem) { falha = st.fim ? "fim" : "vaga"; return guarda(); }
       return rodada(0).then(function () { st.ok = Date.now(); falha = ""; tent = 0; return guarda(); });
     }).catch(function (e) {
-      falha = e && e.code || "erro"; if (falha === "apagado") return desliga(true);
+      falha = e && e.code || "erro"; if (falha === "apagado") return desliga(true); if (falha === "bloq") return guarda();
       if (window.console && falha === "erro") console.warn("save", e);
     }).then(function () {
       ocupado = false; pinta(); avisosPrazo();
       if (denovo) { denovo = false; agenda(1500); }
-      else if (falha && falha !== "fim" && st) { tent++; if (tent < 7) tRep = setTimeout(sincroniza, Math.min(3e5, 4000 * Math.pow(2, tent))); }
+      else if (falha && falha !== "fim" && falha !== "bloq" && st) { tent++; if (tent < 7) tRep = setTimeout(sincroniza, Math.min(3e5, 4000 * Math.pow(2, tent))); }
     });
   }
   function agenda(ms) { if (!st) return; clearTimeout(tEsp); tEsp = setTimeout(sincroniza, ms || 4000); }
@@ -6822,12 +6831,12 @@ html .nav button{font-size:min(.72rem,2.95vw);padding-left:1px;padding-right:1px
   /* ---------- criar, entrar, desligar ---------- */
   function criar(cod) {
     cod = cod || novo();
-    return deriva(cod).then(function (d) { st = { cod: cod, id: d.id, k: d.k, n: 0, m: {}, ate: 0, ok: 0, noar: false }; return guarda(); }).then(function () { sincroniza(); return cod; });
+    return deriva(cod).then(function (d) { st = { cod: cod, id: d.id, k: d.k, n: 0, m: {}, ate: 0, ok: 0, noar: false, avi: 1 }; return guarda(); }).then(function () { sincroniza(); return cod; });
   }
   function entrar(txt) {
     var cod = limpo(txt); if (!valido(cod)) return Promise.reject(erro("formato", "O código tem 12 letras e números. Confira e digite de novo."));
     return deriva(cod).then(function (d) {
-      return Promise.all([pede("GET", "l/" + d.id + "/ate"), pede("GET", "s/" + d.id)]).then(function (r) {
+      return pede("GET", "l/" + d.id).then(function (o) { if (o && o.b) throw erro("bloq", o.x ? "Este save foi excluído do servidor pelo administrador." : "Este save está suspenso pelo administrador. Fale com quem liberou o seu acesso."); return Promise.all([o && o.ate, pede("GET", "s/" + d.id)]); }).then(function (r) {
         if (!r[0] || !r[1] || r[1].x) throw erro("nada", "Não encontrei um save com este código. Confira cada letra. Se o save foi apagado, ele não pode ser recuperado.");
         var novoSt = { cod: cod, id: d.id, k: d.k, n: 0, m: {}, ate: r[0], ok: 0, noar: true }, ant = st; st = novoSt;
         return decifra(r[1].v).then(function (o) {
@@ -6855,7 +6864,7 @@ html .nav button{font-size:min(.72rem,2.95vw);padding-left:1px;padding-right:1px
     if (st || document.querySelector(".ds-bg")) return;
     janela(titulo || "Novo: seu diário com cópia automática", [
       "O diário pode guardar sozinho uma cópia dos seus registros no servidor. Se você trocar ou perder o aparelho, basta digitar o seu código, no celular ou no computador, e tudo volta.",
-      "A cópia vai embaralhada. Sem o seu código ninguém lê, nem o consultório, e o seu nome não aparece no servidor, que é do Google e fica nos Estados Unidos.",
+      "A cópia vai embaralhada. Sem o seu código ninguém lê, nem o consultório, e o seu nome não aparece no servidor, que é do Google e fica nos Estados Unidos. O servidor anota só as datas de criação, de uso e de mudança da cópia, para o administrador cuidar dos acessos.",
       "Guarde bem o código: se você perder, ninguém consegue recuperar.",
       "Ao tocar em “Criar meu código”, você autoriza guardar essa cópia dos seus dados de saúde. Você pode apagar quando quiser."],
       [{ t: "Criar meu código", pri: true, f: function () { criar(cod).then(function () { DB.meta.set("ds-codpend", null); mostraCodigo(true); }); } }, { t: "Já tenho um código", f: function () { telaCodigo(); } }, { t: "Agora não", f: function () { if (cod) DB.meta.set("ds-codpend", cod); } }]);
@@ -6889,13 +6898,27 @@ html .nav button{font-size:min(.72rem,2.95vw);padding-left:1px;padding-right:1px
     var n = DB.contar ? DB.contar() : 0;
     campo("Já tenho um código", "Digite o código do seu save. Tudo o que está guardado nele vem para este aparelho." + (n ? " Os registros que já estão aqui serão juntados aos do save." : ""), "XXXX-XXXX-XXXX", "Trazer meus dados", function (v) { return entrar(v).then(function (q) { return "Seus dados estão neste aparelho: " + q + " itens. A partir de agora, a cópia é automática aqui também."; }); });
   }
-  function telaLib() {
-    campo("Código de liberação", "Digite o código que o consultório passou (começa com LIB). Ele autoriza criar ou renovar a sua cópia no servidor.", "LIB-XXXX-XXXX-XXXX", "Usar", function (v) {
-      var t = limpo(v); if (!valido(t)) return Promise.reject(erro("formato", "O código de liberação tem 12 letras e números depois de LIB."));
-      return pede("GET", "a/" + t + "/ate").then(function (a) {
-        if (!a) throw erro("nada", "Não encontrei esta liberação. Confira cada letra ou fale com o consultório.");
-        return junta(t).then(function () { if (!st) { setTimeout(function () { convite(null, "Liberação recebida"); }, 100); return ""; } st.recusada = false; return sincroniza().then(function () { if (st.recusada) throw erro("usada", "Esta liberação já foi usada em outro save. Peça uma nova ao consultório."); return "Sua cópia no servidor vale até " + dt(st.ate) + "."; }); });
-      });
+  function usaLib(v) {
+    var t = limpo(v); if (!valido(t)) return Promise.reject(erro("formato", "O código de liberação tem 12 letras e números depois de LIB."));
+    return pede("GET", "a/" + t + "/ate").then(function (a) {
+      if (!a) throw erro("nada", "Não encontrei esta liberação. Confira cada letra ou fale com quem enviou.");
+      return junta(t).then(function () { if (!st) { setTimeout(function () { convite(null, "Liberação recebida"); }, 100); return ""; } st.recusada = false; return sincroniza().then(function () { if (st.recusada) throw erro("usada", "Esta liberação já foi usada em outro save. Peça uma nova."); if (st.bloq) throw erro("bloq", "Sua cópia no servidor está suspensa pelo administrador."); return "Sua cópia no servidor vale até " + dt(st.ate) + "."; }); });
+    });
+  }
+  function telaLib() { campo("Código de liberação", "Digite o código que você recebeu (começa com LIB). Ele autoriza criar ou renovar a sua cópia no servidor.", "LIB-XXXX-XXXX-XXXX", "Usar", usaLib); }
+  /* acesso que chegou por link ou pelo QR code do administrador: …/diario/#LIB-XXXX-XXXX-XXXX */
+  function avisa() {
+    if (!st || st.avi) return; st.avi = 1; guarda();
+    janela("Sua cópia no servidor", ["A partir de agora, o servidor também anota as datas de criação, de uso e de mudança da sua cópia, para o administrador cuidar dos acessos.", "Seus registros continuam cifrados: sem o seu código, ninguém lê. Nada muda no seu diário."], [{ t: "Entendi", pri: true }]);
+  }
+  function doLink() {
+    var m = decodeURIComponent(location.hash || "").match(/^#LIB-?([0-9A-Z]{4})-?([0-9A-Z]{4})-?([0-9A-Z]{4})$/i); if (!m) return; var c = "LIB-" + (m[1] + "-" + m[2] + "-" + m[3]).toUpperCase();
+    history.replaceState(null, "", location.pathname + location.search);
+    var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), app = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    function usa() { usaLib(c).then(function (r) { if (r) janela("Pronto", r, [{ t: "OK", pri: true }]); }, function (e) { janela("Não deu certo", e.code === "rede" ? "Sem internet agora. Abra o link de novo quando a internet voltar." : e.message || "Tente de novo em instantes.", [{ t: "OK", pri: true }]); }); }
+    quandoLivre(300, function () {
+      janela("Você recebeu um acesso", ["Este acesso libera a cópia automática do seu diário no servidor.", ios && !app ? "Se você usa o diário pelo ícone na tela de início, copie o código e use lá, em Cadastros › Cópia no servidor › Tenho uma liberação." : "Toque em “Usar neste aparelho” para continuar."],
+        [{ t: "Usar neste aparelho", pri: true, f: usa }].concat(ios && !app ? [{ t: "Copiar o código", f: function () { navigator.clipboard && navigator.clipboard.writeText(c); } }] : [], [{ t: "Agora não" }]));
     });
   }
   function telaApagar() {
@@ -6905,6 +6928,7 @@ html .nav button{font-size:min(.72rem,2.95vw);padding-left:1px;padding-right:1px
   /* ---------- avisos de validade: na virada, 30 e 7 dias antes de apagar ---------- */
   function avisosPrazo() {
     if (!st || !st.ate || document.body.classList.contains("lock") || document.querySelector(".ds-bg,.dc-jan")) return; var ag = Date.now(), some = st.ate + GUARDA, falta = Math.ceil((some - ag) / DIA);
+    if (st.bloq) { if (st.av !== "b" + st.bloq) { st.av = "b" + st.bloq; guarda(); janela(st.bloq === "x" ? "Cópia no servidor excluída" : "Cópia no servidor suspensa", [st.bloq === "x" ? "O administrador excluiu a sua cópia do servidor." : "O administrador suspendeu a sua cópia no servidor. Sem mudança, ela será apagada em " + dt(st.bloq) + ".", "Os registros deste aparelho continuam aqui e o diário funciona igual. Se achar que é engano, fale com quem liberou o seu acesso."], [{ t: "Entendi", pri: true }]); } return; }
     if (st.fim) { if (st.av !== "fim") { st.av = "fim"; guarda(); janela("O save foi apagado do servidor", ["O período de 6 meses sem renovação terminou, e a cópia do servidor foi apagada.", "Os registros deste aparelho continuam aqui. Baixe todos os dados e fale com o consultório para voltar a ter a cópia automática."], [{ t: "Entendi", pri: true }]); } return; }
     if (ag < st.ate) return; var et = st.ate + ":" + (falta <= 7 ? 7 : falta <= 30 ? 30 : 0); if (st.av === et) return; st.av = et; guarda();
     janela("Não perca todos os seus dados!", ["Seu período de acesso terminou em " + dt(st.ate) + ".", "Sem renovação, a cópia no servidor será apagada em " + dt(some) + (falta <= 30 ? " (" + (falta <= 1 ? "falta 1 dia" : "faltam " + falta + " dias") + ")" : "") + " e não poderá ser recuperada.", "Para manter, volte ao consultório e renove. O que está neste aparelho continua aqui."], [{ t: "Entendi", pri: true }, { t: "Tenho uma liberação", f: telaLib }]);
@@ -6920,7 +6944,7 @@ html .nav button{font-size:min(.72rem,2.95vw);padding-left:1px;padding-right:1px
       if (livre > Date.now() || ped.length) bt("Criar meu código", function () { convite(null); }, "primary");
       bt("Já tenho um código", telaCodigo); bt("Tenho uma liberação do consultório", telaLib); return;
     }
-    s.textContent = ocupado ? "Salvando…" : falha === "vaga" ? (ped.length ? "Seu código está pronto. A primeira cópia sobe assim que o consultório confirmar a liberação." : "Ainda não há cópia no servidor: falta a liberação do consultório.") : falha === "fim" ? "A cópia no servidor foi apagada porque o período não foi renovado. Os registros deste aparelho continuam aqui." :
+    s.textContent = ocupado ? "Salvando…" : falha === "vaga" ? (ped.length ? "Seu código está pronto. A primeira cópia sobe assim que o consultório confirmar a liberação." : "Ainda não há cópia no servidor: falta a liberação do consultório.") : falha === "bloq" ? (st.bloq === "x" ? "Sua cópia no servidor foi excluída pelo administrador." : "Sua cópia no servidor está suspensa pelo administrador.") + " Os registros deste aparelho continuam aqui." : falha === "fim" ? "A cópia no servidor foi apagada porque o período não foi renovado. Os registros deste aparelho continuam aqui." :
       falha ? (st.ok ? "Última cópia: " + quando(st.ok) + ". " : "Ainda não há cópia no servidor. ") + (falha === "rede" ? "Sem internet agora; o diário salva sozinho quando ela voltar." : "O diário vai tentar de novo sozinho.") : st.ok ? "Tudo salvo no servidor. Última cópia: " + quando(st.ok) + "." : "Preparando a primeira cópia…";
     if (DEMO) s.appendChild(el("span", "ds-ate", "Demonstração: nada sai deste aparelho."));
     if (st.ate) s.appendChild(el("span", "ds-ate", Date.now() < st.ate ? "Vale até " + dt(st.ate) + "." : "Período encerrado em " + dt(st.ate) + ". Sem renovação, será apagada em " + dt(st.ate + GUARDA) + "."));
@@ -6959,9 +6983,9 @@ html .nav button{font-size:min(.72rem,2.95vw);padding-left:1px;padding-right:1px
     });
     document.addEventListener("visibilitychange", function () { if (st) { if (document.visibilityState === "hidden") { if (tEsp) { clearTimeout(tEsp); sincroniza(); } } else { tent = 0; agenda(300); } } });
     window.addEventListener("online", function () { tent = 0; agenda(500); }); setInterval(function () { if (document.visibilityState === "visible") agenda(100); }, 3e5);
-    if (st) return sincroniza();
+    doLink(); window.addEventListener("hashchange", doLink); if (st) { if (!st.avi) quandoLivre(2500, avisa); return sincroniza(); }
     return pede("GET", "cfg/livre").then(function (l) {
-      livre = +l || 0; pinta(); if (naoQuis || !(livre > Date.now() || ped.length) || !(DB.contar && DB.contar() > 0)) return;
+      livre = +l || 0; pinta(); if (document.querySelector(".ds-bg") || naoQuis || !(livre > Date.now() || ped.length) || !(DB.contar && DB.contar() > 0)) return;
       naoQuis = 1; DB.meta.set("ds-nao", 1); quandoLivre(2500, function () { convite(cp); });
     }, function () {});
   });
