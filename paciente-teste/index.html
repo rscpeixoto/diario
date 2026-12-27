@@ -913,6 +913,11 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
 .dc-inicio{display:block;width:100%;text-align:left;margin:12px 0;padding:12px 16px;border-radius:16px;border:1.5px solid #e0b24d;background:#fff6dc;color:#4a3500;font:inherit;font-weight:700}.dc-inicio.dc-v{border-color:#e0a39d;background:#fff1ef;color:#7a1d15}
 .nav{grid-template-columns:1fr 1fr 58px 1fr 1fr 1fr!important}.nav button{font-size:.7rem!important;padding:4px 0!important}
 @media(min-width:900px){.nav{width:600px!important}}
+.dc-gr{display:grid;gap:10px;margin:12px 0}.dc-gr button,.dc-lk{min-height:48px;width:100%;margin:0}.dc-lk{display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:10px 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,currentColor 35%,transparent);color:inherit;font-weight:700;text-decoration:none}.dc-lk.primary{background:var(--accent,#0f7c82);color:var(--accent-fg,#fff);border-color:transparent}
+.dc-box input[type=text],.dc-box input[type=tel],.dc-box input:not([type]){width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:12px}.dc-cod{text-transform:uppercase;font-weight:700!important}.dc-cod::placeholder{font-weight:400}
+.dc-pm{min-height:1.4em;margin:4px 0 8px!important;font-weight:600}.dc-pm.err{color:var(--danger,#b3261e)}
+.dc-gl{background:none;border:0;padding:6px 2px;color:inherit;font:inherit;font-weight:700;text-decoration:underline;min-height:0;cursor:pointer}
+.dc-gate{overflow:auto;align-items:safe center}
 </style>
 </head>
 <body>
@@ -1034,7 +1039,7 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
   </section>
 <section class="card" id="in-card" aria-labelledby="h-in">
     <button type="button" class="bkhead" id="in-toggle" aria-expanded="false" aria-controls="in-body"><span class="bktt"><span class="bkttl" id="h-in">Colocar na tela inicial</span><span class="bksub">No Android, no iPhone e no computador</span></span><span class="bkchev" aria-hidden="true">▾</span></button>
-    <div id="in-body" hidden><button type="button" class="primary" id="in-ja" style="width:100%;margin:12px 0 0" hidden>Instalar agora</button><div class="bktabs" role="tablist" aria-label="Seu aparelho" style="margin-top:12px"><button type="button" class="bktab" role="tab" id="in-t-android" aria-controls="in-p-android" data-dev="android" aria-selected="false">Android</button><button type="button" class="bktab" role="tab" id="in-t-iphone" aria-controls="in-p-iphone" data-dev="iphone" aria-selected="false">iPhone</button><button type="button" class="bktab" role="tab" id="in-t-pc" aria-controls="in-p-pc" data-dev="pc" aria-selected="false">Computador</button></div><div class="bkpanel" role="tabpanel" id="in-p-android" aria-labelledby="in-t-android" data-dev="android" hidden><div class="in-g"><div class="in-d in-android"><svg viewBox="0 0 200 260" role="img" aria-label="Chrome no Android: os três pontinhos ficam no alto, à direita, e o menu tem a opção Adicionar à tela inicial"><rect x="1.500" y="1.500" width="197" height="257" rx="24" fill="#fff" stroke="#5b737a" stroke-width="3"/><rect x="14" y="58" width="172" height="150" rx="10" fill="#dcebed"/><rect x="26" y="74" width="90" height="10" rx="5" fill="#a9c6ca"/><rect x="26" y="94" width="148" height="50" rx="8" fill="#bfd8dc"/><rect x="14" y="22" width="140" height="26" rx="13" fill="#e8eef0"/><text x="26" y="39" font-size="10" font-family="system-ui,sans-serif" fill="#14303a">rscpeixoto.github.io</text><g fill="#14303a"><circle cx="172" cy="28" r="2.600"/><circle cx="172" cy="35.500" r="2.600"/><circle cx="172" cy="43" r="2.600"/></g><rect x="44" y="56" width="142" height="122" rx="10" fill="#fff" stroke="#b9ccd0"/><rect x="56" y="70" width="70" height="8" rx="4" fill="#d5e0e2"/><rect x="56" y="92" width="92" height="8" rx="4" fill="#d5e0e2"/><rect x="48" y="110" width="134" height="30" rx="7" fill="#d3eef0"/><text x="55" y="129" font-size="11" font-weight="700" font-family="system-ui,sans-serif" fill="#14303a">Adicionar à tela inicial</text><rect x="56" y="154" width="80" height="8" rx="4" fill="#d5e0e2"/><g transform="translate(80 214) scale(0.85)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><circle cx="150" cy="26" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="150" y="30.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">1</text></g><g><circle cx="40" cy="125" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="40" y="129.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">2</text></g><g><circle cx="128" cy="231" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="128" y="235.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">3</text></g></svg></div><ol class="in-p"><li>Abra o Diário no <b>Google Chrome</b> e toque nos <b>três pontinhos</b>, no alto da tela, à direita.</li><li>Toque em <b>Adicionar à tela inicial</b>. Se aparecer a escolha, toque em <b>Instalar</b>.</li><li>Confirme em <b>Instalar</b> ou <b>Adicionar</b>. O ícone do Diário aparece junto dos outros aplicativos.</li></ol></div><ul class="in-n"><li><b>Não achou o ícone?</b> Procure por “Diário” na lista de aplicativos. Segure o ícone e arraste para a tela inicial.</li><li><b>Usa o navegador da Samsung?</b> Toque nos três risquinhos, embaixo, depois em <b>Adicionar página a</b> e <b>Tela inicial</b>.</li><li>Os registros que você já fez no Chrome continuam aparecendo.</li></ul></div><div class="bkpanel" role="tabpanel" id="in-p-iphone" aria-labelledby="in-t-iphone" data-dev="iphone" hidden><div class="in-g"><div class="in-d in-iphone"><svg viewBox="0 0 200 260" role="img" aria-label="Safari no iPhone: botão Compartilhar na barra de baixo e a opção Adicionar à Tela de Início"><rect x="1.500" y="1.500" width="197" height="257" rx="24" fill="#fff" stroke="#5b737a" stroke-width="3"/><rect x="14" y="58" width="172" height="150" rx="10" fill="#dcebed"/><rect x="26" y="74" width="90" height="10" rx="5" fill="#a9c6ca"/><rect x="26" y="94" width="148" height="50" rx="8" fill="#bfd8dc"/><rect x="70" y="12" width="60" height="13" rx="6.500" fill="#14303a"/><rect x="14" y="96" width="172" height="112" rx="12" fill="#fff" stroke="#b9ccd0"/><rect x="26" y="108" width="80" height="8" rx="4" fill="#d5e0e2"/><rect x="18" y="126" width="164" height="32" rx="8" fill="#d3eef0"/><text x="28" y="146" font-size="11" font-weight="700" font-family="system-ui,sans-serif" fill="#14303a">Adicionar à Tela de Início</text><rect x="26" y="170" width="90" height="8" rx="4" fill="#d5e0e2"/><rect x="26" y="188" width="70" height="8" rx="4" fill="#d5e0e2"/><rect x="14" y="216" width="172" height="30" rx="15" fill="#e8eef0"/><g stroke="#0a6cd6" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(100 231)"><path d="M-4 -3H-7V9H7V-3H4M0 4V-11M-4 -7L0 -11L4 -7"/></g><path d="M34 226l-5 5 5 5" stroke="#5b737a" stroke-width="2.200" fill="none"/><g fill="#5b737a"><circle cx="160" cy="231" r="2.200"/><circle cx="167" cy="231" r="2.200"/><circle cx="174" cy="231" r="2.200"/></g><g transform="translate(83 40) scale(0.95)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><circle cx="124" cy="231" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="124" y="235.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">1</text></g><g><circle cx="180" cy="126" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="180" y="130.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">2</text></g><g><circle cx="136" cy="59" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="136" y="63.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">3</text></g></svg></div><ol class="in-p"><li>Abra o Diário no <b>Safari</b> e toque em <b>Compartilhar</b>, o quadrado com a seta para cima. Se ele não aparecer, toque nos <b>três pontinhos</b> primeiro.</li><li>Role a lista e toque em <b>Adicionar à Tela de Início</b>. Não apareceu? Toque em <b>Ver Mais</b>.</li><li>Deixe <b>Abrir como app web</b> ligado, se aparecer, e toque em <b>Adicionar</b>. O ícone aparece na tela de início.</li></ol></div><ul class="in-n"><li><b>Já tinha registros no Safari?</b> No iPhone, o ícone novo começa vazio. Antes, no Safari, abra <b>Cadastros › Cópia no servidor</b> e crie ou copie o seu código. Depois abra o Diário pelo ícone, toque em <b>Já tenho um código</b> e digite. Tudo volta.</li><li>Daí em diante, abra sempre pelo ícone.</li><li>No iPad, os passos são os mesmos.</li></ul></div><div class="bkpanel" role="tabpanel" id="in-p-pc" aria-labelledby="in-t-pc" data-dev="pc" hidden><div class="in-g"><div class="in-d in-pc"><svg viewBox="0 0 320 210" role="img" aria-label="Chrome ou Edge no computador: ícone de instalar no fim da barra de endereço, menu de três pontinhos e botão Instalar"><rect x="1.500" y="1.500" width="317" height="178" rx="12" fill="#fff" stroke="#5b737a" stroke-width="3"/><path d="M130 180h60l8 24h-76z" fill="#8fa5ab"/><rect x="14" y="14" width="258" height="26" rx="13" fill="#e8eef0"/><text x="28" y="31" font-size="11" font-family="system-ui,sans-serif" fill="#14303a">rscpeixoto.github.io/diario</text><g stroke="#0f5863" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M248 20h-8v11h18v-5M243 35h12M254 18v8m-3-3 3 3 3-3"/></g><g fill="#14303a"><circle cx="296" cy="20" r="2.600"/><circle cx="296" cy="27" r="2.600"/><circle cx="296" cy="34" r="2.600"/></g><rect x="14" y="50" width="292" height="116" rx="8" fill="#dcebed"/><rect x="138" y="58" width="150" height="86" rx="10" fill="#fff" stroke="#b9ccd0"/><text x="152" y="80" font-size="12" font-weight="700" font-family="system-ui,sans-serif" fill="#14303a">Instalar aplicativo?</text><g transform="translate(152 90) scale(0.65)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="206" y="112" width="70" height="24" rx="12" fill="#0f5863"/><text x="241" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">Instalar</text><g transform="translate(40 84) scale(1.2)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><circle cx="226" cy="27" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="226" y="31.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">1</text></g><g><circle cx="204" cy="112" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="204" y="116.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">2</text></g><g><circle cx="96" cy="92" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="96" y="96.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">3</text></g></svg></div><ol class="in-p"><li>Abra o Diário no <b>Google Chrome</b> ou no <b>Microsoft Edge</b>. No fim da barra de endereço, clique no <b>ícone de instalar</b>.</li><li>Clique em <b>Instalar</b>.</li><li>O Diário abre em uma janela só dele e fica no <b>menu Iniciar</b>. Se o navegador perguntar, marque para criar o atalho na <b>área de trabalho</b> ou na <b>barra de tarefas</b>.</li></ol></div><ul class="in-n"><li><b>Não viu o ícone no Chrome?</b> Clique nos três pontinhos, depois em <b>Transmitir, salvar e compartilhar</b> e <b>Instalar</b>.</li><li><b>Não viu o ícone no Edge?</b> Clique nos três pontinhos, depois em <b>Mais ferramentas</b>, <b>Aplicativos</b> e <b>Instalar este site como um aplicativo</b>.</li><li>Quer ver no computador os registros do celular? Use o seu código em <b>Já tenho um código</b>.</li><li>O Firefox pode não ter essa opção. Prefira o Chrome ou o Edge.</li></ul></div><p class="note" style="margin:12px 0 0">Quer mandar este passo a passo para alguém? <a style="color:var(--accent);font-weight:700" href="https://rscpeixoto.github.io/diario/guia.html" target="_blank" rel="noopener">Abrir o guia em uma página</a></p></div>
+    <div id="in-body" hidden><button type="button" class="primary" id="in-ja" style="width:100%;margin:12px 0 0" hidden>Instalar agora</button><div class="bktabs" role="tablist" aria-label="Seu aparelho" style="margin-top:12px"><button type="button" class="bktab" role="tab" id="in-t-android" aria-controls="in-p-android" data-dev="android" aria-selected="false">Android</button><button type="button" class="bktab" role="tab" id="in-t-iphone" aria-controls="in-p-iphone" data-dev="iphone" aria-selected="false">iPhone</button><button type="button" class="bktab" role="tab" id="in-t-pc" aria-controls="in-p-pc" data-dev="pc" aria-selected="false">Computador</button></div><div class="bkpanel" role="tabpanel" id="in-p-android" aria-labelledby="in-t-android" data-dev="android" hidden><div class="in-g"><div class="in-d in-android"><svg viewBox="0 0 200 260" role="img" aria-label="Chrome no Android: os três pontinhos ficam no alto, à direita, e o menu tem a opção Adicionar à tela inicial"><rect x="1.500" y="1.500" width="197" height="257" rx="24" fill="#fff" stroke="#5b737a" stroke-width="3"/><rect x="14" y="58" width="172" height="150" rx="10" fill="#dcebed"/><rect x="26" y="74" width="90" height="10" rx="5" fill="#a9c6ca"/><rect x="26" y="94" width="148" height="50" rx="8" fill="#bfd8dc"/><rect x="14" y="22" width="140" height="26" rx="13" fill="#e8eef0"/><text x="26" y="39" font-size="10" font-family="system-ui,sans-serif" fill="#14303a">rscpeixoto.github.io</text><g fill="#14303a"><circle cx="172" cy="28" r="2.600"/><circle cx="172" cy="35.500" r="2.600"/><circle cx="172" cy="43" r="2.600"/></g><rect x="44" y="56" width="142" height="122" rx="10" fill="#fff" stroke="#b9ccd0"/><rect x="56" y="70" width="70" height="8" rx="4" fill="#d5e0e2"/><rect x="56" y="92" width="92" height="8" rx="4" fill="#d5e0e2"/><rect x="48" y="110" width="134" height="30" rx="7" fill="#d3eef0"/><text x="55" y="129" font-size="11" font-weight="700" font-family="system-ui,sans-serif" fill="#14303a">Adicionar à tela inicial</text><rect x="56" y="154" width="80" height="8" rx="4" fill="#d5e0e2"/><g transform="translate(80 214) scale(0.85)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><circle cx="150" cy="26" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="150" y="30.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">1</text></g><g><circle cx="40" cy="125" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="40" y="129.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">2</text></g><g><circle cx="128" cy="231" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="128" y="235.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">3</text></g></svg></div><ol class="in-p"><li>Abra o Diário no <b>Google Chrome</b> e toque nos <b>três pontinhos</b>, no alto da tela, à direita.</li><li>Toque em <b>Adicionar à tela inicial</b>. Se aparecer a escolha, toque em <b>Instalar</b>.</li><li>Confirme em <b>Instalar</b> ou <b>Adicionar</b>. O ícone do Diário aparece junto dos outros aplicativos.</li></ol></div><ul class="in-n"><li><b>Não achou o ícone?</b> Procure por “Diário” na lista de aplicativos. Segure o ícone e arraste para a tela inicial.</li><li><b>Usa o navegador da Samsung?</b> Toque nos três risquinhos, embaixo, depois em <b>Adicionar página a</b> e <b>Tela inicial</b>.</li><li>Os registros que você já fez no Chrome continuam aparecendo.</li></ul></div><div class="bkpanel" role="tabpanel" id="in-p-iphone" aria-labelledby="in-t-iphone" data-dev="iphone" hidden><div class="in-g"><div class="in-d in-iphone"><svg viewBox="0 0 200 260" role="img" aria-label="Safari no iPhone: botão Compartilhar na barra de baixo e a opção Adicionar à Tela de Início"><rect x="1.500" y="1.500" width="197" height="257" rx="24" fill="#fff" stroke="#5b737a" stroke-width="3"/><rect x="14" y="58" width="172" height="150" rx="10" fill="#dcebed"/><rect x="26" y="74" width="90" height="10" rx="5" fill="#a9c6ca"/><rect x="26" y="94" width="148" height="50" rx="8" fill="#bfd8dc"/><rect x="70" y="12" width="60" height="13" rx="6.500" fill="#14303a"/><rect x="14" y="96" width="172" height="112" rx="12" fill="#fff" stroke="#b9ccd0"/><rect x="26" y="108" width="80" height="8" rx="4" fill="#d5e0e2"/><rect x="18" y="126" width="164" height="32" rx="8" fill="#d3eef0"/><text x="28" y="146" font-size="11" font-weight="700" font-family="system-ui,sans-serif" fill="#14303a">Adicionar à Tela de Início</text><rect x="26" y="170" width="90" height="8" rx="4" fill="#d5e0e2"/><rect x="26" y="188" width="70" height="8" rx="4" fill="#d5e0e2"/><rect x="14" y="216" width="172" height="30" rx="15" fill="#e8eef0"/><g stroke="#0a6cd6" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(100 231)"><path d="M-4 -3H-7V9H7V-3H4M0 4V-11M-4 -7L0 -11L4 -7"/></g><path d="M34 226l-5 5 5 5" stroke="#5b737a" stroke-width="2.200" fill="none"/><g fill="#5b737a"><circle cx="160" cy="231" r="2.200"/><circle cx="167" cy="231" r="2.200"/><circle cx="174" cy="231" r="2.200"/></g><g transform="translate(83 40) scale(0.95)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><circle cx="124" cy="231" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="124" y="235.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">1</text></g><g><circle cx="180" cy="126" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="180" y="130.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">2</text></g><g><circle cx="136" cy="59" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="136" y="63.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">3</text></g></svg></div><ol class="in-p"><li>Abra o Diário no <b>Safari</b> e toque em <b>Compartilhar</b>, o quadrado com a seta para cima. Se ele não aparecer, toque nos <b>três pontinhos</b> primeiro.</li><li>Role a lista e toque em <b>Adicionar à Tela de Início</b>. Não apareceu? Toque em <b>Ver Mais</b>.</li><li>Deixe <b>Abrir como app web</b> ligado, se aparecer, e toque em <b>Adicionar</b>. O ícone aparece na tela de início.</li></ol></div><ul class="in-n"><li><b>Já tinha registros no Safari?</b> No iPhone, o ícone novo começa vazio. Antes, no Safari, abra <b>Cadastros › Cópia no servidor</b> e copie o seu código. Depois abra o Diário pelo ícone, toque em <b>Já tenho um código</b> e digite. Tudo volta.</li><li>Daí em diante, abra sempre pelo ícone.</li><li>No iPad, os passos são os mesmos.</li></ul></div><div class="bkpanel" role="tabpanel" id="in-p-pc" aria-labelledby="in-t-pc" data-dev="pc" hidden><div class="in-g"><div class="in-d in-pc"><svg viewBox="0 0 320 210" role="img" aria-label="Chrome ou Edge no computador: ícone de instalar no fim da barra de endereço, menu de três pontinhos e botão Instalar"><rect x="1.500" y="1.500" width="317" height="178" rx="12" fill="#fff" stroke="#5b737a" stroke-width="3"/><path d="M130 180h60l8 24h-76z" fill="#8fa5ab"/><rect x="14" y="14" width="258" height="26" rx="13" fill="#e8eef0"/><text x="28" y="31" font-size="11" font-family="system-ui,sans-serif" fill="#14303a">rscpeixoto.github.io/diario</text><g stroke="#0f5863" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M248 20h-8v11h18v-5M243 35h12M254 18v8m-3-3 3 3 3-3"/></g><g fill="#14303a"><circle cx="296" cy="20" r="2.600"/><circle cx="296" cy="27" r="2.600"/><circle cx="296" cy="34" r="2.600"/></g><rect x="14" y="50" width="292" height="116" rx="8" fill="#dcebed"/><rect x="138" y="58" width="150" height="86" rx="10" fill="#fff" stroke="#b9ccd0"/><text x="152" y="80" font-size="12" font-weight="700" font-family="system-ui,sans-serif" fill="#14303a">Instalar aplicativo?</text><g transform="translate(152 90) scale(0.65)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="206" y="112" width="70" height="24" rx="12" fill="#0f5863"/><text x="241" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">Instalar</text><g transform="translate(40 84) scale(1.2)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><circle cx="226" cy="27" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="226" y="31.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">1</text></g><g><circle cx="204" cy="112" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="204" y="116.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">2</text></g><g><circle cx="96" cy="92" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="96" y="96.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">3</text></g></svg></div><ol class="in-p"><li>Abra o Diário no <b>Google Chrome</b> ou no <b>Microsoft Edge</b>. No fim da barra de endereço, clique no <b>ícone de instalar</b>.</li><li>Clique em <b>Instalar</b>.</li><li>O Diário abre em uma janela só dele e fica no <b>menu Iniciar</b>. Se o navegador perguntar, marque para criar o atalho na <b>área de trabalho</b> ou na <b>barra de tarefas</b>.</li></ol></div><ul class="in-n"><li><b>Não viu o ícone no Chrome?</b> Clique nos três pontinhos, depois em <b>Transmitir, salvar e compartilhar</b> e <b>Instalar</b>.</li><li><b>Não viu o ícone no Edge?</b> Clique nos três pontinhos, depois em <b>Mais ferramentas</b>, <b>Aplicativos</b> e <b>Instalar este site como um aplicativo</b>.</li><li>Quer ver no computador os registros do celular? Use o seu código em <b>Já tenho um código</b>.</li><li>O Firefox pode não ter essa opção. Prefira o Chrome ou o Edge.</li></ul></div><p class="note" style="margin:12px 0 0">Quer mandar este passo a passo para alguém? <a style="color:var(--accent);font-weight:700" href="https://rscpeixoto.github.io/diario/guia.html" target="_blank" rel="noopener">Abrir o guia em uma página</a></p></div>
   </section>
 <section class="card" aria-labelledby="h-falta" id="card-falta">
         <h2 id="h-falta" class="ch"><button type="button" class="cardbtn" id="cb-falta" aria-expanded="false" aria-controls="cbody-falta"><span>Em falta <b class="fnum" id="cnt-falta" hidden></b></span><span class="chev" aria-hidden="true">▾</span></button></h2>
@@ -1179,7 +1184,7 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
       </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão C_v13 TESTE · consultório (base O_v67, atualizada com a v77)</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão C_v14 TESTE · consultório (base O_v67, atualizada com a v78)</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
@@ -6237,7 +6242,7 @@ $("med-cor").addEventListener("click", abreRoupas);
     var cod = extrai(txt); if (!cod) return Promise.reject(new Error("Não encontrei um código do consultório neste texto ou imagem."));
     return inflate(unb64u(cod.slice(PREFIXO.length))).catch(function () { throw new Error("O código está incompleto. Copie de novo, inteiro."); }).then(function (j) {
       var a = JSON.parse(j), cs = a[0], as = a[1], ds = a[2], ss = a[3], cred = JSON.parse(cs), d = JSON.parse(ds);
-      return Promise.resolve(cred.c ? window.DCchave(cred.c) : [adminPub]).then(function (ks) { return ks.reduce(function (r, k) { return r.then(function (ok) { return ok || verify(k, as, cs); }); }, Promise.resolve(false)); }).then(function (ok) {
+      return Promise.resolve(cred.c ? window.DCchave(cred.c) : adminPub ? [adminPub] : []).then(function (ks) { return ks.reduce(function (r, k) { return r.then(function (ok) { return ok || verify(k, as, cs); }); }, Promise.resolve(false)); }).then(function (ok) {
         if (!ok) throw new Error("Este código não foi emitido pelo seu consultório.");
         return verify(cred.k, ss, ds);
       }).then(function (ok) {
@@ -6324,7 +6329,7 @@ $("med-cor").addEventListener("click", abreRoupas);
 </script>
 <script>window.DS_CFG = { url: "https://diario-saves-default-rtdb.firebaseio.com" };</script>
 <script>window.DC_ADMIN = "BDliI2qvPoIfrObeuNZMG844iSUov3BRYHWT0DCclfD5vK0c4atQR5K8H0LFYZ7-FIM1jI5VRPps8J_9MjZVG5U";</script>
-<script>/* Modo consultório no diário do paciente: recebe o que o consultório envia por QR code ou código,
+<script>/* Acesso ao diário e modo consultório: 7 dias sem código; depois, só com o QR do consultório ou um código do administrador. Recebe o que o consultório envia por QR code ou código,
    controla o período de registros e cuida do que aparece quando o período termina. */
 (function () {
   "use strict";
@@ -6359,7 +6364,7 @@ $("med-cor").addEventListener("click", abreRoupas);
   function carregaRevog() {
     return DB.meta.get("dc-revog").then(function (r) { revog = r || []; }).then(function () {
       return fetch("revogados.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-        if (!j || !j.dados) return; return DC.verify(ADMIN, j.assinatura, j.dados).then(function (ok) { if (!ok) return; revog = JSON.parse(j.dados).revogados || []; return DB.meta.set("dc-revog", revog); });
+        if (!j || !j.dados || !ADMIN) return; return DC.verify(ADMIN, j.assinatura, j.dados).then(function (ok) { if (!ok) return; revog = JSON.parse(j.dados).revogados || []; return DB.meta.set("dc-revog", revog); });
       }).catch(function () {});
     });
   }
@@ -6378,13 +6383,31 @@ $("med-cor").addEventListener("click", abreRoupas);
         var v = ds.filter(function (d) { return d && d.t !== "del"; }).sort(function (a, b) { return a.dt < b.dt ? -1 : a.dt > b.dt ? 1 : a.em - b.em; }), ult = v[v.length - 1];
         estado.ate = ult ? ult.ate : null; if (ult) return maxDia(diaDe(ult.em)).then(function (m) { estado.hojeEf = m; });
       });
-    }).then(function () {
+    }).then(acesso).then(function () {
       estado.liberado = !!estado.ate; estado.vencido = !estado.ate || estado.hojeEf > estado.ate;
       raiz.classList.toggle("dc-bloq", !estado.liberado); raiz.classList.toggle("dc-vencido", estado.liberado && estado.vencido);
       window.DCtriste = estado.liberado && estado.vencido;
       pinta();
     });
   }
+
+  /* ---------- de onde vem o acesso: consultório (QR do atendimento), código de ativação ou os 7 dias iniciais ---------- */
+  var TESTE = 7, ac7 = null, DIA = 864e5;
+  function acesso() {
+    estado.cons = estado.ate; estado.tipo = estado.cons ? "cons" : ""; estado.bloq = false;
+    if (window.DC_LIVRE) { estado.ate = "2099-12-31"; estado.tipo = "livre"; return; }
+    return Promise.all([DB.meta.get("ac"), DB.meta.get("ds")]).then(function (r) {
+      ac7 = r[0] || null; var s = r[1], sv = s && s.ate ? diaDe(s.ate) : null; if (sv && s.bloq) { estado.bloq = true; sv = [sv, DC.somaDias(DC.hoje(), -1)].sort()[0]; }
+      /* quem já usava antes desta versão ganha 7 dias a partir de hoje */
+      if (ac7 || estado.cons || sv) return sv; return usava().then(function (u) { if (!u) return sv; ac7 = { dia: estado.hojeEf, ant: 1 }; return DB.meta.set("ac", ac7).then(function () { return sv; }); });
+    }).then(function (sv) {
+      var t7 = ac7 ? DC.somaDias(ac7.dia, TESTE) : null, m = [estado.cons || "", sv || "", t7 || ""].sort().pop();
+      estado.ate = m || null; estado.ativado = !!(estado.cons || sv); if (!m) return; estado.tipo = m === estado.cons ? "cons" : m === sv ? "codigo" : "teste";
+    });
+  }
+  /* o médico que já vem cadastrado e o perfil não contam como registro da pessoa */
+  function usava() { return DB.exportAll().then(function (o) { return Object.keys(o.colecoes || {}).some(function (k) { return k !== "perfil" && k !== "atendimentos" && Object.keys(o.colecoes[k] || {}).some(function (i) { return i !== "dr-joao-luiz-peixoto"; }); }); }); }
+  function comeca7() { ac7 = { dia: estado.hojeEf }; return DB.meta.set("ac", ac7).then(recalcula); }
 
   /* ---------- receber um código ---------- */
   function receber(texto) {
@@ -6462,22 +6485,76 @@ $("med-cor").addEventListener("click", abreRoupas);
     bx.appendChild(el("h2", "", titulo)); if (typeof corpo === "string") { var p = el("div", "dc-corpo"); p.innerHTML = corpo; bx.appendChild(p); } else bx.appendChild(corpo);
     var ln = el("div", "dc-bts"); function fecha() { bg.remove(); }
     (botoes || [{ t: "Fechar" }]).forEach(function (o) { var b = el("button", o.pri ? "primary" : "", o.t); b.type = "button"; b.addEventListener("click", function () { if (!o.manter) fecha(); if (o.f) o.f(fecha); }); ln.appendChild(b); });
-    bx.appendChild(ln); bg.appendChild(bx); bg.addEventListener("click", function (e) { if (e.target === bg && estado.liberado) fecha(); });
+    bx.appendChild(ln); bg.appendChild(bx); bg.addEventListener("click", function (e) { if (e.target === bg) fecha(); });
     document.body.appendChild(bg); var f = bx.querySelector("button.primary, button"); if (f) f.focus(); return { fecha: fecha, box: bx };
   }
   function aviso(t, erro, f) { janela(erro ? "Não deu certo" : "Pronto", "<p>" + esc(t) + "</p>", [{ t: "OK", pri: true, f: f }]); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function processa(txt) { return receber(txt).then(function (r) { aviso(r.msg, false, function () { if (window.DiarioSave && r.lib) window.DiarioSave.recebeu(r.lib, r.novo); }); }, function (e) { aviso(e && e.message || "Código inválido.", true); }); }
-  function lerCamera() { DCQR.camera(processa, function (e) { aviso(e.message, true); }); }
-  function lerImagem() {
-    var i = el("input"); i.type = "file"; i.accept = "image/*"; i.addEventListener("change", function () { if (i.files[0]) DCQR.lerImagem(i.files[0]).then(processa, function (e) { aviso(e.message, true); }); }); i.click();
+  /* aceita tudo: QR ou mensagem do consultório, link ou código de ativação (LIB) e o código do save */
+  function ativa(txt) {
+    if (DC.extrai(txt)) return processa(txt); var m = String(txt || "").toUpperCase().match(/LIB[-\s]?([0-9A-Z]{4})[-\s]?([0-9A-Z]{4})[-\s]?([0-9A-Z]{4})(?![0-9A-Z])/), S = window.DiarioSave, c = m ? "LIB-" + m[1] + "-" + m[2] + "-" + m[3] : String(txt || "").trim();
+    if (!S) return Promise.resolve(aviso("Este navegador não consegue conferir o código. Atualize o navegador ou use o Chrome.", true));
+    if (!m && c.replace(/[^0-9a-z]/gi, "").length !== 12) return Promise.resolve(aviso("Não reconheci este código. Confira cada letra, ou leia o QR code da folha.", true));
+    return S.qualquer(c).then(function (r) { return recalcula().then(function () { if (r) aviso(r); }); }, function (e) { aviso(e.code === "rede" ? "Sem internet agora. Conecte e tente de novo." : e.code === "servidor" ? "O servidor não respondeu. Tente de novo em instantes." : e.message, true); });
   }
-  function colar() {
-    var w = el("div"), ta = el("textarea"); ta.rows = 4; ta.placeholder = "Cole aqui a mensagem ou o código (começa com DA1.)"; ta.className = "dc-ta"; ta.setAttribute("aria-label", "Código do consultório");
-    w.appendChild(el("p", "", "Cole a mensagem que o consultório mandou por WhatsApp. Pode colar a mensagem inteira: o diário acha o código sozinho.")); w.appendChild(ta);
-    var j = janela("Colar código do consultório", w, [{ t: "Usar código", pri: true, manter: true, f: function (fecha) { if (!DC.extrai(ta.value)) { ta.focus(); return; } fecha(); processa(ta.value); } }, { t: "Cancelar" }]);
-    if (navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(function (t) { if (DC.extrai(t) && !ta.value) ta.value = t; }).catch(function () {});
-    setTimeout(function () { ta.focus(); }, 50); return j;
+  function telaAtivar() {
+    var w = el("div"), J; w.appendChild(el("p", "", "Use o QR code ou o código que você recebeu do consultório ou do administrador."));
+    function b(t, f, k) { var x = el("button", k || "", t); x.type = "button"; x.onclick = function () { J.fecha(); f(); }; return x; }
+    var l = el("div", "dc-gr"); l.appendChild(b("Ler QR code com a câmera", lerCamera, "primary")); l.appendChild(b("Usar foto do QR code", lerImagem)); w.appendChild(l);
+    var lb = el("label", "dc-lb", "Ou digite o código"), i = el("input", "dc-cod"); i.id = "dc-at-cod"; i.type = "text"; lb.htmlFor = i.id; i.placeholder = "LIB-XXXX-XXXX-XXXX"; i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("autocapitalize", "characters"); w.appendChild(lb); w.appendChild(i);
+    function usa() { if (!i.value.trim()) return i.focus(); var v = i.value; J.fecha(); ativa(v); } i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); usa(); } });
+    J = janela("Ativar o diário", w, [{ t: "Ativar com o código", pri: true, manter: true, f: usa }, { t: "Pedir um código", f: pedir }, { t: "Fechar" }]);
+  }
+
+  /* ---------- pedir um código: email pronto; quando o administrador aprova, o diário ativa sozinho ---------- */
+  var EM = "diariodeaplicacoes@gmail.com", ADM = "https://rscpeixoto.github.io/diario/admin/";
+  function pedir() {
+    var S = window.DiarioSave; if (!S) return aviso("Escreva para " + EM + " pedindo o seu código.");
+    DB.meta.get("pd").then(function (p) {
+      p = p || { i: S.novo20(), q: Date.now() };
+      var w = el("div"), no = p.i.slice(0, 4) + "-" + p.i.slice(4, 8), ms = el("p", "dc-pm"); ms.setAttribute("role", "status"); w.addEventListener("input", function () { ms.textContent = ""; });
+      w.appendChild(el("p", "", "Seu pedido vai por email para o administrador. Quando ele aprovar, o diário avisa aqui e ativa sozinho, sem você digitar nada."));
+      function cp(t, ph, tp, ac) { var l = el("label", "dc-lb", t), i = el("input"); i.type = tp; i.id = "pd" + ph.length + t.length; i.placeholder = ph; i.autocomplete = ac; l.htmlFor = i.id; w.appendChild(l); w.appendChild(i); return i; }
+      var n = cp("Seu nome", "Nome e sobrenome", "text", "name"), f = cp("Telefone (opcional)", "(31) 90000-0000", "tel", "tel"), c = cp("Consultório ou quem indicou (opcional)", "", "text", "off"), g = el("div", "dc-gr"); w.appendChild(g); w.appendChild(ms);
+      w.appendChild(el("p", "note", "Se você é paciente, também pode pedir o QR code no consultório, no seu próximo atendimento."));
+      function tx() { return "Olá! Quero um código para usar o Diário de Aplicações.\n\nNome: " + n.value.trim() + (f.value.trim() ? "\nTelefone: " + f.value.trim() : "") + (c.value.trim() ? "\nConsultório ou quem indicou: " + c.value.trim() : "") + "\n\nPedido nº " + no + "\n\nPara aprovar (só o administrador): " + ADM + "#PD-" + p.i + "\n" + (document.querySelector(".ver") || {}).textContent; }
+      function vai(e) {
+        if (!n.value.trim()) { if (e) e.preventDefault(); ms.className = "dc-pm err"; ms.textContent = "Escreva o seu nome antes."; n.focus(); return false; }
+        ms.className = "dc-pm"; ms.textContent = "Agora é só tocar em Enviar no seu email. Se ele não abriu, use “Copiar o pedido” e envie para " + EM + ".";
+        DB.meta.set("pd", p); if (!p.ok) S.pede("PUT", "pd/" + p.i, { em: { ".sv": "timestamp" } }).then(function () { p.ok = 1; DB.meta.set("pd", p); }, function () {}); return true;
+      }
+      function liga(t, h, k) { var a = el("a", "dc-lk" + (k ? " primary" : ""), t); a.setAttribute("role", "button"); a.href = "#"; if (!/^mailto/.test(h(""))) { a.target = "_blank"; a.rel = "noopener"; } a.addEventListener("click", function (e) { a.href = h(tx()); vai(e); }); g.appendChild(a); }
+      var E = encodeURIComponent, su = E("Diário de Aplicações - Pedido de código " + no);
+      liga("Enviar pedido por email", function (t) { return "mailto:" + EM + "?subject=" + su + "&body=" + E(t.replace(/\n/g, "\r\n")); }, true); liga("Enviar pelo Gmail", function (t) { return "https://mail.google.com/mail/?view=cm&fs=1&to=" + E(EM) + "&su=" + su + "&body=" + E(t); });
+      var cb = el("button", "", "Copiar o pedido"); cb.type = "button"; cb.onclick = function () { if (!vai()) return; navigator.clipboard && navigator.clipboard.writeText("Para: " + EM + "\n\n" + tx()).then(function () { ms.textContent = "Copiado. Cole em um email para " + EM + "."; }, function () { ms.textContent = "Não consegui copiar. Escreva para " + EM + " com o seu nome e o pedido nº " + no + "."; }); }; g.appendChild(cb);
+      janela("Pedir um código", w, [{ t: "Fechar" }]);
+    });
+  }
+  var olhando = false;
+  function olhaPedido() {
+    if (olhando || estado.ativado && !estado.vencido || window.DC_LIVRE || !window.DiarioSave) return; olhando = true;
+    DB.meta.get("pd").then(function (p) {
+      if (!p) return; var S = window.DiarioSave; if (!p.ok) return S.pede("PUT", "pd/" + p.i, { em: { ".sv": "timestamp" } }).then(function () { p.ok = 1; return DB.meta.set("pd", p); });
+      return S.pede("GET", "pd/" + p.i + "/t").then(function (t) { if (!t || document.querySelector(".ds-bg,.dc-jan,.cal-bg") || document.body.classList.contains("lock")) return; return S.usaLib(t, "Seu pedido foi aprovado").then(function (r) { if (r) { DB.meta.set("pd", null); aviso(r); } }, function (e) { if (e.code !== "rede" && e.code !== "servidor") DB.meta.set("pd", null); }); });
+    }).catch(function () {}).then(function () { olhando = false; });
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { olhaPedido(); recalcula(); } }); window.addEventListener("online", olhaPedido); setInterval(olhaPedido, 6e4);
+
+  /* aviso a quem já usava o diário sem código */
+  function avisa7() {
+    if (!ac7 || estado.ativado || estado.tipo !== "teste" || !window.DiarioSave) return; var falta = DC.entre(estado.hojeEf, estado.ate), qual = !ac7.av && ac7.ant ? 1 : falta >= 0 && falta <= 2 && (ac7.av || 0) < 2 ? 2 : 0; if (!qual) return;
+    window.DiarioSave.quandoLivre(1500, function () {
+      if (estado.ativado || estado.vencido) return; ac7.av = qual; DB.meta.set("ac", ac7);
+      janela(qual === 1 ? "Seu diário agora precisa de um código" : falta === 0 ? "Hoje é o último dia sem código" : "Faltam " + falta + (falta === 1 ? " dia" : " dias") + " para ativar", (qual === 1 ? "<p>O Diário de Aplicações passa a ser ativado com um código, dado pelo consultório no atendimento ou pelo administrador.</p>" : "") +
+        "<p>Você pode continuar registrando tudo até <b>" + DC.br(estado.ate) + "</b>.</p><p>Depois dessa data, seus registros continuam aqui para consultar e baixar. Só os registros novos precisam do código.</p>",
+        [{ t: "Pedir o código", pri: true, f: pedir }, { t: "Já tenho o código", f: telaAtivar }, { t: "Agora não" }]);
+    });
+  }
+
+  function lerCamera() { DCQR.camera(ativa, function (e) { aviso(e.message, true); }); }
+  function lerImagem() {
+    var i = el("input"); i.type = "file"; i.accept = "image/*"; i.addEventListener("change", function () { if (i.files[0]) DCQR.lerImagem(i.files[0]).then(ativa, function (e) { aviso(e.message, true); }); }); i.click();
   }
   function apagarRecebidos() {
     if (!estado.blocos.length) return aviso("Não há dados recebidos de atendimentos neste diário.");
@@ -6526,6 +6603,10 @@ $("med-cor").addEventListener("click", abreRoupas);
   function seguranca() { janela("Por que o acompanhamento importa", SEG, [{ t: "Entendi", pri: true }]); }
   function contaRegistros() { return DB.contar ? DB.contar() : 0; }
   function motiva(origem) {
+    if (!estado.cons || estado.bloq) {
+      var S7 = estado.tipo === "teste", ini = estado.bloq ? "<p>O administrador suspendeu o seu acesso.</p>" : "<p>" + (S7 ? "Os dias de uso sem código terminaram em <b>" : "Seu período terminou em <b>") + DC.br(estado.ate) + "</b>.</p>";
+      return janela(estado.bloq ? "Acesso suspenso" : S7 ? "Para registrar, ative o diário" : "Para registrar, renove o acesso", ini + "<p>Seus dados continuam aqui: você pode consultar e baixar tudo quando quiser. Para voltar a registrar, use um código do consultório ou do administrador.</p>", [{ t: "Ativar agora", pri: true, f: telaAtivar }, { t: "Pedir um código", f: pedir }, { t: "Fechar" }]);
+    }
     var n = contaRegistros(), t = '<p>Seu período de registros terminou em <b>' + DC.br(estado.ate) + "</b>. Seus dados continuam aqui: você pode consultar tudo quando quiser.</p>" +
       "<p>Você já construiu um caminho importante" + (n > 3 ? " — são " + n + " registros" : "") + ". Não deixe esse esforço se perder: <b>volte ao consultório</b> para continuar o acompanhamento e liberar um novo período no diário.</p>" +
       (origem === "lembrete" ? "<p>Já faz um tempo desde o fim do período. Que tal marcar o retorno hoje?</p>" : "");
@@ -6543,41 +6624,47 @@ $("med-cor").addEventListener("click", abreRoupas);
   /* ---------- telas ---------- */
   function pinta() {
     var c = $("dc-card"); if (!c) return; var st = $("dc-st"), ac = estado.acesso;
-    if (!estado.liberado) { st.innerHTML = "Aguardando o primeiro QR code do consultório."; }
+    if (!estado.liberado) { st.innerHTML = "Aguardando a ativação."; }
+    else if (estado.tipo === "livre") st.innerHTML = "Demonstração: tudo liberado. Aqui entram o peso, as medidas e as aplicações que o consultório envia por QR code.";
+    else if (estado.bloq) st.innerHTML = '<span class="dc-venc">Acesso suspenso pelo administrador.</span> Seus dados continuam aqui para consulta.';
+    else if (!estado.cons && estado.vencido) st.innerHTML = '<span class="dc-venc">' + (estado.tipo === "teste" ? "Os dias sem código terminaram em " : "Período encerrado em ") + DC.br(estado.ate) + ".</span> Seus dados continuam aqui para consulta. Para registrar, ative com um código.";
+    else if (estado.tipo === "teste") st.innerHTML = "Usando sem código até <b>" + DC.br(estado.ate) + "</b>. Ative para continuar registrando depois.";
     else if (estado.vencido) { st.innerHTML = '<span class="dc-venc">Período encerrado em ' + DC.br(estado.ate) + ".</span> Seus dados continuam aqui para consulta. Novos registros, só após o retorno ao consultório."; }
     else { var f = DC.entre(estado.hojeEf, estado.ate); st.innerHTML = "Pode registrar até <b>" + DC.br(estado.ate) + "</b> (" + (f === 0 ? "hoje é o último dia" : f === 1 ? "falta 1 dia" : "faltam " + f + " dias") + ")."; }
     $("dc-quem").textContent = ac && ac.p ? ac.p.n + (ac.p.r ? " · prontuário " + ac.p.r : "") : "";
     $("dc-apaga").hidden = !estado.blocos.length;
     var av = $("dc-inicio"); if (av) { var falta = estado.liberado && !estado.vencido ? DC.entre(estado.hojeEf, estado.ate) : null;
       av.hidden = !estado.liberado || (!estado.vencido && falta > 7);
-      av.textContent = estado.vencido ? "Período de registros encerrado em " + DC.br(estado.ate) + ". Toque para ver como voltar a registrar." : "Seu período de registros termina em " + DC.br(estado.ate) + (falta === 0 ? " (hoje)" : "") + ". Toque para ver.";
+      if (estado.tipo === "teste" && !estado.vencido) av.hidden = false; if (estado.tipo === "livre") av.hidden = true;
+      var fd = falta === 0 ? " (hoje é o último dia)" : falta === 1 ? " (falta 1 dia)" : " (faltam " + falta + " dias)";
+      av.textContent = estado.bloq ? "Acesso suspenso pelo administrador. Toque para ver." : !estado.cons || estado.tipo === "teste" ? (estado.vencido ? "Para voltar a registrar, ative o diário. Toque aqui." : estado.tipo === "teste" ? "Uso sem código até " + DC.br(estado.ate) + fd + ". Toque para ativar." : "Seu acesso vale até " + DC.br(estado.ate) + fd + ". Toque para renovar.") : estado.vencido ? "Período de registros encerrado em " + DC.br(estado.ate) + ". Toque para ver como voltar a registrar." : "Seu período de registros termina em " + DC.br(estado.ate) + (falta === 0 ? " (hoje)" : "") + ". Toque para ver.";
       av.classList.toggle("dc-v", !!estado.vencido); }
     if (!estado.liberado && !$("dc-gate")) portao(); if (estado.liberado && $("dc-gate")) $("dc-gate").remove();
   }
   function card() {
     var c = el("section", "card dc-card"); c.id = "dc-card"; c.setAttribute("aria-labelledby", "dc-h");
-    c.innerHTML = '<div class="comphead"><h2 id="dc-h">Consultório</h2></div><p class="dc-quem" id="dc-quem"></p><p class="dc-st" id="dc-st"></p>' +
-      '<div class="dc-bts"><button type="button" class="primary" id="dc-ler">Ler QR code</button><button type="button" id="dc-img">QR de uma imagem</button></div>' +
+    c.innerHTML = '<div class="comphead"><h2 id="dc-h">Consultório e acesso</h2></div><p class="dc-quem" id="dc-quem"></p><p class="dc-st" id="dc-st"></p>' +
+      '<div class="dc-bts"><button type="button" class="primary" id="dc-ler">Ler QR code</button><button type="button" id="dc-img">QR de uma imagem</button><button type="button" id="dc-pede">Pedir um código</button></div>' +
       '<div class="dc-bts"><button type="button" id="dc-hist">Histórico – recebido por QR code</button></div>' +
-      '<label class="dc-lb" for="dc-pr">Prorrogar prazo</label><div class="dc-pr"><input id="dc-pr" type="text" placeholder="Cole aqui o código recebido por WhatsApp" autocomplete="off"><button type="button" id="dc-pr-ok">Usar</button></div>' +
+      '<label class="dc-lb" for="dc-pr">Digitar ou colar um código</label><div class="dc-pr"><input id="dc-pr" type="text" placeholder="Código da folha ou do WhatsApp" autocomplete="off"><button type="button" id="dc-pr-ok">Usar</button></div>' +
       '<div class="dc-bts"><button type="button" id="dc-apaga" class="dc-sec">Apagar dados recebidos em atendimento</button><button type="button" id="dc-seg" class="dc-sec">Por que o acompanhamento importa</button></div>';
     var lugar = $("dc-lugar"); if (lugar) lugar.appendChild(c); else { var hero = $("hero"); hero.parentNode.insertBefore(c, hero.nextSibling); }
-    var av = el("button", "dc-inicio"); av.type = "button"; av.id = "dc-inicio"; av.hidden = true; av.onclick = function () { var b = document.querySelector('[data-ir="consultorio"]'); if (b) b.click(); };
+    var av = el("button", "dc-inicio"); av.type = "button"; av.id = "dc-inicio"; av.hidden = true; av.onclick = function () { if (!estado.cons || estado.tipo === "teste") return estado.bloq ? motiva() : telaAtivar(); var b = document.querySelector('[data-ir="consultorio"]'); if (b) b.click(); };
     var hero2 = $("hero"); hero2.parentNode.insertBefore(av, hero2.nextSibling);
     $("dc-ler").onclick = lerCamera; $("dc-hist").onclick = historico; $("dc-img").onclick = lerImagem; $("dc-apaga").onclick = apagarRecebidos; $("dc-seg").onclick = seguranca;
-    $("dc-pr-ok").onclick = function () { var v = $("dc-pr").value; if (!DC.extrai(v)) return colar(); $("dc-pr").value = ""; processa(v); };
+    $("dc-pr-ok").onclick = function () { var v = $("dc-pr").value; if (!v.trim()) return $("dc-pr").focus(); $("dc-pr").value = ""; ativa(v); }; $("dc-pede").onclick = pedir; $("dc-pede").hidden = !!window.DC_LIVRE;
   }
   function portao() {
     var g = el("div", "dc-gate"); g.id = "dc-gate"; g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-labelledby", "dc-gt");
-    g.innerHTML = '<div class="dc-gbox"><img src="icon-192.png" alt="" width="72" height="72"><h1 id="dc-gt">Diário de Aplicações</h1><p>Este diário é liberado pelo seu consultório para quem está em acompanhamento.</p><p><b>Leia o QR code que você recebeu no atendimento.</b></p>' +
-      '<div class="dc-gbts"><button type="button" class="primary" id="dc-g1">Ler QR com a câmera</button><button type="button" id="dc-g2">Escolher imagem do QR</button><button type="button" id="dc-g3">Colar código</button><button type="button" id="dc-g4" hidden>Já tenho o código do meu save</button></div>' +
-      '<p class="dc-gnota">Trocou de celular? Digite o código do seu save, ou leia o QR do último atendimento e traga o arquivo com os seus dados.</p></div>';
+    g.innerHTML = '<div class="dc-gbox"><img src="icon-192.png" alt="" width="72" height="72"><h1 id="dc-gt">Diário de Aplicações</h1><p>Recebeu um QR code ou um código? Ative o diário agora.</p>' +
+      '<div class="dc-gbts"><button type="button" class="primary" id="dc-g1">Ativar agora</button><button type="button" id="dc-g2">Usar 7 dias sem código</button><button type="button" id="dc-g3">Já usei em outro aparelho</button></div>' +
+      '<p class="dc-gnota">Sem código, você registra tudo por 7 dias. Depois, continua vendo e baixando os seus dados, e ativa quando quiser. <button type="button" class="dc-gl" id="dc-g4">Pedir um código</button></p></div>';
     document.body.appendChild(g);
-    $("dc-g1").onclick = lerCamera; $("dc-g2").onclick = lerImagem; $("dc-g3").onclick = colar; if (window.DS_CFG && window.DS_CFG.url) { $("dc-g4").hidden = false; $("dc-g4").onclick = function () { if (window.DiarioSave) window.DiarioSave.telaCodigo(); }; }
+    $("dc-g1").onclick = telaAtivar; $("dc-g2").onclick = comeca7; $("dc-g4").onclick = pedir; $("dc-g3").onclick = function () { if (window.DiarioSave) window.DiarioSave.telaCodigo(); };
   }
   /* lembrete a cada 30 dias depois do fim do período */
   function lembrete() {
-    if (!estado.liberado || !estado.vencido) return;
+    if (!estado.liberado || !estado.vencido || estado.bloq) return;
     DB.meta.get("dc-lembrete").then(function (u) { if (u && Date.now() - u < 30 * 864e5) return; DB.meta.set("dc-lembrete", Date.now()); motiva("lembrete"); });
   }
   /* código que chegou pelo link (aberto pela câmera do celular ou pelo WhatsApp) */
@@ -6586,14 +6673,14 @@ $("med-cor").addEventListener("click", abreRoupas);
     history.replaceState(null, "", location.pathname + location.search);
     var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), app = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
     if (ios && !app) {
-      janela("Código do consultório", "<p>Se você usa o diário pelo <b>ícone na tela de início</b>, copie o código e cole lá, em <b>Consultório › Prorrogar prazo</b>.</p><p>Se você usa o diário aqui no navegador, toque em “Usar aqui”.</p>",
+      janela("Código do consultório", "<p>Se você usa o diário pelo <b>ícone na tela de início</b>, copie o código, abra por lá, toque em <b>Consultório</b> e cole em <b>Digitar ou colar um código</b>. Primeira vez? Toque em <b>Ativar agora</b>.</p><p>Se você usa o diário aqui no navegador, toque em “Usar aqui”.</p>",
         [{ t: "Copiar código", pri: true, f: function () { navigator.clipboard && navigator.clipboard.writeText(cod); } }, { t: "Usar aqui", f: function () { processa(cod); } }, { t: "Cancelar" }]);
     } else processa(cod);
   }
   var esp = 0; function depois() { clearTimeout(esp); esp = setTimeout(recalcula, 120); }
-  DB.ready.then(function () { card(); return carregaRevog(); }).then(recalcula).then(function () { DB.collection(COL).onSnapshot(depois); doLink(); lembrete(); });
+  DB.ready.then(function () { card(); return carregaRevog(); }).then(recalcula).then(function () { DB.collection(COL).onSnapshot(depois); doLink(); lembrete(); avisa7(); setTimeout(olhaPedido, 1200); });
   window.addEventListener("hashchange", doLink);
-  window.DiarioConsultorio = { estado: estado, receber: receber, recalcula: recalcula, historico: historico };
+  window.DiarioConsultorio = { estado: estado, receber: receber, recalcula: recalcula, historico: historico, ativar: telaAtivar, pedir: pedir, ativa: ativa };
 })();
 </script>
 <script>if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) { navigator.serviceWorker.register("sw.js").catch(function () {}); }</script>
@@ -6812,14 +6899,17 @@ $("med-cor").addEventListener("click", abreRoupas);
     if (n) st.sujo = true; return n;
   }
   function guarda() { return DB.meta.set("ds", st); }
+  /* a validade do código também diz até quando o diário aceita registros */
+  function mudou() { if (window.DiarioConsultorio) window.DiarioConsultorio.recalcula(); }
+  function parado() { return new Promise(function (k) { (function v() { if (ocupado) return setTimeout(v, 150); k(); })(); }); }
 
   /* ---------- sincronização ---------- */
   /* o administrador pode suspender ou excluir um save: o aparelho continua com os dados dele */
   function confere() { return pede("GET", "l/" + st.id).then(function (o) { if (o && o.b) { st.bloq = o.x ? "x" : o.b; throw erro("bloq"); } delete st.bloq; }); }
   /* o servidor anota só datas: início, uso e última mudança */
   function presenca(salvou, novo, tam) {
-    if (!st.avi) return;
-    if (!salvou && Date.now() - (st.pres || 0) < 6 * 36e5) return; var c = {}, p = "p/" + st.id + "/", T = { ".sv": "timestamp" };
+    if (!st.avi) return Promise.resolve();
+    if (!salvou && Date.now() - (st.pres || 0) < 6 * 36e5) return Promise.resolve(); var c = {}, p = "p/" + st.id + "/", T = { ".sv": "timestamp" };
     c[p + "o"] = T; if (salvou) { c[p + "m"] = T; c[p + "z"] = tam; } if (novo) c[p + "c"] = T;
     return pede("PATCH", "", c).then(function () { st.pres = Date.now(); return guarda(); }, function () {});
   }
@@ -6878,12 +6968,13 @@ $("med-cor").addEventListener("click", abreRoupas);
     ocupado = true; pinta(); clearTimeout(tRep);
     return locais().then(function (L) { if (anota(L, Date.now())) return guarda(); }).then(confere).then(usaLiberacoes).then(abreVaga).then(function (tem) {
       if (!tem) { falha = st.fim ? "fim" : "vaga"; return guarda(); }
+      if (st.so) { falha = ""; tent = 0; return presenca(false).then(guarda); }                    // ativado sem cópia: nenhum registro sai do aparelho
       return rodada(0).then(function () { st.ok = Date.now(); falha = ""; tent = 0; return guarda(); });
     }).catch(function (e) {
       falha = e && e.code || "erro"; if (falha === "apagado") return desliga(true); if (falha === "bloq") return guarda();
       if (window.console && falha === "erro") console.warn("save", e);
     }).then(function () {
-      ocupado = false; pinta(); avisosPrazo();
+      ocupado = false; pinta(); mudou(); avisosPrazo();
       if (denovo) { denovo = false; agenda(1500); }
       else if (falha && falha !== "fim" && falha !== "bloq" && st) { tent++; if (tent < 7) tRep = setTimeout(sincroniza, Math.min(3e5, 4000 * Math.pow(2, tent))); }
     });
@@ -6891,9 +6982,9 @@ $("med-cor").addEventListener("click", abreRoupas);
   function agenda(ms) { if (!st) return; clearTimeout(tEsp); tEsp = setTimeout(sincroniza, ms || 4000); }
 
   /* ---------- criar, entrar, desligar ---------- */
-  function criar(cod) {
+  function criar(cod, so) {
     cod = cod || novo();
-    return deriva(cod).then(function (d) { st = { cod: cod, id: d.id, k: d.k, n: 0, m: {}, ate: 0, ok: 0, noar: false, avi: 1 }; return guarda(); }).then(function () { sincroniza(); return cod; });
+    return deriva(cod).then(function (d) { st = { cod: cod, id: d.id, k: d.k, n: 0, m: {}, ate: 0, ok: 0, noar: false, avi: 1, so: so ? 1 : 0 }; return guarda(); }).then(function () { sincroniza(); return cod; });
   }
   function entrar(txt) {
     var cod = limpo(txt); if (!valido(cod)) return Promise.reject(erro("formato", "O código tem 12 letras e números. Confira e digite de novo."));
@@ -6907,7 +6998,7 @@ $("med-cor").addEventListener("click", abreRoupas);
       });
     });
   }
-  function desliga(deLonge) { st = null; falha = ""; clearTimeout(tEsp); return Promise.all([DB.meta.set("ds", null), DB.meta.set("ds-nao", 9)]).then(function () { pinta(); if (deLonge) janela("Save apagado", ["O save foi apagado em outro aparelho. Os dados deste aparelho continuam aqui, mas não há mais cópia no servidor."], [{ t: "Entendi", pri: true }]); }); }
+  function desliga(deLonge) { if (st && st.ate) { st.so = 1; st.sujo = true; } else st = null; falha = ""; clearTimeout(tEsp); return Promise.all([DB.meta.set("ds", st), DB.meta.set("ds-nao", 9)]).then(function () { pinta(); mudou(); if (deLonge) janela("Save apagado", ["O save foi apagado em outro aparelho. Os dados deste aparelho continuam aqui, mas não há mais cópia no servidor."], [{ t: "Entendi", pri: true }]); }); }
   function apagar() { return pede("GET", "s/" + st.id + "/n").then(function (n) { return pede("PUT", "s/" + st.id, { n: (+n || 0) + 1, t: { ".sv": "timestamp" }, x: true }); }).then(function () { return desliga(false); }); }
 
   /* ---------- janelas ---------- */
@@ -6960,14 +7051,41 @@ $("med-cor").addEventListener("click", abreRoupas);
     var n = DB.contar ? DB.contar() : 0;
     campo("Já tenho um código", "Digite o código do seu save. Tudo o que está guardado nele vem para este aparelho." + (n ? " Os registros que já estão aqui serão juntados aos do save." : ""), "XXXX-XXXX-XXXX", "Trazer meus dados", function (v) { return entrar(v).then(function (q) { return "Seus dados estão neste aparelho: " + q + " itens. A partir de agora, a cópia é automática aqui também."; }); });
   }
-  function usaLib(v) {
-    var t = limpo(v); if (!valido(t)) return Promise.reject(erro("formato", "O código de liberação tem 12 letras e números depois de LIB."));
+  var AUT = "A cópia vai embaralhada. Sem o seu código ninguém lê, nem o consultório, e o seu nome não aparece no servidor, que é do Google e fica nos Estados Unidos. O servidor anota só as datas de criação, de uso e de mudança, para o administrador cuidar dos acessos. Ao escolher a cópia automática, você autoriza guardar essa cópia dos seus dados de saúde. Você pode apagar quando quiser.";
+  function usaLib(v, tit) {
+    var t = limpo(v); if (!valido(t)) return Promise.reject(erro("formato", "O código de ativação tem 12 letras e números depois de LIB."));
     return pede("GET", "a/" + t + "/ate").then(function (a) {
-      if (!a) throw erro("nada", "Não encontrei esta liberação. Confira cada letra ou fale com quem enviou.");
-      return junta(t).then(function () { if (!st) { setTimeout(function () { convite(null, "Liberação recebida"); }, 100); return ""; } st.recusada = false; return sincroniza().then(function () { if (st.recusada) throw erro("usada", "Esta liberação já foi usada em outro save. Peça uma nova."); if (st.bloq) throw erro("bloq", "Sua cópia no servidor está suspensa pelo administrador."); return "Sua cópia no servidor vale até " + dt(st.ate) + "."; }); });
+      if (!a) throw erro("nada", "Não encontrei este código. Confira cada letra ou fale com quem enviou.");
+      if (a < Date.now()) throw erro("vencida", "Este código venceu em " + dt(a) + ". Peça um novo.");
+      if (!st) { setTimeout(function () { escolhe(t, a, tit); }, 100); return ""; }
+      return junta(t).then(parado).then(function () { st.recusada = false; return sincroniza(); }).then(function () {
+        if (st.recusada) throw erro("usada", "Este código já foi usado por outra pessoa ou em outro aparelho. Peça um novo."); if (st.bloq) throw erro("bloq", "Seu acesso está suspenso pelo administrador."); return "Seu diário está liberado até " + dt(st.ate) + ".";
+      });
     });
   }
-  function telaLib() { campo("Código de liberação", "Digite o código que você recebeu (começa com LIB). Ele autoriza criar ou renovar a sua cópia no servidor.", "LIB-XXXX-XXXX-XXXX", "Usar", usaLib); }
+  /* primeira ativação deste aparelho */
+  function escolhe(t, a, tit) {
+    janela(tit || "Código aceito", ["Seu diário fica liberado até " + dt(a) + ".", "Quer também a cópia automática no servidor? Se você trocar ou perder o aparelho, basta digitar o seu código e tudo volta.", el("p", "ds-mini", AUT)],
+      [{ t: "Ativar com cópia automática", pri: true, f: function () { ativaNovo(t, false); } }, { t: "Ativar sem cópia", f: function () { ativaNovo(t, true); } }, { t: "Já tenho o meu código, de outro aparelho", f: function () { junta(t).then(telaCodigo); } }]);
+  }
+  function ativaNovo(t, so) {
+    return junta(t).then(function () { return criar(null, so); }).then(parado).then(function () {
+      if (st && st.recusada && !st.ate) { st = null; return DB.meta.set("ds", null).then(function () { pinta(); mudou(); janela("Este código já foi usado", ["Cada código serve para uma pessoa. Se foi você que usou, em outro aparelho, toque em “Já tenho o meu código” e digite o código do seu save.", "Se não, peça um novo a quem enviou."], [{ t: "Já tenho o meu código", pri: true, f: telaCodigo }, { t: "Fechar" }]); }); }
+      if (!st.ate) return janela("Falta só a internet", ["O código está guardado. Assim que a internet voltar, o diário termina a ativação sozinho."], [{ t: "OK", pri: true }]);
+      if (so) janela("Diário ativado", ["Você pode registrar até " + dt(st.ate) + ".", "Seus registros ficam só neste aparelho. Se quiser, ligue a cópia automática depois, em Cadastros › Cópia no servidor."], [{ t: "Começar", pri: true }]); else mostraCodigo(true);
+    });
+  }
+  function liga() {
+    janela("Ligar a cópia automática", ["O diário guarda sozinho uma cópia dos seus registros no servidor. Se você trocar ou perder o aparelho, basta digitar o seu código e tudo volta.", el("p", "ds-mini", AUT)], [{ t: "Ligar e ver o meu código", pri: true, f: function () {
+      pede("GET", "s/" + st.id + "/n").then(function (n) { st.n = +n || 0; st.so = 0; st.sujo = true; st.av = ""; return guarda(); }).then(sincroniza).then(function () { mostraCodigo(true); }, function () { janela("Não deu certo", "Sem internet agora. Tente de novo em instantes.", [{ t: "OK", pri: true }]); });
+    } }, { t: "Agora não" }]);
+  }
+  /* código digitado sem dizer de que tipo é: ativação (LIB) ou o código do save da própria pessoa */
+  function qualquer(v) {
+    var t = limpo(v); if (/\bLIB\b/i.test(String(v)) || !valido(t)) return usaLib(v);
+    return pede("GET", "a/" + t + "/ate").then(function (a) { return a ? usaLib(t) : entrar(t).then(function (q) { return "Seus dados estão neste aparelho: " + q + " itens. A partir de agora, a cópia é automática aqui também."; }); });
+  }
+  function telaLib() { campo("Código de ativação", "Digite o código que você recebeu (começa com LIB). Ele libera o diário e a sua cópia no servidor.", "LIB-XXXX-XXXX-XXXX", "Usar", usaLib); }
   /* acesso que chegou por link ou pelo QR code do administrador: …/diario/#LIB-XXXX-XXXX-XXXX */
   function avisa() {
     if (!st || st.avi) return; st.avi = 1; guarda();
@@ -6978,10 +7096,9 @@ $("med-cor").addEventListener("click", abreRoupas);
     history.replaceState(null, "", location.pathname + location.search);
     var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), app = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
     function usa() { usaLib(c).then(function (r) { if (r) janela("Pronto", r, [{ t: "OK", pri: true }]); }, function (e) { janela("Não deu certo", e.code === "rede" ? "Sem internet agora. Abra o link de novo quando a internet voltar." : e.message || "Tente de novo em instantes.", [{ t: "OK", pri: true }]); }); }
-    quandoLivre(300, function () {
-      janela("Você recebeu um acesso", ["Este acesso libera a cópia automática do seu diário no servidor.", ios && !app ? "Se você usa o diário pelo ícone na tela de início, copie o código e use lá, em Cadastros › Cópia no servidor › Tenho uma liberação." : "Toque em “Usar neste aparelho” para continuar."],
-        [{ t: "Usar neste aparelho", pri: true, f: usa }].concat(ios && !app ? [{ t: "Copiar o código", f: function () { navigator.clipboard && navigator.clipboard.writeText(c); } }] : [], [{ t: "Agora não" }]));
-    });
+    if (!ios || app) return usa();
+    janela("Você recebeu um acesso", ["Este código libera o seu diário.", "No iPhone, o ícone da tela de início guarda os dados separado do navegador. Se você usa ou vai usar pelo ícone, copie o código, abra por lá e toque em “Ativar agora”."],
+      [{ t: "Copiar o código", pri: true, f: function () { navigator.clipboard && navigator.clipboard.writeText(c); } }, { t: "Usar aqui no navegador", f: usa }, { t: "Agora não" }]);
   }
   function telaApagar() {
     janela("Apagar o save do servidor?", ["A cópia no servidor é apagada agora e não pode ser recuperada. Os outros aparelhos que usam este código também param de salvar.", "Os registros deste aparelho continuam aqui."], [{ t: "Manter o save", pri: true }, { t: "Apagar do servidor", f: function () { apagar().then(function () { janela("Save apagado", "A cópia saiu do servidor. Seus registros continuam neste aparelho.", [{ t: "OK", pri: true }]); }, function () { janela("Não deu certo", "Não consegui falar com o servidor. Nada foi apagado. Tente de novo em instantes.", [{ t: "OK", pri: true }]); }); } }]);
@@ -6990,7 +7107,8 @@ $("med-cor").addEventListener("click", abreRoupas);
   /* ---------- avisos de validade: na virada, 30 e 7 dias antes de apagar ---------- */
   function avisosPrazo() {
     if (!st || !st.ate || document.body.classList.contains("lock") || document.querySelector(".ds-bg,.dc-jan")) return; var ag = Date.now(), some = st.ate + GUARDA, falta = Math.ceil((some - ag) / DIA);
-    if (st.bloq) { if (st.av !== "b" + st.bloq) { st.av = "b" + st.bloq; guarda(); janela(st.bloq === "x" ? "Cópia no servidor excluída" : "Cópia no servidor suspensa", [st.bloq === "x" ? "O administrador excluiu a sua cópia do servidor." : "O administrador suspendeu a sua cópia no servidor. Sem mudança, ela será apagada em " + dt(st.bloq) + ".", "Os registros deste aparelho continuam aqui e o diário funciona igual. Se achar que é engano, fale com quem liberou o seu acesso."], [{ t: "Entendi", pri: true }]); } return; }
+    if (st.bloq) { if (st.av !== "b" + st.bloq) { st.av = "b" + st.bloq; guarda(); janela(st.bloq === "x" ? "Cópia no servidor excluída" : "Acesso suspenso", [st.bloq === "x" ? "O administrador excluiu a sua cópia do servidor." : "O administrador suspendeu o seu acesso. Sem mudança, a cópia no servidor será apagada em " + dt(st.bloq) + ".", "Os registros deste aparelho continuam aqui para consulta, mas não dá para registrar. Se achar que é engano, fale com quem liberou o seu acesso."], [{ t: "Entendi", pri: true }]); } return; }
+    if (st.so) return;
     if (st.fim) { if (st.av !== "fim") { st.av = "fim"; guarda(); janela("O save foi apagado do servidor", ["O período de 6 meses sem renovação terminou, e a cópia do servidor foi apagada.", "Os registros deste aparelho continuam aqui. Baixe todos os dados e fale com o consultório para voltar a ter a cópia automática."], [{ t: "Entendi", pri: true }]); } return; }
     if (ag < st.ate) return; var et = st.ate + ":" + (falta <= 7 ? 7 : falta <= 30 ? 30 : 0); if (st.av === et) return; st.av = et; guarda();
     janela("Não perca todos os seus dados!", ["Seu período de acesso terminou em " + dt(st.ate) + ".", "Sem renovação, a cópia no servidor será apagada em " + dt(some) + (falta <= 30 ? " (" + (falta <= 1 ? "falta 1 dia" : "faltam " + falta + " dias") + ")" : "") + " e não poderá ser recuperada.", "Para manter, volte ao consultório e renove. O que está neste aparelho continua aqui."], [{ t: "Entendi", pri: true }, { t: "Tenho uma liberação", f: telaLib }]);
@@ -7004,7 +7122,11 @@ $("med-cor").addEventListener("click", abreRoupas);
     if (!st) {
       s.textContent = "Guarde uma cópia automática e protegida por um código só seu. Se trocar ou perder o aparelho, é só digitar o código e tudo volta.";
       if (livre > Date.now() || ped.length) bt("Criar meu código", function () { convite(null); }, "primary");
-      bt("Já tenho um código", telaCodigo); bt("Tenho uma liberação do consultório", telaLib); return;
+      bt("Já tenho um código", telaCodigo); bt("Tenho um código de ativação", telaLib); return;
+    }
+    if (st.so && falha !== "bloq") {
+      s.textContent = (st.ate ? "Diário liberado até " + dt(st.ate) + ". " : "") + "A cópia automática está desligada: seus registros ficam só neste aparelho.";
+      bt("Ligar a cópia automática", liga, "primary"); bt("Tenho um código novo", telaLib); return;
     }
     s.textContent = ocupado ? "Salvando…" : falha === "vaga" ? (ped.length ? "Seu código está pronto. A primeira cópia sobe assim que o consultório confirmar a liberação." : "Ainda não há cópia no servidor: falta a liberação do consultório.") : falha === "bloq" ? (st.bloq === "x" ? "Sua cópia no servidor foi excluída pelo administrador." : "Sua cópia no servidor está suspensa pelo administrador.") + " Os registros deste aparelho continuam aqui." : falha === "fim" ? "A cópia no servidor foi apagada porque o período não foi renovado. Os registros deste aparelho continuam aqui." :
       falha ? (st.ok ? "Última cópia: " + quando(st.ok) + ". " : "Ainda não há cópia no servidor. ") + (falha === "rede" ? "Sem internet agora; o diário salva sozinho quando ela voltar." : "O diário vai tentar de novo sozinho.") : st.ok ? "Tudo salvo no servidor. Última cópia: " + quando(st.ok) + "." : "Preparando a primeira cópia…";
@@ -7019,7 +7141,7 @@ $("med-cor").addEventListener("click", abreRoupas);
     var bk = $("backup-card"); if (bk) bk.parentNode.insertBefore(c, bk); else document.body.appendChild(c);
     var css = el("style"); css.textContent = ".ds-card h2{margin:0 0 6px}.ds-st{margin:0 0 12px;line-height:1.5}.ds-ate{display:block;margin-top:4px;font-size:.92em;opacity:.8}.ds-bts{display:flex;flex-wrap:wrap;gap:10px}.ds-bts button{flex:1 1 150px;min-height:46px}" +
       ".ds-bg{position:fixed;inset:0;z-index:2147483000;background:rgba(5,25,30,.6);display:flex;align-items:center;justify-content:center;padding:16px}.ds-box{background:var(--surface,var(--card,#fff));color:var(--fg,var(--ink,#14303a));border-radius:20px;width:min(100%,460px);max-height:92vh;max-height:92dvh;overflow:auto;padding:22px 20px 18px;box-shadow:0 18px 60px rgba(0,0,0,.4)}.ds-box h2{margin:0 0 12px;font-size:1.3rem;line-height:1.25}.ds-box p{margin:0 0 12px;line-height:1.5}.ds-box .ds-bts{margin-top:16px;flex-direction:column}.ds-box .ds-bts button{flex:none;width:100%}" +
-      ".ds-cod{font:700 clamp(1.35rem,7vw,1.95rem)/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;text-align:center;padding:18px 6px;border:2px solid var(--accent,#0f7c82);border-radius:14px;margin:0 0 14px;user-select:all;-webkit-user-select:all;white-space:nowrap}.ds-in{width:100%;box-sizing:border-box;font:600 1.15rem ui-monospace,Menlo,Consolas,monospace;padding:14px 12px;text-transform:uppercase}.ds-msg{min-height:1.5em;margin:8px 0 0!important}.ds-msg.err{color:var(--danger,#b3261e);font-weight:600}";
+      ".ds-cod{font:700 clamp(1.35rem,7vw,1.95rem)/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;text-align:center;padding:18px 6px;border:2px solid var(--accent,#0f7c82);border-radius:14px;margin:0 0 14px;user-select:all;-webkit-user-select:all;white-space:nowrap}.ds-in{width:100%;box-sizing:border-box;font:600 1.15rem ui-monospace,Menlo,Consolas,monospace;padding:14px 12px;text-transform:uppercase}.ds-mini{font-size:.86em;opacity:.85}.ds-msg{min-height:1.5em;margin:8px 0 0!important}.ds-msg.err{color:var(--danger,#b3261e);font-weight:600}";
     document.head.appendChild(css);
   }
 
@@ -7051,7 +7173,7 @@ $("med-cor").addEventListener("click", abreRoupas);
       naoQuis = 1; DB.meta.set("ds-nao", 1); quandoLivre(2500, function () { convite(cp); });
     }, function () {});
   });
-  window.DiarioSave = { recebeu: recebeu, telaCodigo: telaCodigo, sincroniza: sincroniza, criar: criar, entrar: entrar, apagar: apagar, novo: novo, mostraCod: mostraCod, estado: function () { return { st: st, falha: falha, ped: ped, ocupado: ocupado }; } };
+  window.DiarioSave = { usaLib: usaLib, qualquer: qualquer, pede: pede, novo20: function () { return (novo() + novo()).slice(0, 20); }, janela: janela, quandoLivre: quandoLivre, recebeu: recebeu, telaCodigo: telaCodigo, sincroniza: sincroniza, criar: criar, entrar: entrar, apagar: apagar, novo: novo, mostraCod: mostraCod, estado: function () { return { st: st, falha: falha, ped: ped, ocupado: ocupado }; } };
 })();
 </script>
 <style>/* v72: tela de roupas */#mc-op{--rps:color-mix(in srgb,var(--fg) 8%,var(--surface));color:var(--fg);line-height:1.35}#mc-op *{box-sizing:border-box;min-width:0}#mc-op button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:center}#mc-op button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}#mc-op h2,#mc-op h3,#mc-op p{margin:0}#mc-op svg{display:block;min-width:0!important}#m-cor #mc-orig{margin-top:18px}#mc-op .lh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}#mc-op .lh h2{font-size:18px;font-weight:800}#mc-op .sort{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:14px;background:var(--accent);color:var(--accent-fg);font-weight:800;font-size:15px}#mc-op .lks{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 14px;padding:3px 20px}#mc-op .lk{flex:0 0 84px;border-radius:16px;background:#c9e1ee;overflow:hidden;font-size:13px;font-weight:700;box-shadow:0 0 0 2.5px #0000}#mc-op .lk svg{height:108px;width:100%;margin-top:5px}#mc-op .lk b{display:block;background:var(--rps);padding:6px 2px;line-height:1.1}#mc-op .lk[aria-pressed=true]{box-shadow:0 0 0 3px var(--accent)}#mc-op .cols{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:12px;align-items:start}#mc-op .bon{position:sticky;top:78px;border-radius:22px;overflow:hidden;background:radial-gradient(130% 30% at 50% 100%,#5d8f86 98%,#0000),#c9e1ee;padding:14px 0 8px}#mc-op .bon svg{width:100%;height:auto;max-height:64vh}#mc-op .par{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin:8px 6px 0;background:var(--surface);border-radius:13px;padding:3px}#mc-op .par button{min-height:38px;border-radius:10px;font-size:14px;font-weight:700}#mc-op .par [aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}#mc-op .pecas{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--rps);border-radius:16px;padding:3px;margin-bottom:12px}#mc-op .pecas button{min-height:58px;border-radius:13px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;font-weight:700}#mc-op .pecas svg{width:30px;height:30px}#mc-op .pecas [aria-pressed=true]{background:var(--surface);box-shadow:0 0 0 2.5px var(--accent)}#mc-op .sec+.sec{margin-top:18px}#mc-op .sec h3{font-size:18px;font-weight:800;margin-bottom:8px}#mc-op .ln{border-radius:16px;background:var(--rps);margin-top:7px;overflow:hidden}#mc-op .lt{display:grid;grid-template-columns:44px 1fr 44px;align-items:stretch;min-height:60px}#mc-op .st{font-size:28px;font-weight:700;color:var(--accent);line-height:1}#mc-op .me{display:grid;justify-items:center;align-content:center;text-align:center;font-weight:800;font-size:15px;line-height:1.12;gap:3px;padding:7px 0}#mc-op .me small{font-weight:500;font-size:13px;color:var(--muted)}#mc-op .am{width:44px;height:20px;border-radius:7px;overflow:hidden;box-shadow:inset 0 0 0 1.5px #0003;display:block}#mc-op .am svg{width:44px;height:44px;margin-top:-12px}#mc-op .tds{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 3px;padding:4px 5px 12px}#mc-op .dot{width:36px;height:40px;display:grid;place-items:center}#mc-op .dot i{width:29px;height:29px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #0003,0 0 0 1px #fff3}#mc-op .dot[aria-checked=true] i{box-shadow:0 0 0 3px var(--rps),0 0 0 6px var(--accent)}#mc-op .tx{min-height:40px;padding:0 12px;border-radius:12px;background:var(--surface);font-size:14px;font-weight:700}#mc-op .tx[aria-checked=true]{background:var(--accent);color:var(--accent-fg)}#mc-op .es{width:58px;hyphens:auto;font-size:13px;line-height:1.05;display:grid;justify-items:center;gap:4px;align-content:start;margin-bottom:3px}#mc-op .es span{width:46px;height:46px;border-radius:13px;overflow:hidden}#mc-op .es svg{width:46px;height:46px}#mc-op .es[aria-checked=true] span{outline:3px solid var(--accent);outline-offset:2px}#mc-op .es[aria-checked=true]{font-weight:800}#mc-op .dica{font-size:14px;color:var(--muted);margin-top:12px}#mc-op .bon,#mc-op .lk svg{color:#14303a}#mc-op .bon .par{color:var(--fg)}#mc-op .par button,#mc-op .pecas button{display:grid;place-items:center;align-content:center}#mc-op .lk b{color:var(--fg)}#mc-op .bon svg{overflow:hidden}#mc-op .st{display:grid;place-items:center}#mc-op .tx{display:grid;place-items:center}#mc-op [aria-pressed=true]:is(.par button),#mc-op .tx[aria-checked=true]{color:var(--accent-fg)}@media(max-width:360px){#mc-op .pecas button{font-size:12px}#mc-op .par button{font-size:11.5px}#mc-op .par{margin-left:4px;margin-right:4px}}#mc-op .sort{white-space:nowrap}#mc-op .sort svg{width:20px!important;height:20px!important;flex:none}#mc-op .pecas button{font-size:12.5px}</style>
