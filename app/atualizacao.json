@@ -1,4 +1,4 @@
 {
- "dados": "{\"seq\":29,\"nome\":\"O_v81-APP29\",\"minBuild\":7,\"novidades\":[\"Ao ativar o diário, os botões explicam melhor cada opção: completo, somente no celular ou restaurar os dados de outro aparelho.\",\"Seus registros continuam iguais.\"],\"arquivos\":[{\"nome\":\"index.html\",\"sha256\":\"29063f5c5cf7e8c7fa549fde6c787c3c332f7ad5c0ddaff49156f2144abd2b9a\"},{\"nome\":\"nativo.js\",\"sha256\":\"08792bc226cfcbb7acd5741a03eca7be8cb9d34172f8c60a046c8adc63e4f76b\"},{\"nome\":\"icon-192.png\",\"sha256\":\"5ee34866d8a26ec3512bca5bb310852b8c89e29d5672d6f5c09418a8d3b7f25f\"}]}",
- "assinatura": "Rv0F7RrPPMokyly9rCoylR2AMSDxulUHHEHgGbs8f5pwrVLxqXs+3J6qmDNf+yfxXrBMY+AMkOB9LBow/+PIfw=="
+ "dados": "{\"seq\":30,\"nome\":\"O_v82-APP30\",\"minBuild\":7,\"novidades\":[\"Na primeira tela, “Pedir um código” agora é um botão grande, mais fácil de achar.\",\"Seus registros continuam iguais.\"],\"arquivos\":[{\"nome\":\"index.html\",\"sha256\":\"b844b6421dd26812c919436ac96b4a3cd3b6682bcd8cc360c6b7f13dc8afaf89\"},{\"nome\":\"nativo.js\",\"sha256\":\"658e74a0acaceefdcbc8adc5f8f2eec1b661cc761ac3beb6fa9aeafb59dfa3fa\"},{\"nome\":\"icon-192.png\",\"sha256\":\"5ee34866d8a26ec3512bca5bb310852b8c89e29d5672d6f5c09418a8d3b7f25f\"}]}",
+ "assinatura": "YZSnU0OPNMwprSYxFOIz/StkEXAVS3db0mE9k+C5ZIv7EEQTTwdgquxmtGsXa/TFP56PRTy8W5OslqPsTFHZBw=="
 }

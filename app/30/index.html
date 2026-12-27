@@ -1145,7 +1145,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
       </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão O_v80-APP28</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão O_v82-APP30</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
@@ -6715,8 +6715,8 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
   function portao() {
     var g = el("div", "dc-gate"); g.id = "dc-gate"; g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-labelledby", "dc-gt");
     g.innerHTML = '<div class="dc-gbox"><img src="icon-192.png" alt="" width="72" height="72"><h1 id="dc-gt">Diário de Aplicações</h1><p>Recebeu um QR code ou um código? Ative o diário agora.</p>' +
-      '<div class="dc-gbts"><button type="button" class="primary" id="dc-g1">Ativar agora</button><button type="button" id="dc-g2">Usar 7 dias sem código</button><button type="button" id="dc-g3">Já usei em outro aparelho</button></div>' +
-      '<p class="dc-gnota">Sem código, você registra tudo por 7 dias. Depois, continua vendo e baixando os seus dados, e ativa quando quiser. <button type="button" class="dc-gl" id="dc-g4">Pedir um código</button></p></div>';
+      '<div class="dc-gbts"><button type="button" class="primary" id="dc-g1">Ativar agora</button><button type="button" id="dc-g4">Pedir um código</button><button type="button" id="dc-g2">Usar 7 dias sem código</button><button type="button" id="dc-g3">Já usei em outro aparelho</button></div>' +
+      '<p class="dc-gnota">Sem código, você registra tudo por 7 dias. Depois, continua vendo e baixando os seus dados, e ativa quando quiser.</p></div>';
     document.body.appendChild(g);
     $("dc-g1").onclick = telaAtivar; $("dc-g2").onclick = comeca7; $("dc-g4").onclick = pedir; $("dc-g3").onclick = function () { if (window.DiarioSave) window.DiarioSave.telaCodigo(); };
   }
@@ -7078,7 +7078,7 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
       "A cópia vai embaralhada. Sem o seu código ninguém lê, nem o consultório, e o seu nome não aparece no servidor, que é do Google e fica nos Estados Unidos. O servidor anota só as datas de criação, de uso e de mudança da cópia, para o administrador cuidar dos acessos.",
       "Guarde bem o código: se você perder, ninguém consegue recuperar.",
       "Ao tocar em “Criar meu código”, você autoriza guardar essa cópia dos seus dados de saúde. Você pode apagar quando quiser."],
-      [{ t: "Criar meu código", pri: true, f: function () { criar(cod).then(function () { DB.meta.set("ds-codpend", null); mostraCodigo(true); }); } }, { t: "Já tenho o meu código, de outro aparelho", f: function () { telaCodigo(); } }, { t: "Agora não", f: function () { if (cod) DB.meta.set("ds-codpend", cod); } }]);
+      [{ t: "Criar meu código", pri: true, f: function () { criar(cod).then(function () { DB.meta.set("ds-codpend", null); mostraCodigo(true); }); } }, { t: "Tenho um código de outro aparelho, quero restaurar meus dados", f: function () { telaCodigo(); } }, { t: "Agora não", f: function () { if (cod) DB.meta.set("ds-codpend", cod); } }]);
   }
   function mostraCodigo(primeiro) {
     var c = el("div", "ds-cod", mostraCod(st.cod)); c.setAttribute("aria-label", "Código: " + st.cod.split("").join(" "));
@@ -7107,7 +7107,7 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
   }
   function telaCodigo() {
     var n = DB.contar ? DB.contar() : 0;
-    campo("Já tenho o meu código", "Digite o código do seu save. Tudo o que está guardado nele vem para este aparelho." + (n ? " Os registros que já estão aqui serão juntados aos do save." : ""), "XXXX-XXXX-XXXX", "Trazer meus dados", function (v) { return entrar(v).then(function (q) { return "Seus dados estão neste aparelho: " + q + " itens. A partir de agora, a cópia é automática aqui também."; }); });
+    campo("Restaurar meus dados", "Digite o código do seu save. Tudo o que está guardado nele vem para este aparelho." + (n ? " Os registros que já estão aqui serão juntados aos do save." : ""), "XXXX-XXXX-XXXX", "Trazer meus dados", function (v) { return entrar(v).then(function (q) { return "Seus dados estão neste aparelho: " + q + " itens. A partir de agora, a cópia é automática aqui também."; }); });
   }
   var AUT = "A cópia vai embaralhada. Sem o seu código ninguém lê, nem o consultório, e o seu nome não aparece no servidor, que é do Google e fica nos Estados Unidos. O servidor anota só as datas de criação, de uso e de mudança, para o administrador cuidar dos acessos. Ao escolher a cópia automática, você autoriza guardar essa cópia dos seus dados de saúde. Você pode apagar quando quiser.";
   function usaLib(v, tit) {
@@ -7124,13 +7124,14 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
   /* primeira ativação deste aparelho */
   /* de quem veio o código: o pedido de renovação volta para o mesmo consultório */
   function origem(t) { return pede("GET", "a/" + t + "/c").then(function (c) { if (st && c) { st.c = c; return guarda(); } }, function () {}); }
+  function el2(b, t) { var p = el("p"); p.appendChild(el("b", "", b)); p.appendChild(document.createTextNode(t)); return p; }
   function escolhe(t, a, tit) {
-    janela(tit || "Código aceito", ["Seu diário fica liberado até " + dt(a) + ".", "Quer também a cópia automática no servidor? Se você trocar ou perder o aparelho, basta digitar o seu código e tudo volta.", el("p", "ds-mini", AUT)],
-      [{ t: "Ativar com cópia automática", pri: true, f: function () { ativaNovo(t, false); } }, { t: "Ativar sem cópia", f: function () { ativaNovo(t, true); } }, { t: "Já tenho o meu código, de outro aparelho", f: function () { junta(t).then(telaCodigo); } }]);
+    janela(tit || "Código aceito", ["Seu diário fica liberado até " + dt(a) + ".", el2("Ativar Completo:", " seus registros ficam no celular e também em uma cópia automática no servidor. Se você trocar ou perder o aparelho, basta digitar o seu código e tudo volta."), el2("Somente no celular:", " sem cópia. Se você perder o aparelho, perde os registros. Dá para ligar a cópia depois, em Cadastros."), el("p", "ds-mini", AUT.replace("a cópia automática, você", "“Ativar Completo”, você"))],
+      [{ t: "Ativar Completo (Recomendado)", pri: true, f: function () { ativaNovo(t, false); } }, { t: "Ativar com salvamento somente no celular", f: function () { ativaNovo(t, true); } }, { t: "Tenho um código de outro aparelho, quero restaurar meus dados", f: function () { junta(t).then(telaCodigo); } }]);
   }
   function ativaNovo(t, so) {
     return junta(t).then(function () { return criar(null, so); }).then(parado).then(function () {
-      if (st && st.recusada && !st.ate) { st = null; return DB.meta.set("ds", null).then(function () { pinta(); mudou(); janela("Este código já foi usado", ["Cada código serve para uma pessoa. Se foi você que usou, em outro aparelho, toque em “Já tenho o meu código” e digite o código do seu save.", "Se não, peça um novo a quem enviou."], [{ t: "Já tenho o meu código", pri: true, f: telaCodigo }, { t: "Fechar" }]); }); }
+      if (st && st.recusada && !st.ate) { st = null; return DB.meta.set("ds", null).then(function () { pinta(); mudou(); janela("Este código já foi usado", ["Cada código serve para uma pessoa. Se foi você que usou, em outro aparelho, toque em “Tenho um código de outro aparelho” e digite o código do seu save.", "Se não, peça um novo a quem enviou."], [{ t: "Tenho um código de outro aparelho, quero restaurar meus dados", pri: true, f: telaCodigo }, { t: "Fechar" }]); }); }
       origem(t).then(mudou);
       if (!st.ate) return janela("Falta só a internet", ["O código está guardado. Assim que a internet voltar, o diário termina a ativação sozinho."], [{ t: "OK", pri: true }]);
       if (so) janela("Diário ativado", ["Você pode registrar até " + dt(st.ate) + ".", "Seus registros ficam só neste aparelho. Se quiser, ligue a cópia automática depois, em Cadastros › Cópia no servidor."], [{ t: "Começar", pri: true }]); else mostraCodigo(true);

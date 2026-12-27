@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DEMONSTRAÇÃO_v81_PROTEGIDA</title>
+<title>DEMONSTRAÇÃO_v82_PROTEGIDA</title>
 <meta name="theme-color" content="#bfe2f7">
 <meta name="claude:search" content="Demonstração do Diário de Aplicações, com dados fictícios: resumo do peso, gráfico, medidas do corpo, calendário, compromissos e registros, com seis estilos visuais à escolha na engrenagem. Nada do que se digita aqui fica guardado.">
 <style>
@@ -1150,7 +1150,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
       </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão D_v81_P</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão D_v82_P</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
@@ -6742,8 +6742,8 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
   function portao() {
     var g = el("div", "dc-gate"); g.id = "dc-gate"; g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-labelledby", "dc-gt");
     g.innerHTML = '<div class="dc-gbox"><img src="icon-192.png" alt="" width="72" height="72"><h1 id="dc-gt">Diário de Aplicações</h1><p>Recebeu um QR code ou um código? Ative o diário agora.</p>' +
-      '<div class="dc-gbts"><button type="button" class="primary" id="dc-g1">Ativar agora</button><button type="button" id="dc-g2">Usar 7 dias sem código</button><button type="button" id="dc-g3">Já usei em outro aparelho</button></div>' +
-      '<p class="dc-gnota">Sem código, você registra tudo por 7 dias. Depois, continua vendo e baixando os seus dados, e ativa quando quiser. <button type="button" class="dc-gl" id="dc-g4">Pedir um código</button></p></div>';
+      '<div class="dc-gbts"><button type="button" class="primary" id="dc-g1">Ativar agora</button><button type="button" id="dc-g4">Pedir um código</button><button type="button" id="dc-g2">Usar 7 dias sem código</button><button type="button" id="dc-g3">Já usei em outro aparelho</button></div>' +
+      '<p class="dc-gnota">Sem código, você registra tudo por 7 dias. Depois, continua vendo e baixando os seus dados, e ativa quando quiser.</p></div>';
     document.body.appendChild(g);
     $("dc-g1").onclick = telaAtivar; $("dc-g2").onclick = comeca7; $("dc-g4").onclick = pedir; $("dc-g3").onclick = function () { if (window.DiarioSave) window.DiarioSave.telaCodigo(); };
   }
