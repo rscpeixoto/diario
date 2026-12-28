@@ -1,4 +1,4 @@
 {
- "dados": "{\"seq\":30,\"nome\":\"O_v82-APP30\",\"minBuild\":7,\"novidades\":[\"Na primeira tela, “Pedir um código” agora é um botão grande, mais fácil de achar.\",\"Seus registros continuam iguais.\"],\"arquivos\":[{\"nome\":\"index.html\",\"sha256\":\"b844b6421dd26812c919436ac96b4a3cd3b6682bcd8cc360c6b7f13dc8afaf89\"},{\"nome\":\"nativo.js\",\"sha256\":\"658e74a0acaceefdcbc8adc5f8f2eec1b661cc761ac3beb6fa9aeafb59dfa3fa\"},{\"nome\":\"icon-192.png\",\"sha256\":\"5ee34866d8a26ec3512bca5bb310852b8c89e29d5672d6f5c09418a8d3b7f25f\"}]}",
- "assinatura": "YZSnU0OPNMwprSYxFOIz/StkEXAVS3db0mE9k+C5ZIv7EEQTTwdgquxmtGsXa/TFP56PRTy8W5OslqPsTFHZBw=="
+ "dados": "{\"seq\":31,\"nome\":\"O_v83-APP31\",\"minBuild\":7,\"novidades\":[\"A explicação da Relação Cintura-Quadril e a do IMC agora combinam com o resultado mostrado no quadro.\",\"Os nomes do menu de baixo não encostam mais uns nos outros.\",\"Seus registros continuam iguais.\"],\"arquivos\":[{\"nome\":\"index.html\",\"sha256\":\"69e33929c05fe99df1ceee7b3bbba9c69c60e1fed3e1082a4701f52fded667a9\"},{\"nome\":\"nativo.js\",\"sha256\":\"11b4581d2d8d443d1690c9567439f05ca8eda8b0ca0434688cfe7db112ba2056\"},{\"nome\":\"icon-192.png\",\"sha256\":\"5ee34866d8a26ec3512bca5bb310852b8c89e29d5672d6f5c09418a8d3b7f25f\"}]}",
+ "assinatura": "Pz0gvVu+GnfBbhHgRcEr/SYjaeIigHhR5glCfj+2BoLuHrEyfUblALV3vLEcj7s4BWr4BqaPPYqzI4KP2vm/FA=="
 }
