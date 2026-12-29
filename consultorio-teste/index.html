@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Consultório (teste C_v21) · Diário de Aplicações</title>
+<title>Consultório (teste C_v22) · Diário de Aplicações</title>
 <link rel="icon" href="../icon-192.png">
 <style>
 :root{--bg:#eef4f5;--card:#fff;--tx:#14303a;--sub:#4d6670;--pri:#0f7c82;--pri2:#0b5f64;--bd:#cfdfe2;--err:#b3261e;--ok:#1d7a3a;--warn:#9a5b00;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -45,6 +45,9 @@ code.cod{display:block;word-break:break-all;font-size:12px;background:#f2f5f6;bo
 .sx{display:flex;align-items:center;gap:8px;margin:10px 0 2px;flex-wrap:wrap}.sx span{font-weight:700}.sx button[aria-pressed=true]{background:#0f5863;border-color:#0f5863;color:#fff}
 #md-nota{margin:6px 0 12px}#medidas{align-items:start;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.mdt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;min-height:36px}.mdt label{margin:0}.mdt .mini{white-space:nowrap}
 .cm{margin-top:8px;border:1px solid #cfdcdf;border-radius:12px;padding:10px;display:grid;gap:10px;background:#f6fafa}.cm.oculto,.md.oculto{display:none}#medidas>.cm{grid-column:1/-1;margin-top:0}@media(min-width:700px){#medidas>.cm{grid-template-columns:240px 1fr;align-items:start;gap:18px;padding:14px}}.cm img{width:100%;max-width:240px;height:auto;border-radius:10px;margin:0 auto;display:block}.cm p{margin:0 0 6px;font-size:15px;line-height:1.45}
+/* v86: convite por link */
+.cvp{border:1px solid #cfdcdf;border-radius:12px;padding:12px 14px;margin:10px 0}.cvp .linha{margin-top:8px}.cvpin{font-size:30px;font-weight:700;letter-spacing:.08em;margin:6px 0 0;font-variant-numeric:tabular-nums}#cv-qrb{margin-top:10px}#cv-qrb svg{max-width:240px;height:auto}
+.so-conv #selo-teste,.so-conv #v-entrar>.card:not(:has(#conv-det)),.so-conv .conv-m,.so-conv #conv-det>summary,.so-conv #conv-det>.nota{display:none}body:not(.so-conv) #conv-volta{display:none}
 </style>
 </head>
 <body>
@@ -82,15 +85,16 @@ code.cod{display:block;word-break:break-all;font-size:12px;background:#f2f5f6;bo
   </div>
   <div class="card">
     <details id="conv-det"><summary>Instalar um convite neste computador</summary>
-      <p class="nota">O responsável pelo consultório gera um convite e um PIN para cada pessoa. Cole o convite, digite o PIN e crie a sua senha.</p>
-      <label for="conv-cod">Convite</label><textarea id="conv-cod" rows="3"></textarea>
+      <p class="nota">O responsável pelo consultório gera um convite e um PIN para cada pessoa. Abra o link que você recebeu, ou cole-o aqui, digite o PIN e crie a sua senha.</p>
+      <div id="conv-ola"></div>
+      <div class="conv-m"><label for="conv-cod">Link do convite</label><textarea id="conv-cod" rows="3"></textarea></div>
       <div class="grid" style="margin-top:10px">
         <div><label for="conv-pin">PIN do convite</label><input id="conv-pin" type="password" inputmode="numeric"></div>
         <div><label for="conv-s1">Crie sua senha</label><input id="conv-s1" type="password" autocomplete="new-password"></div>
         <div><label for="conv-s2">Repita a senha</label><input id="conv-s2" type="password" autocomplete="new-password"></div>
       </div>
-      <div class="linha"><button type="button" class="pri" id="conv-ok">Instalar</button></div>
-      <p class="nota" style="margin-top:14px">É o responsável e trocou de computador? <label for="arq-ok" style="display:inline;text-decoration:underline;cursor:pointer">Usar o arquivo da chave</label><input id="arq-ok" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"></p>
+      <div class="linha"><button type="button" class="pri" id="conv-ok">Criar minha senha</button><button type="button" id="conv-volta">Voltar</button></div>
+      <p class="nota conv-m" style="margin-top:14px">É o responsável e trocou de computador? <label for="arq-ok" style="display:inline;text-decoration:underline;cursor:pointer">Usar o arquivo da chave</label><input id="arq-ok" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"></p>
       <div class="msg" id="conv-msg" role="status" aria-live="polite"></div>
     </details>
   </div>
@@ -206,17 +210,22 @@ code.cod{display:block;word-break:break-all;font-size:12px;background:#f2f5f6;bo
   <section class="aba oculto" id="a-ad">
     <div class="card">
       <h2>Convidar uma pessoa</h2>
-      <p class="nota">Cada pessoa recebe um convite e um PIN. No computador dela, em “Instalar um convite”, ela cola o convite, digita o PIN e cria a própria senha. Você não fica sabendo a senha dela.</p>
+      <p class="nota">Preencha o nome e a função. Você recebe um link e um PIN para mandar pelo WhatsApp. A pessoa abre o link no aparelho em que vai trabalhar, digita o PIN e cria a própria senha. Você não fica sabendo a senha dela.</p>
       <div class="grid">
         <div><label for="cv-nome">Nome</label><input id="cv-nome" placeholder="ex.: Ana Paula"></div>
         <div><label for="cv-f">Função</label><select id="cv-f"><option value="func">Funcionário(a)</option><option value="med">Médico(a)</option></select></div>
         <div><label for="cv-l">Máximo de dias a mais</label><input id="cv-l" type="number" min="0" value="60"></div>
         <div><label for="cv-r">Retorno em no máximo (dias)</label><input id="cv-r" type="number" min="1" value="180"></div>
-        <div><label for="cv-pin">PIN (6 números ou mais)</label><input id="cv-pin" inputmode="numeric"></div>
       </div>
       <p class="nota">Médicos e o responsável não têm limite. Os limites valem só para funcionários.</p>
       <div class="linha"><button type="button" class="pri" id="cv-ok">Gerar convite</button></div>
-      <div id="cv-res" class="oculto" style="margin-top:12px"><label>Convite (copie e envie à pessoa; o PIN, mande separado)</label><code class="cod" id="cv-cod"></code><div class="linha"><button type="button" id="cv-copia">Copiar convite</button></div></div>
+      <div id="cv-res" class="oculto" style="margin-top:12px">
+        <h3 id="cv-tit"></h3>
+        <div class="cvp"><b>1. Mande o link</b><div class="linha"><button type="button" class="pri" id="cv-w1">Enviar link pelo WhatsApp</button><button type="button" id="cv-c1">Copiar link</button></div></div>
+        <div class="cvp"><b>2. Mande o PIN em outra mensagem</b><div class="cvpin" id="cv-pin"></div><div class="linha"><button type="button" class="pri" id="cv-w2">Enviar PIN pelo WhatsApp</button><button type="button" id="cv-c2">Copiar PIN</button></div><p class="nota">O ideal é dizer o PIN pessoalmente ou por telefone. Ele não aparece de novo: se perder, gere outro convite.</p></div>
+        <div class="cvp"><b>A pessoa está com você?</b><div class="linha"><button type="button" id="cv-aqui">Instalar neste aparelho</button><button type="button" id="cv-qr" aria-expanded="false">Mostrar QR code</button></div><div id="cv-qrb" class="oculto"></div></div>
+        <p class="nota" id="cv-val"></p>
+        <details><summary>O link não abriu? Usar o código comprido</summary><p class="nota">É o mesmo convite escrito por extenso. A pessoa abre a página do consultório, toca em “Instalar um convite neste computador” e cola o código.</p><code class="cod" id="cv-cod"></code><div class="linha"><button type="button" id="cv-copia">Copiar código</button></div></details></div>
       <div class="msg" id="cv-msg" role="status" aria-live="polite"></div>
     </div>
     <div class="card">
@@ -626,7 +635,7 @@ window.FolhaAtiva = function (o) {
 })();
 </script>
 <script>
-var CFG = {"saveUrl": "https://diario-saves-default-rtdb.firebaseio.com", "teste": true, "versao": "C_v21", "prefixo": "dct-", "adminPub": "BDliI2qvPoIfrObeuNZMG844iSUov3BRYHWT0DCclfD5vK0c4atQR5K8H0LFYZ7-FIM1jI5VRPps8J_9MjZVG5U", "adminBlob": {"s": "HPs-MyQsIonqV_vLfkQE5g", "v": "kr45ZPB6vU9mRWD9", "i": 310000, "c": "90Vq4FnCD8dDi_MJf1re3L62Ydov-3Efv856eQPu7_pO14DVA4NinRFEoAZxmpeOBegb-yX7OOvyzYcH9HopUpgH1aklga6oR8Z2Y3JbPxAu5eNoHaftcSumeNpX5BIMHYai56nmFIG9ihARbdo6thuT61XtJnaDnGECpEZyZQAdGXEIpQyWt4SWq1HeivPJ4W_fckP70ovAcQ"}, "demoContas": [{"c": "{\"n\":\"Ana Paula\",\"f\":\"func\",\"l\":60,\"r\":180,\"k\":\"BMVvypAI5bC6hR7ecTyCRKSJEvzyvsTO7VxUKLxlGcRJQuL6X20AniGUFTXqvA1dO4cbLOKdPYJNXbggdhGCDnM\",\"i\":\"FMxa73xTkpwt\",\"e\":1797829136856}", "a": "C0zST41DzonDcV0W0ev-8RRY6Sfvn_JzajS2r-WtLVzwwI1fRdwsNRjA0wPJBUrDSO45y9HL7igsZ2Mkxy8Gug", "kb": {"s": "_atYxXBxXlpaR8WA5cgF3Q", "v": "UjqylVcILMZyC0uF", "i": 310000, "c": "V1FSuSmzjn3DoQhz4PzskQCOFPfJqL_r6g55JF9XZeLec8jEi-ja9sMmHYHdDiYbKXhyUVh98FnGuk78pCWQLEsl55Md5AfbtuNIk8iJKnv2a1vakV6uuoU03pzln9UsoEeQhUSPnWml1GjdOg3nyCCu6GNA1kGNSJLL6sNNU_HKRgyRygPFkhYS_HNOr4S1NKwVzCIQRmdYig"}}, {"c": "{\"n\":\"Bruno Costa\",\"f\":\"func\",\"l\":60,\"r\":180,\"k\":\"BInEpYWEWu7_EnhxxGi4QxckJegmRkNezf8EMmxnP8Y8ZlprRNxC_H2zUe51a_Mc9DBSOYai5I6lJLxTxm2QDfQ\",\"i\":\"JkPmM34JN5VP\",\"e\":1797829136898}", "a": "fmerkw00GmphKfJ_P83yHuQJUr7pzLzQnbuejYI9-6M0KfWiT5tBd4ViEsXiKvnTQBrULyLrJoFvK1Sxc-P-oA", "kb": {"s": "MIPe7EjVvDyLRX30-ScE4w", "v": "BQ2Wk6tMR15o4_rS", "i": 310000, "c": "uIHCvdnNaby8ZnLnepM8o2uCw2fGtlMAtZztaGLcXtbxbYQNgnBy1F3fhI6rnTJGFtqv9jhDNA-4jwEdr6IagYpxhQ3EB1f6PMR3mB8e-83-ygZOQI1Ks3M6QXLhdoxtACZZJb8PTveFPP-1JVSYRGa16vH7kH6Nw5JM7uKJb5-r6lWfd3w_p1SQxr-_4ICyZ2sKhCkSHoX9sQ"}}, {"c": "{\"n\":\"Dr João Luiz\",\"f\":\"med\",\"l\":null,\"r\":null,\"k\":\"BDZlnrHClWK_s4KcS5ivfKzEnF2gA9sJcnjArIxNaRry3aR3MKBEwY0Bz89eTcG9uaUHEr_kBHOAI_v5ag_bylY\",\"i\":\"P8X3f8-B7Wki\",\"e\":1797829136937}", "a": "FFwA3_1ss4-z2w6cM4NgDQTOJQsRvuTruaWa4U7yUsxNuE8NdG0FA7RPfqa8PNSh5dA7aW8qJTuiOAt-iHo9rA", "kb": {"s": "-qI4-MbCNZw3G3oughxl5Q", "v": "HUWXCEdvaGZf00Qs", "i": 310000, "c": "nKVhH2U6OpRP9t2fsF_FchvvW-OkjPJiu5jz7m8KCiHJBIgMIkAVS_b6wVXq7d89gWvfuJQ7-zBGtvngeObGSI2jTc1xJdNoJDKkEBM6Q_Qs9KWNE6FvZ4n-xP-8Ual3_qgNmKa4Zzyk5fdtonZoc4g6yPMGYPjhdeIpIHOtqPSMRQmJWHxOvaUVI0sA2PnqP8MFV9b0ypMGsA"}}], "medicos": ["Dr João Luiz"], "meds": ["Complexo B", "Tirzepatida", "Vitamina B12", "Vitamina D3"], "pacienteUrl": "https://rscpeixoto.github.io/diario/paciente-teste/", "dica": "senhas da demonstração — Administrador: <b>admin123</b> · Ana Paula: <b>ana123</b> · Bruno Costa: <b>bruno123</b> · Dr João Luiz: <b>joao123</b>. Os funcionários podem liberar até 60 dias a mais; médico e administrador, sem limite."};
+var CFG = {"saveUrl": "https://diario-saves-default-rtdb.firebaseio.com", "teste": true, "versao": "C_v22", "prefixo": "dct-", "adminPub": "BDliI2qvPoIfrObeuNZMG844iSUov3BRYHWT0DCclfD5vK0c4atQR5K8H0LFYZ7-FIM1jI5VRPps8J_9MjZVG5U", "adminBlob": {"s": "HPs-MyQsIonqV_vLfkQE5g", "v": "kr45ZPB6vU9mRWD9", "i": 310000, "c": "90Vq4FnCD8dDi_MJf1re3L62Ydov-3Efv856eQPu7_pO14DVA4NinRFEoAZxmpeOBegb-yX7OOvyzYcH9HopUpgH1aklga6oR8Z2Y3JbPxAu5eNoHaftcSumeNpX5BIMHYai56nmFIG9ihARbdo6thuT61XtJnaDnGECpEZyZQAdGXEIpQyWt4SWq1HeivPJ4W_fckP70ovAcQ"}, "demoContas": [{"c": "{\"n\":\"Ana Paula\",\"f\":\"func\",\"l\":60,\"r\":180,\"k\":\"BMVvypAI5bC6hR7ecTyCRKSJEvzyvsTO7VxUKLxlGcRJQuL6X20AniGUFTXqvA1dO4cbLOKdPYJNXbggdhGCDnM\",\"i\":\"FMxa73xTkpwt\",\"e\":1797829136856}", "a": "C0zST41DzonDcV0W0ev-8RRY6Sfvn_JzajS2r-WtLVzwwI1fRdwsNRjA0wPJBUrDSO45y9HL7igsZ2Mkxy8Gug", "kb": {"s": "_atYxXBxXlpaR8WA5cgF3Q", "v": "UjqylVcILMZyC0uF", "i": 310000, "c": "V1FSuSmzjn3DoQhz4PzskQCOFPfJqL_r6g55JF9XZeLec8jEi-ja9sMmHYHdDiYbKXhyUVh98FnGuk78pCWQLEsl55Md5AfbtuNIk8iJKnv2a1vakV6uuoU03pzln9UsoEeQhUSPnWml1GjdOg3nyCCu6GNA1kGNSJLL6sNNU_HKRgyRygPFkhYS_HNOr4S1NKwVzCIQRmdYig"}}, {"c": "{\"n\":\"Bruno Costa\",\"f\":\"func\",\"l\":60,\"r\":180,\"k\":\"BInEpYWEWu7_EnhxxGi4QxckJegmRkNezf8EMmxnP8Y8ZlprRNxC_H2zUe51a_Mc9DBSOYai5I6lJLxTxm2QDfQ\",\"i\":\"JkPmM34JN5VP\",\"e\":1797829136898}", "a": "fmerkw00GmphKfJ_P83yHuQJUr7pzLzQnbuejYI9-6M0KfWiT5tBd4ViEsXiKvnTQBrULyLrJoFvK1Sxc-P-oA", "kb": {"s": "MIPe7EjVvDyLRX30-ScE4w", "v": "BQ2Wk6tMR15o4_rS", "i": 310000, "c": "uIHCvdnNaby8ZnLnepM8o2uCw2fGtlMAtZztaGLcXtbxbYQNgnBy1F3fhI6rnTJGFtqv9jhDNA-4jwEdr6IagYpxhQ3EB1f6PMR3mB8e-83-ygZOQI1Ks3M6QXLhdoxtACZZJb8PTveFPP-1JVSYRGa16vH7kH6Nw5JM7uKJb5-r6lWfd3w_p1SQxr-_4ICyZ2sKhCkSHoX9sQ"}}, {"c": "{\"n\":\"Dr João Luiz\",\"f\":\"med\",\"l\":null,\"r\":null,\"k\":\"BDZlnrHClWK_s4KcS5ivfKzEnF2gA9sJcnjArIxNaRry3aR3MKBEwY0Bz89eTcG9uaUHEr_kBHOAI_v5ag_bylY\",\"i\":\"P8X3f8-B7Wki\",\"e\":1797829136937}", "a": "FFwA3_1ss4-z2w6cM4NgDQTOJQsRvuTruaWa4U7yUsxNuE8NdG0FA7RPfqa8PNSh5dA7aW8qJTuiOAt-iHo9rA", "kb": {"s": "-qI4-MbCNZw3G3oughxl5Q", "v": "HUWXCEdvaGZf00Qs", "i": 310000, "c": "nKVhH2U6OpRP9t2fsF_FchvvW-OkjPJiu5jz7m8KCiHJBIgMIkAVS_b6wVXq7d89gWvfuJQ7-zBGtvngeObGSI2jTc1xJdNoJDKkEBM6Q_Qs9KWNE6FvZ4n-xP-8Ual3_qgNmKa4Zzyk5fdtonZoc4g6yPMGYPjhdeIpIHOtqPSMRQmJWHxOvaUVI0sA2PnqP8MFV9b0ypMGsA"}}], "medicos": ["Dr João Luiz"], "meds": ["Complexo B", "Tirzepatida", "Vitamina B12", "Vitamina D3"], "pacienteUrl": "https://rscpeixoto.github.io/diario/paciente-teste/", "dica": "senhas da demonstração — Administrador: <b>admin123</b> · Ana Paula: <b>ana123</b> · Bruno Costa: <b>bruno123</b> · Dr João Luiz: <b>joao123</b>. Os funcionários podem liberar até 60 dias a mais; médico e administrador, sem limite."};
 </script>
 <script>/* v77: qual consultório está aberto neste computador. Cada um tem chave, equipe, histórico e planilha próprios. */
 (function () {
@@ -778,14 +787,29 @@ var CFG = {"saveUrl": "https://diario-saves-default-rtdb.firebaseio.com", "teste
   $("sair").onclick = function () { conta = null; location.reload(); };
 
   /* ---------- convite ---------- */
+  function idCE(t) { return crypto.subtle.digest("SHA-256", byt("ce:" + t)).then(function (h) { return DC.b64u(new Uint8Array(h)).slice(0, 24); }); }
+  /* aceita o link, o código curto ou o convite por extenso */
+  function abreCE(t) {
+    var m = t.match(/#CE-([A-Za-z0-9_.-]+)/), p; if (m) t = m[1]; m = t.replace(/\s/g, "").match(/DCV1\.[A-Za-z0-9_-]+/);
+    if (m) p = Promise.resolve(m[0]); else if (!/^[A-Za-z0-9_-]{24}$/.test(t)) p = Promise.reject(new Error("Link incompleto. Copie o link inteiro."));
+    else p = idCE(t).then(function (i) { return sv("GET", "ce/" + i).catch(function (e) { throw new Error(e.negado ? "Este convite venceu ou não existe. Peça outro ao responsável." : "Sem internet para abrir o convite. Tente de novo."); }); }).then(function (v) { return DC.abreBytes(JSON.parse(v.v), t).then(txt); });
+    return p.then(function (c) { return DC.inflate(DC.unb64u(c.slice(5))); }).then(JSON.parse);
+  }
+  function lerCE() {
+    try { if (sessionStorage.getItem("ce-pronto")) { sessionStorage.removeItem("ce-pronto"); msg("entrar-msg", "Pronto! Toque no seu nome para entrar.", "ok"); } } catch (e) {}
+    if (!/^#CE-/.test(location.hash)) return; var h = location.hash; document.body.classList.add("so-conv"); $("conv-det").open = true; $("conv-cod").value = h; msg("conv-msg", "Abrindo o convite…");
+    abreCE(h).then(function (o) { var n = JSON.parse(o.c).n; $("conv-ola").innerHTML = "<h2>Olá, " + esc(n) + "!</h2><p>Você foi convidado(a) para entrar em <b>" + esc(o.x ? o.x.n : "Consultório de teste") + "</b>. Digite o PIN que recebeu e crie uma senha só sua.</p>"; msg("conv-msg", "");
+      var q = ""; try { q = sessionStorage.getItem("ce-pin") || ""; sessionStorage.removeItem("ce-pin"); } catch (e) {} if (q) $("conv-pin").value = q; $(q ? "conv-s1" : "conv-pin").focus();
+    }).catch(function (e) { msg("conv-msg", e && e.message && e.message.length < 80 && !(e instanceof SyntaxError) ? e.message : "Convite inválido. Peça outro ao responsável.", "err"); });
+  }
+  $("conv-volta").onclick = function () { location.hash = ""; location.reload(); };
   $("conv-ok").onclick = function () {
     var cod = $("conv-cod").value.trim(), pin = $("conv-pin").value, s1 = $("conv-s1").value, s2 = $("conv-s2").value;
-    if (!/^DCV1\./.test(cod)) return msg("conv-msg", "Cole o convite inteiro (começa com DCV1.).", "err");
+    if (!cod) return msg("conv-msg", "Cole o link do convite.", "err"); if (!pin) return msg("conv-msg", "Digite o PIN.", "err"); pin = pin.replace(/\s/g, "");
     if (s1.length < 6) return msg("conv-msg", "Crie uma senha com pelo menos 6 caracteres.", "err");
     if (s1 !== s2) return msg("conv-msg", "As senhas não são iguais.", "err");
     msg("conv-msg", "Instalando…");
-    DC.inflate(DC.unb64u(cod.slice(5))).then(function (j) {
-      var o = JSON.parse(j);
+    abreCE(cod).then(function (o) {
       var outro = o.x && (!CONS || CONS.id !== o.x.id || CONS.pub !== o.x.pub);
       return (o.x ? sv("GET", "k/" + o.x.id + "/ch/pub").catch(function () { throw new Error("Sem internet para conferir o convite. Tente de novo."); }) : Promise.resolve(CFG.adminPub)).then(function (pub) {
         if (o.x ? pub !== o.x.pub : !!CONS) throw new Error("Este convite não vale para este consultório."); return DC.verify(o.x ? pub : CFG.adminPub, o.a, o.c);
@@ -793,10 +817,10 @@ var CFG = {"saveUrl": "https://diario-saves-default-rtdb.firebaseio.com", "teste
         if (!ok) throw new Error("Este convite não é deste consultório.");
         return DC.abrir(o.kb, pin).catch(function () { throw new Error("PIN incorreto."); });
       }).then(function (k) { return Promise.all([DC.trancar(k.pkcs8, s1), o.sb ? DC.abreBytes(o.sb, pin).then(function (b) { return DC.trancar(b, s1); }) : null]); }).then(function (kk) {
-        var kb = kk[0], sb = kk[1]; if (outro) { var P2 = CFG0 + o.x.id + "-", c2 = []; try { c2 = JSON.parse(localStorage.getItem(P2 + "contas") || "[]"); } catch (e) {} c2 = c2.filter(function (x) { return JSON.parse(x.c).i !== JSON.parse(o.c).i; }); c2.push({ c: o.c, a: o.a, kb: kb, sb: sb }); localStorage.setItem(P2 + "contas", JSON.stringify(c2)); if (o.u) localStorage.setItem(P2 + "cfg", JSON.stringify({ url: o.u })); window.guardaCons(o.x); window.abreCons(o.x); return; }
+        var kb = kk[0], sb = kk[1]; if (outro) { var P2 = CFG0 + o.x.id + "-", c2 = []; try { c2 = JSON.parse(localStorage.getItem(P2 + "contas") || "[]"); } catch (e) {} c2 = c2.filter(function (x) { return JSON.parse(x.c).i !== JSON.parse(o.c).i; }); c2.push({ c: o.c, a: o.a, kb: kb, sb: sb }); localStorage.setItem(P2 + "contas", JSON.stringify(c2)); if (o.u) localStorage.setItem(P2 + "cfg", JSON.stringify({ url: o.u })); window.guardaCons(o.x); try { sessionStorage.setItem("ce-pronto", "1"); } catch (e) {} window.abreCons(o.x); return; }
         var cs = (ls("contas") || []).filter(function (x) { return JSON.parse(x.c).i !== JSON.parse(o.c).i; }); cs.push({ c: o.c, a: o.a, kb: kb, sb: sb }); ls("contas", cs);
         if (o.u) { var cf = ls("cfg") || {}; cf.url = o.u; ls("cfg", cf); }
-        msg("conv-msg", "Pronto! Toque no seu nome acima para entrar.", "ok"); $("conv-cod").value = $("conv-pin").value = $("conv-s1").value = $("conv-s2").value = ""; pintaContas();
+        document.body.classList.remove("so-conv"); $("conv-ola").textContent = ""; $("conv-det").open = false; if (location.hash) history.replaceState(null, "", location.pathname); msg("conv-msg", ""); msg("entrar-msg", "Pronto! Toque no seu nome para entrar.", "ok"); $("conv-cod").value = $("conv-pin").value = $("conv-s1").value = $("conv-s2").value = ""; pintaContas();
       });
     }).catch(function (e) { msg("conv-msg", e && e.message && e.message.length < 80 ? e.message : "Convite inválido.", "err"); });
   };
@@ -1050,8 +1074,8 @@ var CFG = {"saveUrl": "https://diario-saves-default-rtdb.firebaseio.com", "teste
   /* ---------- administração ---------- */
   $("cv-f").onchange = function () { var f = this.value === "func"; $("cv-l").disabled = $("cv-r").disabled = !f; };
   $("cv-ok").onclick = function () {
-    var nome = $("cv-nome").value.trim(), f = $("cv-f").value, pin = $("cv-pin").value.trim();
-    if (!nome) return msg("cv-msg", "Digite o nome.", "err"); if (!/^\d{6,}$/.test(pin)) return msg("cv-msg", "O PIN precisa ter 6 números ou mais.", "err");
+    var nome = $("cv-nome").value.trim(), f = $("cv-f").value, pin = pin6();
+    if (!nome) return msg("cv-msg", "Digite o nome.", "err");
     var l = f === "func" ? parseInt($("cv-l").value, 10) : null, r = f === "func" ? parseInt($("cv-r").value, 10) : null;
     if (f === "func" && (!(l >= 0) || !(r >= 1))) return msg("cv-msg", "Confira os limites.", "err");
     msg("cv-msg", "Gerando…");
@@ -1060,13 +1084,34 @@ var CFG = {"saveUrl": "https://diario-saves-default-rtdb.firebaseio.com", "teste
       return Promise.all([DC.sign(conta.priv, c), DC.trancar(par.pkcs8, pin), sp ? DC.trancar(byt(sp), pin) : null, sp ? sv("PUT", "ks/" + CONS.id + "/" + cred.i, { s: sp, r: conta.sec }).catch(function (e) { throw new Error(e.negado ? "o servidor recusou. O consultório pode estar com a chave trocada." : "sem internet. O convite precisa dela."); }) : null]).then(function (x) {
         var o = { c: c, a: x[0], kb: x[1] }; if (CONS) { o.sb = x[2]; o.x = CONS; } var u = (ls("cfg") || {}).url; if (u) o.u = u;
         return DC.deflate(JSON.stringify(o)).then(function (z) {
-          var cod = "DCV1." + DC.b64u(z); $("cv-cod").textContent = cod; $("cv-res").classList.remove("oculto");
+          var cod = "DCV1." + DC.b64u(z); return linkCE(cod).then(function (lk) { mostraCE(lk, cod, nome, pin);
           var em = ls("emitidas") || []; em.push({ i: cred.i, n: nome, f: f, l: l, r: r, quando: Date.now() }); ls("emitidas", em); pintaAdm();
-          msg("cv-msg", "Convite pronto. Envie o convite e, separado, o PIN " + pin + " para " + nome + ".", "ok"); $("cv-pin").value = "";
-        });
+          msg("cv-msg", ""); $("cv-nome").value = "";
+        }); });
       });
     }).catch(function (e) { msg("cv-msg", "Erro: " + e.message, "err"); });
   };
+  /* v86: link curto. O convite fica no servidor cifrado com o código do link; o servidor só conhece o resumo (hash) dele */
+  function pin6() { var a = new Uint32Array(1); do crypto.getRandomValues(a); while (a[0] >= 4294000000); return String(a[0] % 1000000).padStart(6, "0"); }
+  function linkCE(cod) {
+    var base = location.href.split(/[?#]/)[0] + "#CE-", inteiro = { u: base + cod, curto: false }; if (!CONS || !conta.sec) return Promise.resolve(inteiro);
+    var t = DC.b64u(crypto.getRandomValues(new Uint8Array(18))), ate = Date.now() + 7 * 864e5;
+    return Promise.all([idCE(t), DC.trancar(byt(cod), t)]).then(function (x) {
+      var c = {}; c["ce/" + x[0]] = { c: CONS.id, v: JSON.stringify(x[1]), ate: ate }; c["pv/" + CONS.id + "/" + x[0]] = { p: "resp", s: conta.sec };
+      return sv("PATCH", "", c).then(function () { return { u: base + t, curto: true, ate: ate }; });
+    }).catch(function () { return inteiro; });   // sem o link curto, o convite vai por extenso no próprio link
+  }
+  function mostraCE(lk, cod, nome, pin) {
+    var onde = CONS ? "“" + CONS.n + "”" : "o consultório de teste", m1 = "Olá, " + nome + "! Este é o seu convite para entrar em " + onde + " no Diário de Aplicações.\n\nAbra no aparelho em que você vai trabalhar, digite o PIN que vou mandar separado e crie a sua senha:\n" + lk.u + (lk.curto ? "\n\nVale até " + new Date(lk.ate).toLocaleDateString("pt-BR") + ". Não repasse." : "\n\nNão repasse."), m2 = "PIN do convite do Diário de Aplicações: " + pin;
+    $("cv-tit").textContent = "Convite de " + nome + " pronto"; $("cv-pin").textContent = pin.slice(0, 3) + " " + pin.slice(3); $("cv-cod").textContent = cod; $("cv-res").dataset.link = lk.u;
+    function w(t) { return function () { window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank", "noopener"); }; }
+    $("cv-w1").onclick = w(m1); $("cv-w2").onclick = w(m2); $("cv-c1").onclick = function () { copia(m1, "cv-msg"); }; $("cv-c2").onclick = function () { copia(pin, "cv-msg"); };
+    $("cv-qr").classList.toggle("oculto", !lk.curto); $("cv-qrb").classList.add("oculto"); $("cv-qr").textContent = "Mostrar QR code"; $("cv-qr").setAttribute("aria-expanded", "false");
+    $("cv-qr").onclick = function () { var f = $("cv-qrb").classList.toggle("oculto"); this.textContent = f ? "Mostrar QR code" : "Esconder QR code"; this.setAttribute("aria-expanded", String(!f)); if (!f) $("cv-qrb").innerHTML = DCQR.svg(lk.u, 240) + "<p class='nota'>Aponte a câmera do aparelho da pessoa.</p>"; };
+    $("cv-aqui").onclick = function () { try { sessionStorage.setItem("ce-pin", pin); } catch (e) {} location.hash = lk.u.split("#")[1]; };
+    $("cv-val").textContent = lk.curto ? "O link vale 7 dias, até " + new Date(lk.ate).toLocaleDateString("pt-BR") + ". Nesse prazo, serve para instalar em mais de um aparelho da mesma pessoa." : "Este link é comprido porque leva o convite inteiro. Funciona do mesmo jeito.";
+    $("cv-res").classList.remove("oculto"); $("cv-res").scrollIntoView({ block: "start" });
+  }
   $("cv-copia").onclick = function () { copia($("cv-cod").textContent, "cv-msg"); };
   function pintaAdm() {
     var em = ls("emitidas") || [], rv = ls("revog") || [], box = $("pessoas");
@@ -1136,7 +1181,7 @@ var CFG = {"saveUrl": "https://diario-saves-default-rtdb.firebaseio.com", "teste
     document.querySelectorAll(".so-cons").forEach(function (e) { e.classList.toggle("oculto", !CONS); }); document.querySelectorAll(".so-teste").forEach(function (e) { e.classList.toggle("oculto", !!CONS); });
   }
   /* ---------- início ---------- */
-  pintaCons(); lerConvite(); window.addEventListener("hashchange", function () { if (/^#CI-/.test(location.hash)) location.reload(); });
+  pintaCons(); lerConvite(); lerCE(); window.addEventListener("hashchange", function () { if (/^#C[IE]-/.test(location.hash)) location.reload(); });
   if (CFG.teste && !ls("contas")) ls("contas", CFG.demoContas);
   pintaContas(); pintaListas(); notaFila();
 })();
