@@ -911,6 +911,10 @@ button.rem-n{display:block;width:auto;min-height:44px;height:auto;margin:0;paddi
 @media print{#topo-sb{display:none}}
 </style>
 <style>/* v90 */#av-body{margin-top:8px}#av-body p{margin:0 0 12px}#av-body .aj-ul{margin-top:14px}#av-on .btns{margin-top:12px}.av-l{font-weight:500}#rem-av{margin:0 0 12px}</style>
+<style>/* v90: estoque */
+#est-body{margin-top:6px}#est-body>.est-s{border-top:1px solid var(--line);padding:6px 0}#est-body .cardbtn{font-size:1.12rem!important;font-weight:600}#est-body .ch{margin:0}
+#cnt-est{margin-left:8px}#card-falta{scroll-margin-top:calc(16px + env(safe-area-inset-top,0px))}html.dc-vencido #estoque-card{display:none!important}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute;width:0;height:0;min-width:0" aria-hidden="true"><filter id="lg" x="0" y="0" width="100%" height="100%" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage id="lgi" x="0" y="0" preserveAspectRatio="none" result="m"/><feDisplacementMap id="lgf" in="SourceGraphic" in2="m" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -1035,7 +1039,7 @@ button.rem-n{display:block;width:auto;min-height:44px;height:auto;margin:0;paddi
 <div class="aj-t"><button type="button" class="bkhead" id="aj-med-b" aria-expanded="false" aria-controls="aj-med"><span class="bktt"><span class="bkttl">Registrar um novo medicamento</span><span class="bksub">Comprimidos, cápsulas, gotas e outros, com horário</span></span><span class="bkchev" aria-hidden="true">▾</span></button><div id="aj-med" class="aj-c" hidden><div class="aj-r"><h4>Cadastrar os horários</h4><ol><li><span>Na <b>Agenda</b>, em Medicamentos, toque em <b>+ Medicamento</b>.</span></li><li><span>Escolha o medicamento na lista. Se for novo, toque em <b>Outro (digitar)…</b> e escreva o nome. Confira a forma e a quantidade por vez.</span></li><li><span>Escolha os horários. Para mais de um, toque em <b>+ Outro horário</b>.</span></li><li><span>Em <b>Frequência</b>, escolha: todos os dias, somente esta vez, dias da semana ou a cada X dias.</span></li><li><span>Toque em <b>Salvar medicamento</b>.</span></li></ol><h4>Marcar o que tomou</h4><p>Na Agenda, toque em <b>Tomei</b>, confira a data e a hora e confirme. Se não tomou, toque em <b>Pulei</b>.</p><h4>Tomou algo fora do horário</h4><p>Toque no <b>+</b> e em <b>Registrar medicamento</b>. Serve também para o que não está cadastrado.</p><h4>Corrigir</h4><p>Toque no nome do medicamento, ao lado do lápis.</p></div></div></div>
 <div class="aj-t"><button type="button" class="bkhead" id="aj-con-b" aria-expanded="false" aria-controls="aj-con"><span class="bktt"><span class="bkttl">Registrar uma nova consulta</span><span class="bksub">Data, horário e médico</span></span><span class="bkchev" aria-hidden="true">▾</span></button><div id="aj-con" class="aj-c" hidden><div class="aj-r"><ol><li><span>Na <b>Agenda</b>, em Consultas, toque em <b>+ Consulta</b>.</span></li><li><span>Preencha a data e o horário.</span></li><li><span>Escolha o médico. Se ele não estiver na lista, escolha <b>Outro (digitar)…</b> e escreva o nome.</span></li><li><span>Se quiser, coloque o endereço, os exames pedidos e observações.</span></li><li><span>Toque em <b>Agendar</b>.</span></li></ol><p>A consulta aparece na tela Início e no calendário da Agenda. Para mudar ou excluir, use os botões da própria consulta.</p></div></div></div>
 <div class="aj-t"><button type="button" class="bkhead" id="aj-doc-b" aria-expanded="false" aria-controls="aj-doc"><span class="bktt"><span class="bkttl">Registrar um novo médico</span><span class="bksub">Telefone, endereço e Instagram</span></span><span class="bkchev" aria-hidden="true">▾</span></button><div id="aj-doc" class="aj-c" hidden><div class="aj-r"><ol><li><span>Em <b>Cadastros</b>, toque em <b>Registro de médicos</b>.</span></li><li><span>Toque em <b>+ Novo médico</b>.</span></li><li><span>Digite o nome. Endereço, telefone, link do Google Maps e Instagram são opcionais.</span></li><li><span>Toque em <b>Cadastrar</b>.</span></li></ol><p>Depois disso, o médico aparece na lista ao agendar uma consulta. Na ficha dele há botões para ligar e para abrir o mapa.</p></div></div></div>
-<div class="aj-t"><button type="button" class="bkhead" id="aj-gra-b" aria-expanded="false" aria-controls="aj-gra"><span class="bktt"><span class="bkttl">Gráfico “Evolução do peso”</span><span class="bksub">Como funciona e como escolher o que aparece</span></span><span class="bkchev" aria-hidden="true">▾</span></button><div id="aj-gra" class="aj-c" hidden><div class="aj-r"><h4>Como funciona</h4><p>Cada ponto é um peso que você anotou, em uma aplicação ou em uma pesagem avulsa. A linha liga os pontos na ordem das datas. São precisos pelo menos dois pesos.</p><ul class="aj-ul"><li>A cor do ponto mostra a medicação daquele dia. O ponto da pesagem avulsa segue a cor do texto.</li><li>Toque em um ponto para ver a data, o peso e a medicação.</li><li>As linhas verticais marcam os dias, as semanas e os meses.</li></ul><h4>Escolher o período</h4><p>Use os botões acima do gráfico, de <b>7 d</b> até <b>Tudo</b>. Em <b>Datas</b>, você escolhe o começo e o fim.</p><h4>Esconder por um momento</h4><p>Em Marcadores, toque no nome da medicação ou em <b>Peso avulso</b>. Toque de novo para mostrar. <b>Todos</b> mostra tudo outra vez.</p><h4>Tirar uma medicação do gráfico</h4><ol><li><span>Em <b>Cadastros</b>, abra <b>Minhas medicações</b> e toque na medicação.</span></li><li><span>Toque em <b>Editar</b> e desmarque <b>Tem relação com ganho/perda de peso</b>.</span></li><li><span>Toque em <b>Salvar alterações</b>.</span></li></ol><p>Ela sai do gráfico, inclusive os registros antigos e o peso anotado com eles. Nada é apagado: tudo continua em Registros. Para voltar, marque de novo.</p></div></div></div>
+<div class="aj-t"><button type="button" class="bkhead" id="aj-gra-b" aria-expanded="false" aria-controls="aj-gra"><span class="bktt"><span class="bkttl">Gráfico “Evolução do peso”</span><span class="bksub">Como funciona e como escolher o que aparece</span></span><span class="bkchev" aria-hidden="true">▾</span></button><div id="aj-gra" class="aj-c" hidden><div class="aj-r"><h4>Como funciona</h4><p>Cada ponto é um peso que você anotou, em uma aplicação ou em uma pesagem avulsa. A linha liga os pontos na ordem das datas. São precisos pelo menos dois pesos.</p><ul class="aj-ul"><li>A cor do ponto mostra a medicação daquele dia. O ponto da pesagem avulsa segue a cor do texto.</li><li>Toque em um ponto para ver a data, o peso e a medicação.</li><li>As linhas verticais marcam os dias, as semanas e os meses.</li></ul><h4>Escolher o período</h4><p>Use os botões acima do gráfico, de <b>7 d</b> até <b>Tudo</b>. Em <b>Datas</b>, você escolhe o começo e o fim.</p><h4>Esconder por um momento</h4><p>Em Marcadores, toque no nome da medicação ou em <b>Peso avulso</b>. Toque de novo para mostrar. <b>Todos</b> mostra tudo outra vez.</p><h4>Tirar uma medicação do gráfico</h4><ol><li><span>Em <b>Cadastros</b>, abra <b>Estoque de Medicamentos</b>, depois <b>Minhas medicações</b>, e toque na medicação.</span></li><li><span>Toque em <b>Editar</b> e desmarque <b>Tem relação com ganho/perda de peso</b>.</span></li><li><span>Toque em <b>Salvar alterações</b>.</span></li></ol><p>Ela sai do gráfico, inclusive os registros antigos e o peso anotado com eles. Nada é apagado: tudo continua em Registros. Para voltar, marque de novo.</p></div></div></div>
 <div class="aj-t"><button type="button" class="bkhead" id="aj-pin-b" aria-expanded="false" aria-controls="aj-pin"><span class="bktt"><span class="bkttl">Senha do Diário</span><span class="bksub">Proteja seus dados neste aparelho</span></span><span class="bkchev" aria-hidden="true">▾</span></button><div id="aj-pin" class="aj-c" hidden><div class="aj-r"><p>A senha é opcional e tem 4 números. Pode ser qualquer combinação.</p><ol><li><span>Em <b>Cadastros</b>, toque em <b>Senha do Diário</b> e em <b>Criar senha</b>.</span></li><li><span>Digite os 4 números duas vezes.</span></li><li><span>Escolha uma pergunta secreta e a resposta. Ela abre o Diário se você esquecer a senha.</span></li><li><span>Em <b>Quando pedir a senha</b>, escolha o tempo.</span></li></ol><p>Para trocar ou desligar, volte a <b>Senha do Diário</b>. A senha vale só neste aparelho.</p><h4>Esqueceu a senha?</h4><p>Toque em <b>Esqueci a senha</b> e responda à pergunta secreta, ou use o seu código da cópia no servidor.</p></div></div></div>
 <div class="aj-t" id="in-card">
     <button type="button" class="bkhead" id="in-toggle" aria-expanded="false" aria-controls="in-body"><span class="bktt"><span class="bkttl" id="h-in">Colocar na tela inicial ou instalar</span><span class="bksub">No Android, no iPhone e no computador</span></span><span class="bkchev" aria-hidden="true">▾</span></button>
@@ -1059,12 +1063,15 @@ button.rem-n{display:block;width:auto;min-height:44px;height:auto;margin:0;paddi
 <div class="msg" id="av-msg" role="status" aria-live="polite"></div>
 </div>
 </section><!--/avisos-web-->
-<section class="card" aria-labelledby="h-falta" id="card-falta">
-        <h2 id="h-falta" class="ch"><button type="button" class="cardbtn" id="cb-falta" aria-expanded="false" aria-controls="cbody-falta"><span>Em falta <b class="fnum" id="cnt-falta" hidden></b></span><span class="chev" aria-hidden="true">▾</span></button></h2>
+<section class="card" id="estoque-card" aria-labelledby="h-est">
+<button type="button" class="bkhead" id="est-toggle" aria-expanded="false" aria-controls="est-body"><span class="bktt"><span class="bkttl" id="h-est">Estoque de Medicamentos <b class="fnum" id="cnt-est" hidden></b></span><span class="bksub">Em falta, minhas medicações e insumos médicos</span></span><span class="bkchev" aria-hidden="true">▾</span></button>
+<div id="est-body" hidden>
+<div class="est-s" role="group" aria-labelledby="h-falta" id="card-falta">
+        <h3 id="h-falta" class="ch"><button type="button" class="cardbtn" id="cb-falta" aria-expanded="false" aria-controls="cbody-falta"><span>Em falta <b class="fnum" id="cnt-falta" hidden></b></span><span class="chev" aria-hidden="true">▾</span></button></h3>
         <div class="cardbody" id="cbody-falta" hidden><div id="faltalist"></div></div>
-      </section>
-<section class="card" aria-labelledby="h-meds">
-        <h2 id="h-meds" class="ch"><button type="button" class="cardbtn" id="cb-meds" aria-expanded="false" aria-controls="cbody-meds"><span>Minhas medicações</span><span class="chev" aria-hidden="true">▾</span></button></h2>
+      </div>
+<div class="est-s" role="group" aria-labelledby="h-meds">
+        <h3 id="h-meds" class="ch"><button type="button" class="cardbtn" id="cb-meds" aria-expanded="false" aria-controls="cbody-meds"><span>Minhas medicações</span><span class="chev" aria-hidden="true">▾</span></button></h3>
         <div class="cardbody" id="cbody-meds" hidden>
         <button type="button" class="foldbtn" aria-expanded="false" aria-controls="meds" data-show="Mostrar medicações" data-hide="Ocultar medicações"><span class="fl">Mostrar medicações</span><span class="num" id="cnt-m"></span><span class="chev" aria-hidden="true">▾</span></button>
         <div id="meds" hidden></div>
@@ -1111,9 +1118,9 @@ button.rem-n{display:block;width:auto;min-height:44px;height:auto;margin:0;paddi
         </div>
         <p class="note">Excluir uma medicação da lista não apaga registros antigos. Se você mudar o nome, o novo nome também é aplicado aos registros e compromissos que usam o nome antigo.</p>
         </div>
-      </section>
-<section class="card" aria-labelledby="h-ins">
-        <h2 id="h-ins" class="ch"><button type="button" class="cardbtn" id="cb-ins" aria-expanded="false" aria-controls="cbody-ins"><span>Insumos médicos</span><span class="chev" aria-hidden="true">▾</span></button></h2>
+      </div>
+<div class="est-s" role="group" aria-labelledby="h-ins">
+        <h3 id="h-ins" class="ch"><button type="button" class="cardbtn" id="cb-ins" aria-expanded="false" aria-controls="cbody-ins"><span>Insumos médicos</span><span class="chev" aria-hidden="true">▾</span></button></h3>
         <div class="cardbody" id="cbody-ins" hidden>
         <div class="insumo">
           <h3 id="h-ser">Seringas</h3>
@@ -1170,7 +1177,9 @@ button.rem-n{display:block;width:auto;min-height:44px;height:auto;margin:0;paddi
           <p class="note">Estoque de agulhas. Atualize a quantidade em Editar quando usar ou repor.</p>
         </div>
         </div>
-      </section>
+      </div>
+</div>
+</section>
 <section class="card" aria-labelledby="h-ped" id="card-ped">
         <h2 id="h-ped" class="ch"><button type="button" class="cardbtn" id="cb-ped" aria-expanded="false" aria-controls="cbody-ped"><span>Pedidos médicos</span><span class="chev" aria-hidden="true">▾</span></button></h2>
         <div class="cardbody" id="cbody-ped" hidden><form id="pedform" autocomplete="off" novalidate><div class="field"><label for="ped-nome">O que o médico pediu</label><input type="text" id="ped-nome" list="ped-nomes" placeholder="ex.: exame de sangue, hemograma"></div><div class="field"><label for="ped-ag">Para qual compromisso</label><select id="ped-ag"></select></div><div class="btns"><button type="submit" class="primary">Adicionar pedido</button></div><div class="msg" id="ped-msg" role="status" aria-live="polite"></div></form><datalist id="ped-nomes"></datalist><div id="pedlist"></div></div>
@@ -1225,7 +1234,7 @@ button.rem-n{display:block;width:auto;min-height:44px;height:auto;margin:0;paddi
       </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão O_v90 TESTE 2 dos avisos</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão O_v90 TESTE 3</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
@@ -2488,7 +2497,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       var nIns = Object.keys(back).length, mb = removed && removed.baixa && medTracked(removed.med) ? medObj(removed.med) : null;
       if (mb) back[insKey("med", mb.id)] = -gasto(removed, mb);
       if (!Object.keys(back).length) { showToast("Registro excluído."); return; }
-      applyStock(back).then(function (f) { showToast(f ? "Registro excluído, mas o estoque de " + f + " item(ns) não foi devolvido. Ajuste em Minhas medicações/Insumos > Editar." : "Registro excluído. Estoque devolvido" + (mb && nIns ? " (medicação e insumos)." : mb ? " (medicação)." : " (insumos).")); });
+      applyStock(back).then(function (f) { showToast(f ? "Registro excluído, mas o estoque de " + f + " item(ns) não foi devolvido. Ajuste em Cadastros, Estoque de Medicamentos > Minhas medicações/Insumos > Editar." : "Registro excluído. Estoque devolvido" + (mb && nIns ? " (medicação e insumos)." : mb ? " (medicação)." : " (insumos).")); });
     }).catch(function (e) {
       if (done) return; done = true; clearTimeout(t);
       restore("Não foi possível excluir" + errText(e));
@@ -2533,7 +2542,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if (volta) deltas[insKey("med", om.id)] = -volta;
     if ((!origRec || origRec.baixa) && mo && medTracked(med)) {
       var tot = r4(medResta(mo) + (om === mo ? volta : 0)), vol = cd && cd.ml ? cd.ml : mo.tipo === "frasco" ? medDoses(mo) : 0; uso = usoMed(mo, tot, vol);
-      if (!uso.ok) return setMsg("Estoque insuficiente de " + med + ": " + (tot > 0 ? "tem " + estTxt(mo, tot) + (uso.sobra ? ", pouco para esta dose" : "") : "acabou") + ". Atualize a quantidade em Minhas medicações > Editar antes de registrar.", true);
+      if (!uso.ok) return setMsg("Estoque insuficiente de " + med + ": " + (tot > 0 ? "tem " + estTxt(mo, tot) + (uso.sobra ? ", pouco para esta dose" : "") : "acabou") + ". Atualize a quantidade em Cadastros, Estoque de Medicamentos > Minhas medicações > Editar antes de registrar.", true);
       baixa = true; var mk = insKey("med", mo.id); deltas[mk] = r4((deltas[mk] || 0) + uso.g);
     }
     var alt = calcF.ativo() ? alertas(mo, cd, serDe(state.insSel), origRec ? { mg: origRec.mg != null ? origRec.mg : leTxt(origRec.dose).mg } : null) : [], assina = med + "|" + $("f-dose").value + "|" + alt.length;
@@ -2569,7 +2578,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       resetForm();
       var used = (insumos.length ? " Estoque de insumos atualizado." : "") + (baixa ? " Estoque da medicação atualizado." : "") + (rec.sobra ? " Os " + nBR(rec.sobra) + " mL que sobraram no frasco anterior não davam para a dose: o diário passou para o próximo." : "") + agTxt;
       if (repetir) setTimeout(function () { abreSerie(rec); }, 60);
-      if (stockFails) setMsg((wasEditing ? "Alterações salvas" : "Aplicação registrada") + ", mas " + stockFails + " item(ns) não tiveram o estoque atualizado. Ajuste a quantidade em Minhas medicações ou Insumos > Editar.", true);
+      if (stockFails) setMsg((wasEditing ? "Alterações salvas" : "Aplicação registrada") + ", mas " + stockFails + " item(ns) não tiveram o estoque atualizado. Ajuste a quantidade em Cadastros, Estoque de Medicamentos > Minhas medicações ou Insumos > Editar.", true);
       else { setMsg((wasEditing ? "Alterações salvas." : "Aplicação registrada.") + used); showToast((wasEditing ? "Alterações salvas." : "Aplicação registrada.") + used); }
     }).catch(function () {
       setMsg("Não foi possível salvar. Verifique a conexão e tente de novo.", true);
@@ -2667,7 +2676,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     var bx = $("f-ser"), l = serDe(state.insSel), m = medObj($("f-med").value); bx.textContent = ""; bx.hidden = calcF.ativo() || !l.length || !!(m && m.tipo === "caneta"); if (bx.hidden) return;
     var d = leTxt($("f-dose").value), ui = /\d\s*UI/i.test($("f-dose").value) && !/mL/i.test($("f-dose").value);
     if (d.ml > 0) serVazia(bx, l, d.ml, ui ? "ui" : "ml", "Puxe até " + (ui ? nBR(d.ml * 100, 1) + " UI (" + nBR(d.ml, 3) + " mL)" : nBR(d.ml, 3) + " mL"));
-    else serVazia(bx, l, 0, "ml", "Escreva a dose em UI ou mL para ver até onde puxar." + (m ? " Para o diário fazer a conta a partir dos mg, informe o conteúdo em mg e mL em Minhas medicações > Editar." : ""));
+    else serVazia(bx, l, 0, "ml", "Escreva a dose em UI ou mL para ver até onde puxar." + (m ? " Para o diário fazer a conta a partir dos mg, informe o conteúdo em mg e mL em Cadastros, Estoque de Medicamentos > Minhas medicações > Editar." : ""));
   }
   $("f-dose").addEventListener("input", serSolta);
 
@@ -4118,7 +4127,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function botao(t, cls, f, rot) { var b = el("button", cls || "small", t); b.type = "button"; if (rot) b.setAttribute("aria-label", rot); b.addEventListener("click", f); return b; }
   function renderFalta() {
     var cx = $("faltalist"), f = emFalta(), ps = pedPend().filter(function (p) { return !p.tem; }), perto = ps.filter(pedPerto), longe = ps.filter(function (p) { return !pedPerto(p); }), n = f.itens.length + perto.length; cx.textContent = "";
-    $("cnt-falta").textContent = n ? String(n) : ""; $("cnt-falta").hidden = !n;
+    $("cnt-falta").textContent = n ? String(n) : ""; $("cnt-falta").hidden = !n; $("cnt-est").textContent = $("cnt-falta").textContent; $("cnt-est").hidden = !n;
     cx.appendChild(el("p", "note", "O que será preciso até " + fmtDate(somaDias(todayStr(), JANELA)) + ", pelo que está na Agenda."));
     if (!n) cx.appendChild(el("div", "empty", "Nada em falta para os próximos " + JANELA + " dias."));
     function grupo(t, l) { if (!l.length) return; cx.appendChild(el("h3", "fgr", t)); l.forEach(function (i) {
@@ -5727,7 +5736,7 @@ var id = window.DiarioPerfil.idade(); if (id != null && id < 18) return false; /
   window.DiarioFaltaMuda = function () { pintar(); };
   function botaoFalta() {
     var cx = $("falta-topo"), fa = window.DiarioFalta ? window.DiarioFalta() : []; cx.textContent = ""; cx.hidden = !fa.length; if (!fa.length) return;
-    var fb = linha("sacola", "Em falta: " + fa.length + (fa.length === 1 ? " item" : " itens"), fa.slice(0, 3).join(", ") + (fa.length > 3 ? " e mais " + (fa.length - 3) : ""), function () { ir("cadastros"); if ($("cbody-falta").hidden) $("cb-falta").click(); $("card-falta").scrollIntoView({ block: "start" }); });
+    var fb = linha("sacola", "Em falta: " + fa.length + (fa.length === 1 ? " item" : " itens"), fa.slice(0, 3).join(", ") + (fa.length > 3 ? " e mais " + (fa.length - 3) : ""), function () { ir("cadastros"); window.DiarioEstoque(true); if ($("cbody-falta").hidden) $("cb-falta").click(); $("card-falta").scrollIntoView({ block: "start" }); });
     fb.classList.add("emfalta"); cx.appendChild(fb);
   }
   function pintar() { clearTimeout(tm); tm = setTimeout(function () { botaoFalta(); topo(); var box = $("hero"); box.textContent = ""; ({ A: heroA, B: heroB, C: heroC, D: heroD, E: heroE, F: heroF })[T](resumo(), box); }, 20); }
@@ -7601,12 +7610,12 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
   }
   function nova() {
     tm = { novo: true }; tmsg(""); $("h-tom").textContent = "Registrar medicamento"; $("tom-novo").hidden = false; $("tom-quem").hidden = true; $("tom-dica").textContent = "Quando você tomou?"; $("tom-agora").hidden = false; $("tom-save").textContent = "Registrar";
-    var s = $("tom-med"); s.textContent = ""; REM.slice().sort(function (a, b) { return a.nome.localeCompare(b.nome); }).forEach(function (r) { var o = h("option", "", rot(r)); o.value = r.id; s.appendChild(o); }); KT = conhecidos().filter(function (c) { return !REM.some(function (r) { return rot(r).toLowerCase() === rot(c).toLowerCase(); }); }); KT.forEach(function (c, i) { var o = h("option", "", rot(c)); o.value = "c:" + i; s.appendChild(o); }); var o = h("option", "", "Outro (digitar)…"); o.value = ""; s.appendChild(o);
+    var s = $("tom-med"); s.textContent = ""; var op0 = h("option", "", "Selecione…"); op0.value = "?"; s.appendChild(op0); REM.slice().sort(function (a, b) { return a.nome.localeCompare(b.nome); }).forEach(function (r) { var o = h("option", "", rot(r)); o.value = r.id; s.appendChild(o); }); KT = conhecidos().filter(function (c) { return !REM.some(function (r) { return rot(r).toLowerCase() === rot(c).toLowerCase(); }); }); KT.forEach(function (c, i) { var o = h("option", "", rot(c)); o.value = "c:" + i; s.appendChild(o); }); var o = h("option", "", "Outro (digitar)…"); o.value = ""; s.appendChild(o); if (s.options.length <= 3) s.removeChild(op0);
     $("tom-nome").value = $("tom-outro").value = ""; $("tom-f-comprimido").checked = true; quando(hoje(), agoraH()); escolheMed(); folhaT(true);
   }
   var KT = []; function doKT() { var m = /^c:(\d+)$/.exec($("tom-med").value); return m ? KT[+m[1]] : null; }
   function formaT() { var x = document.querySelector("input[name=tomforma]:checked"); return x ? x.value : "comprimido"; }
-  function escolheMed() { var r = acha($("tom-med").value) || doKT(); $("tom-av").hidden = !!r; $("tom-qtd").value = nq(r ? r.qtd : 1); abertas(); unid(); }
+  function escolheMed() { var r = acha($("tom-med").value) || doKT(); $("tom-av").hidden = !!r || $("tom-med").value === "?"; $("tom-qtd").value = nq(r ? r.qtd : 1); abertas(); unid(); }
   /* doses marcadas naquele dia que ainda não foram registradas: a mais próxima do horário informado vem escolhida */
   function abertas() {
     if (!tm || !tm.novo) return; var r = acha($("tom-med").value), d = $("tom-data").value, x = $("tom-hora").value, l = r && d ? doses(d).filter(function (a) { return a.r.id === r.id && !a.m; }) : [], s = $("tom-dose"), min = function (t) { var p = (t || "0:0").split(":"); return +p[0] * 60 + +p[1]; };
@@ -7620,7 +7629,7 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
     if (tm.a) a = Object.assign({}, tm.a, { em: em, q: q });
     else {
       var r = acha($("tom-med").value), k = $("tom-dose-w").hidden ? "" : $("tom-dose").value;
-      var kt = doKT(); if (!r && kt) r = { id: "av" + Math.random().toString(36).slice(2, 8), nome: kt.nome, dose: kt.dose, forma: kt.forma, formaTxt: kt.formaTxt, qtd: q };
+      if ($("tom-med").value === "?") return tmsg("Escolha o medicamento.", true); var kt = doKT(); if (!r && kt) r = { id: "av" + Math.random().toString(36).slice(2, 8), nome: kt.nome, dose: kt.dose, forma: kt.forma, formaTxt: kt.formaTxt, qtd: q };
       if (!r) { var n = $("tom-nome").value.trim(), f = formaT(), o = $("tom-outro").value.trim(); if (!n) return tmsg("Digite o nome do medicamento.", true); if (f === "outro" && !o) return tmsg("Digite qual é a forma. Ex.: gotas, xarope, sachê.", true); r = { id: "av" + Math.random().toString(36).slice(2, 8), nome: n, dose: "", forma: f, formaTxt: f === "outro" ? o : "", qtd: q }; }
       a = { r: r, d: d, h: k || x, k: r.id + "|" + (k || x) + (k ? "" : "|x"), em: em, q: q }; if (!k && marca(d, a.k)) return tmsg("Você já registrou esse medicamento nesse horário.", true);
     }
@@ -8033,5 +8042,8 @@ function avisosRemedios(doses, cfg, agora, acabando) {
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { if (est) logo(); abreToque(); } });
 })();
 </script><!--/avisos-web-->
+<script>/* v90: estoque */
+(function () { var b = document.getElementById("est-toggle"), c = document.getElementById("est-body"); window.DiarioEstoque = function (ab) { c.hidden = !ab; b.setAttribute("aria-expanded", String(ab)); }; b.addEventListener("click", function () { window.DiarioEstoque(c.hidden); }); })();
+</script>
 </body>
 </html>
