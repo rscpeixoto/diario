@@ -882,6 +882,28 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
 <script>(function () { var k = "D"; try { var s = localStorage.getItem("diario-estilo"); if (/^[A-F]$/.test(s)) k = s; } catch (e) {} document.documentElement.setAttribute("data-v", k); Array.prototype.forEach.call(document.querySelectorAll("style[data-e]"), function (x) { x.media = x.dataset.e === k ? "all" : "not all"; }); })();</script>
 <style>/* v83 */@media(max-width:430px){#nav{display:flex;justify-content:space-between}#nav button{flex:0 0 auto;min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap}#nav .plus{padding:0}}@media(max-width:345px){#nav button{font-size:.63rem!important;padding-left:2px;padding-right:2px}}:root[data-v="E"] #nav{grid-template-columns:repeat(5,minmax(0,1fr)) 88px}@media(max-width:430px){:root[data-v="E"] #nav{padding-left:6px}:root[data-v="E"] #nav::before{right:62px}:root[data-v="E"] #nav button{padding-left:1px;padding-right:1px}:root[data-v="E"] #nav button .ic{padding:3px 8px}:root[data-v="E"] #nav .plus{width:58px;height:58px;min-height:58px;margin-left:6px;padding:0}:root[data-v="E"] #nav .plus .ic{padding:0}}@media(max-width:345px){:root[data-v="E"] #nav::before{right:50px}:root[data-v="E"] #nav .plus{width:48px;height:52px;min-height:52px;margin-left:4px}}</style>
 <style>/* v84: percentual de gordura */.pgh{font-size:1.08rem;margin:20px 0 6px}.pgo{border-left:6px solid;background:var(--row);padding:2px 14px 6px;margin:16px 0}.pgo .pgh{margin-top:10px}.pgl{margin:6px 0;padding-left:20px}.pgl li{margin:5px 0;line-height:1.4}.medav{background:#fff3c4;color:#2a2100;border-radius:12px;padding:12px 14px;margin:12px 0;line-height:1.4;font-size:.95rem}.medav[hidden]{display:none}.mexp{align-items:start}.mexp .pgd{margin-top:8px}.xif{grid-column:1/-1;margin-top:6px}.mexp .xif>p{margin:0 0 10px!important}.pgn2{background:var(--row);border-radius:14px;padding:14px 16px;line-height:1.4}.pgn2 b,.pgn2 span{display:block}.pgd{margin-top:8px}</style>
+<style>/* v87: medicamentos */
+.rem-nav{display:flex;align-items:center;gap:8px;margin:6px 0 10px}.rem-nav>button{flex:none;width:auto;min-width:44px;min-height:44px}.rem-nav>b{flex:1;text-align:center}
+.rem-l{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 0;border-top:1px solid var(--line)}.rem-h{flex:none;font-size:1.1rem;font-variant-numeric:tabular-nums;min-width:3.1rem}.rem-n{flex:1 1 8.5rem;min-width:0;overflow-wrap:anywhere}.rem-n small,.rem-i small{display:block;color:var(--muted);font-size:.88rem;margin-top:2px}.rem-n small.at,.rem-i small.at{color:var(--sc);font-weight:600}
+.rem-ac{display:flex;gap:8px;flex:none}.rem-ac button{width:auto;min-height:44px;flex:none}.rem-l.t .rem-h,.rem-l.p .rem-h{color:var(--muted)}.rem-l.t .rem-n>b::before{content:"✓ ";color:var(--vo)}.rem-l.p .rem-n>b{color:var(--muted)}
+#rem-meus{margin-top:10px}.rem-i{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.rem-i small.rem-ac0{color:var(--danger);font-weight:600}.rem-i .agact button{width:auto;min-height:40px}#rem-pdf{margin-top:12px}
+.rem-hl{display:flex;gap:8px;margin-bottom:8px}.rem-hl input{flex:1}.rem-hl button{flex:none;width:auto}#rem-mais{width:auto}.rem-sem{display:flex;flex-wrap:wrap;gap:6px}.rem-sem button{width:auto;flex:1 1 44px;min-height:44px;padding:0 6px}.rem-sem button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.rem-ck{display:flex;align-items:center;gap:10px;min-height:44px;margin:4px 0 10px;font-weight:500;color:var(--fg);cursor:pointer}.rem-ck input{width:22px;height:22px;flex:none;accent-color:var(--accent)}.seg.rem-seg{grid-template-columns:1.35fr 1fr 1fr}.rem-seg b{font-size:.92rem}
+.csec{border-top:1px solid var(--line);padding:16px 0 12px;scroll-margin-top:16px}#comp-body{margin-top:12px}.csec:last-child{padding-bottom:0}.csec .comphead h3{margin:0;font-size:1.12rem;font-weight:700}.csec .agitem:first-child{margin-top:0}.csec>.foldbtn{margin-top:10px}.csec .addbtn.inline,.addlike{white-space:nowrap}
+.tom-quem{margin:0 0 6px}.tom-quem b{display:block;font-size:1.2rem}.tom-quem span{color:var(--muted)}.tom-q{display:flex;align-items:center;gap:12px}.tom-q input{flex:0 1 8rem;min-width:0}.tom-q span{color:var(--muted)}.ag3.seg{grid-template-columns:1fr 1fr 1.25fr}.ag3 b{font-size:.92rem}@media(max-width:360px){.ag3 b,.rem-seg b{font-size:.8rem!important}}.addlike{width:auto}.seg input[name=remforma]:checked+label,.seg input[name=tomforma]:checked+label{border-color:var(--accent);background:var(--surface-2)}</style>
+<style>/* v87: Ajuda */
+.aj-t{border-top:1px solid var(--line);padding:6px 0}.aj-t .bkttl{font-size:1.06rem!important;font-weight:600}#aj-body{margin-top:10px}.aj-c{padding:6px 0 12px}.aj-c p{margin:0 0 10px}
+.aj-ap{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.aj-ap button{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px;text-align:left;border-radius:16px;white-space:normal}.aj-ap svg,.aj-q svg{flex:none!important;min-width:0!important;max-width:none!important;width:30px!important;height:30px!important;margin:0!important;color:var(--accent)}.aj-ap span{min-width:0;flex:1}.aj-ap b{display:block;line-height:1.25}.aj-ap small{display:block;color:var(--muted);font-size:.88rem;font-weight:400;line-height:1.35;margin-top:2px}
+.aj-r:focus{outline:none}.aj-q{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:600}.aj-q svg{width:24px!important;height:24px!important}.aj-r .aj-tt{font-size:1.3rem;margin:0 0 10px;line-height:1.2}.aj-r h4{font-size:1.02rem;margin:20px 0 10px}.aj-r ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:a}.aj-r ol li{counter-increment:a;position:relative;padding-left:38px;min-height:28px;line-height:1.45}.aj-r ol li:before{content:counter(a);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-weight:700;font-size:.92rem;display:grid;place-items:center}.aj-r ul{margin:0;padding-left:1.15em;display:grid;gap:8px;line-height:1.45}.aj-tr{width:100%;margin-top:18px}
+</style>
+<style>/* v88: senha */
+html.pin-lock body>*:not(#pin){visibility:hidden!important;opacity:0!important;pointer-events:none!important}html.pin-lock body>dialog:not(#pin)::backdrop{opacity:0}html.pin-lock body>*:not(#pin) *{visibility:hidden!important}
+#pin{border:0;padding:0;margin:auto;width:min(100%,430px);max-width:none;max-height:100dvh;overflow:auto;border-radius:28px;background:var(--surface,#fff);color:var(--fg,#14303a);font:inherit}#pin::backdrop{background:rgba(5,25,30,.6)}html.pin-lock #pin{width:100%;max-width:none;height:100%;height:100dvh;border-radius:0}html.pin-lock #pin::backdrop{background:var(--surface,#fff)}
+.pin-cx{max-width:360px;margin:auto;min-height:100%;box-sizing:border-box;padding:28px 20px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;text-align:center}.pin-cx h2{margin:0 0 6px;font-size:1.5rem}.pin-ic{width:60px;height:60px;border-radius:16px;margin:0 auto 16px}.pin-s{margin:0 0 18px;color:var(--muted);line-height:1.45}.pin-pt{display:flex;justify-content:center;gap:18px}.pin-pt i{width:16px;height:16px;border-radius:50%;border:2px solid var(--accent);box-sizing:border-box}.pin-pt i.on{background:var(--accent)}.pin-av{min-height:1.5em;margin:12px 0;color:var(--danger);font-weight:600}
+.pin-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:280px;margin:0 auto 14px;width:100%}.pin-g button{height:68px;min-height:0;border-radius:24px;font-size:1.6rem;font-weight:600;padding:0;font-variant-numeric:tabular-nums}.pin-g .pin-ap{background:transparent;border-color:transparent;box-shadow:none}.pin-lk{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--accent);min-height:44px;font-weight:600}.pin-cx form{text-align:left}.pin-cx form .primary{width:100%}.pin-op{display:grid;gap:10px;margin:6px 0 10px}#pin-body{margin-top:10px}
+@media(max-height:620px){.pin-ic{display:none}.pin-g button{height:52px}}
+</style>
+<script>try{if(localStorage.getItem("diario-pin:"+location.pathname.replace(/index\.html$/,"")))document.documentElement.classList.add("pin-lock")}catch(e){}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute;width:0;height:0;min-width:0" aria-hidden="true"><filter id="lg" x="0" y="0" width="100%" height="100%" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage id="lgi" x="0" y="0" preserveAspectRatio="none" result="m"/><feDisplacementMap id="lgf" in="SourceGraphic" in2="m" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -957,13 +979,21 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
     <div class="legend" id="cal-legend"></div>
     <div class="caldetail" id="caldetail"></div>
   </section>
-<section class="card " id="card-comp" aria-labelledby="h-comp">
-      <div class="comphead"><h2 id="h-comp">Compromissos</h2>
-        <button type="button" class="addbtn inline" id="ab-ag" aria-expanded="false" aria-controls="aw-ag">＋ Consulta / aplicação</button></div>
-        
-        <button type="button" class="foldbtn" aria-expanded="false" aria-controls="aglist" data-show="Mostrar compromissos" data-hide="Ocultar compromissos"><span class="fl">Mostrar compromissos</span><span class="num" id="cnt-ag"></span><span class="chev" aria-hidden="true">▾</span></button>
-        <div id="aglist" hidden></div>
-    </section>
+<section class="card" id="card-comp" aria-labelledby="h-comp">
+<button type="button" class="bkhead" id="comp-toggle" aria-expanded="true" aria-controls="comp-body"><span class="bktt"><span class="bkttl" id="h-comp">Compromissos</span><span class="bksub">Consultas, aplicações e medicamentos</span></span><span class="bkchev" aria-hidden="true">▾</span></button>
+<div id="comp-body">
+<div class="csec" id="sec-con"><div class="comphead"><h3>Consultas</h3><button type="button" class="addbtn inline" id="ab-ag" aria-expanded="false" aria-controls="aw-ag">＋ Consulta</button></div><div class="rem-nav" id="con-nav" hidden><button type="button" id="con-ant" aria-label="Consulta anterior">‹</button><b id="con-tit" aria-live="polite"></b><button type="button" id="con-prox" aria-label="Próxima consulta">›</button><button type="button" class="small" id="con-hoje" hidden>Voltar para a próxima</button></div>
+<div id="con-dia"></div><button type="button" class="foldbtn" aria-expanded="false" aria-controls="aglist-consulta" data-show="Mostrar todas as consultas" data-hide="Ocultar todas as consultas"><span class="fl">Mostrar todas as consultas</span><span class="num" id="cnt-con"></span><span class="chev" aria-hidden="true">▾</span></button><div id="aglist-consulta" hidden></div></div>
+<div class="csec" id="sec-apl"><div class="comphead"><h3>Aplicações</h3><button type="button" class="addbtn inline" id="ab-apl" aria-controls="aw-ag">＋ Aplicação</button></div><div class="rem-nav" id="apl-nav" hidden><button type="button" id="apl-ant" aria-label="Aplicação anterior">‹</button><b id="apl-tit" aria-live="polite"></b><button type="button" id="apl-prox" aria-label="Próxima aplicação">›</button><button type="button" class="small" id="apl-hoje" hidden>Voltar para a próxima</button></div>
+<div id="apl-dia"></div><button type="button" class="foldbtn" aria-expanded="false" aria-controls="aglist-aplicacao" data-show="Mostrar todas as aplicações" data-hide="Ocultar todas as aplicações"><span class="fl">Mostrar todas as aplicações</span><span class="num" id="cnt-apl"></span><span class="chev" aria-hidden="true">▾</span></button><div id="aglist-aplicacao" hidden></div></div>
+<div class="csec" id="card-rem"><div class="comphead"><h3>Medicamentos</h3><button type="button" class="addbtn inline" id="ab-rem" aria-expanded="false" aria-controls="aw-rem">＋ Medicamento</button></div><div class="rem-nav" id="rem-nav" hidden><button type="button" id="rem-ant" aria-label="Dia anterior">‹</button><b id="rem-tit" aria-live="polite"></b><button type="button" id="rem-prox" aria-label="Próximo dia">›</button><button type="button" class="small" id="rem-hoje" hidden>Hoje</button></div>
+<div id="rem-dia"></div>
+<div id="rem-meus" hidden><button type="button" class="foldbtn" aria-expanded="false" aria-controls="rem-lista" data-show="Mostrar meus medicamentos" data-hide="Ocultar meus medicamentos"><span class="fl">Mostrar meus medicamentos</span><span class="num" id="cnt-rem"></span><span class="chev" aria-hidden="true">▾</span></button><div id="rem-lista" hidden></div></div>
+<button type="button" id="rem-pdf" hidden>PDF para o médico</button>
+<p class="note" id="rem-como"></p>
+<p class="note">O Diário só lembra. Siga a receita do seu médico. Se esquecer uma dose, não tome em dobro: veja a bula ou pergunte ao médico ou farmacêutico.</p></div>
+</div>
+</section>
 </div>
 <div class="view" id="v-registros">
 <section class="card" aria-labelledby="h-list">
@@ -980,66 +1010,29 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
         <button type="button" class="foldbtn" aria-expanded="false" aria-controls="plist" data-show="Mostrar pesagens avulsas" data-hide="Ocultar pesagens avulsas"><span class="fl">Mostrar pesagens avulsas</span><span class="num" id="cnt-p"></span><span class="chev" aria-hidden="true">▾</span></button>
         <div id="plist" hidden></div>
       </section>
+<section class="card" id="card-rmedic" aria-labelledby="h-rmedic">
+        <div class="comphead"><h2 id="h-rmedic">Registro de medicamentos</h2>
+          <button type="button" class="inline addlike" id="ab-tom" aria-expanded="false" aria-controls="aw-tom">＋ Registrar medicamento</button></div>
+        <button type="button" class="foldbtn" aria-expanded="false" aria-controls="mlist" data-show="Mostrar medicamentos tomados" data-hide="Ocultar medicamentos tomados"><span class="fl">Mostrar medicamentos tomados</span><span class="num" id="cnt-med"></span><span class="chev" aria-hidden="true">▾</span></button>
+        <div id="mlist" hidden></div>
+      </section>
 </div>
 <div class="view" id="v-consultorio"><div id="dc-lugar"></div></div>
 <div class="view" id="v-cadastros">
-<section class="card" id="backup-card" aria-labelledby="h-bk">
-    <button type="button" class="bkhead" id="bk-toggle" aria-expanded="false" aria-controls="bk-body">
-      <span class="bktt"><span class="bkttl" id="h-bk">Baixar todos os dados</span><span class="bksub">Neste aparelho ou na nuvem</span></span>
-      <span class="bkchev" aria-hidden="true">▾</span>
-    </button>
-    <div id="bk-body" hidden>
-      <p class="note" style="margin:10px 0">Um arquivo com tudo o que você registrou, para guardar uma cópia sua ou levar para outro aparelho.</p>
-      <div class="bkrow">
-        <button type="button" class="primary" id="bk-save">Baixar todos os dados</button>
-        <button type="button" id="bk-restore">Trazer dados de um arquivo</button>
-        <input type="file" id="bk-file" accept=".json,.txt,application/json,text/plain" hidden>
-      </div>
-      <p class="note" id="bk-status" style="margin:10px 0 0" hidden></p>
-      <div class="msg" id="bk-msg" role="status" aria-live="polite"></div>
-      <div id="bk-auto-cx" hidden><p class="note" style="margin:10px 0 8px">Você já tinha ligado um arquivo que se atualiza sozinho neste computador. Ele continua funcionando.</p><button type="button" id="bk-auto">Desligar o arquivo automático</button></div>
-    </div>
-  </section>
-<section class="card" id="in-card" aria-labelledby="h-in">
-    <button type="button" class="bkhead" id="in-toggle" aria-expanded="false" aria-controls="in-body"><span class="bktt"><span class="bkttl" id="h-in">Colocar na tela inicial</span><span class="bksub">No Android, no iPhone e no computador</span></span><span class="bkchev" aria-hidden="true">▾</span></button>
+<section class="card" id="ajuda-card" aria-labelledby="h-aj">
+<button type="button" class="bkhead" id="aj-toggle" aria-expanded="false" aria-controls="aj-body"><span class="bktt"><span class="bkttl" id="h-aj">Ajuda</span><span class="bksub">Lembretes, senha, tela inicial e instalação</span></span><span class="bkchev" aria-hidden="true">▾</span></button>
+<div id="aj-body" hidden><div class="aj-t"><button type="button" class="bkhead" id="aj-lem-b" aria-expanded="false" aria-controls="aj-lem"><span class="bktt"><span class="bkttl">O Diário vai me avisar?</span><span class="bksub">Lembretes de aplicações, consultas e medicamentos</span></span><span class="bkchev" aria-hidden="true">▾</span></button><div id="aj-lem" class="aj-c" hidden><div id="aj-esc"><p>Depende de onde você usa o Diário. Toque no seu aparelho:</p><div class="aj-ap"><button type="button" data-aj="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M9.800 11.500l1.700 1.700 3-3.200"/></svg><span><b>Aplicativo do Diário</b><small>Android, com o ícone do Diário instalado</small></span></button><button type="button" data-aj="iphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2.800"/><path d="M10.700 5h2.600"/></svg><span><b>iPhone ou iPad</b><small>Pelo Safari, Chrome ou ícone na tela inicial</small></span></button><button type="button" data-aj="navegador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.600 3.800 5.600 3.800 9s-1.200 6.400-3.800 9c-2.600-2.600-3.800-5.600-3.800-9S9.400 5.600 12 3z"/></svg><span><b>Android pelo navegador</b><small>Você abre o Diário pelo Chrome</small></span></button><button type="button" data-aj="pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="4" width="19" height="12.500" rx="2"/><path d="M8 20.500h8M12 16.500v4"/></svg><span><b>Computador</b><small>Windows ou Mac</small></span></button></div></div><div class="aj-r" id="aj-r-app" tabindex="-1" role="region" aria-labelledby="aj-h-app" hidden><p class="aj-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M9.800 11.500l1.700 1.700 3-3.200"/></svg>Aplicativo do Diário</p><h3 class="aj-tt" id="aj-h-app">Sim, ele avisa sozinho</h3><p>O aplicativo avisa de cada aplicação ou consulta cadastrada, inclusive as que se repetem. Funciona com ele fechado e sem internet.</p><p>São dois avisos para cada data: <b>1 dia antes</b>, no mesmo horário, e <b>2 horas antes</b>.</p><p>Os <b>medicamentos</b> avisam na hora de tomar, com os botões <b>Tomei</b> e <b>Pulei</b> no próprio aviso. Se você não marcar, ele repete uma vez, 15 minutos depois.</p><h4>Confira se está tudo certo</h4><ol><li><span>Abra o Diário e toque em <b>Cadastros</b>.</span></li><li><span>Toque em <b>Lembretes</b>.</span></li><li><span>Veja se <b>Ligar lembretes</b>, <b>Avisar 1 dia antes</b>, <b>Avisar 2 horas antes</b> e <b>Avisar na hora dos medicamentos</b> estão marcados.</span></li><li><span>Toque em <b>Testar aviso</b> e bloqueie a tela. Em cerca de 10 segundos chega um aviso de teste.</span></li></ol><h4>Se o teste não chegar</h4><p>Abra as Configurações do celular, depois <b>Aplicativos</b>, <b>Diário</b>, <b>Notificações</b>, e permita.</p><h4>Bom saber</h4><ul><li>O aviso pode atrasar quando o celular economiza bateria. Se aparecer o botão <b>Permitir na hora certa</b> em Lembretes, toque nele uma vez.</li><li>Abra o Diário de vez em quando. Ele deixa os próximos avisos marcados e completa a lista quando é aberto.</li><li>O aviso não mostra o nome da medicação . Se quiser que mostre, marque essa opção em Lembretes.</li></ul><button type="button" class="aj-tr">Escolher outro aparelho</button></div><div class="aj-r" id="aj-r-iphone" tabindex="-1" role="region" aria-labelledby="aj-h-iphone" hidden><p class="aj-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2.800"/><path d="M10.700 5h2.600"/></svg>iPhone ou iPad</p><h3 class="aj-tt" id="aj-h-iphone">O Calendário do iPhone avisa por ele</h3><p>No iPhone e no iPad, o Diário não avisa sozinho. Você passa as datas para o Calendário uma vez, e o próprio aparelho avisa <b>1 dia antes</b> e <b>2 horas antes</b>, mesmo com o Diário fechado.</p><h4>Aplicações e consultas</h4><ol><li><span>Abra o Diário e toque em <b>Agenda</b>.</span></li><li><span>Em <b>Compromissos</b>, vá até <b>Consultas</b> ou <b>Aplicações</b> e encontre a próxima data.</span></li><li><span>Toque em <b>Agenda iPhone</b>.</span></li><li><span>Escolha <b>A série inteira</b> e toque em <b>Salvar arquivo</b>.</span></li><li><span>Abra o arquivo e confirme para adicionar ao Calendário. Se ele não abrir sozinho, procure no aplicativo <b>Arquivos</b>, em Downloads.</span></li></ol><h4>Medicamentos</h4><ol><li><span>Em <b>Agenda</b>, vá até <b>Medicamentos</b>, abra <b>Mostrar meus medicamentos</b> e toque em <b>Calendário do iPhone</b>, no medicamento que você quer.</span></li><li><span>Escolha se o nome do medicamento aparece no lembrete e toque em <b>Continuar</b>.</span></li><li><span>Abra o arquivo e confirme. O iPhone avisa em cada horário.</span></li></ol><h4>Bom saber</h4><ul><li>Mudou ou apagou uma data no Diário? O Calendário não muda sozinho: apague lá e adicione de novo.</li><li>Nas aplicações, o nome da medicação aparece no Calendário e pode aparecer na tela bloqueada.</li><li>Se o aviso não chegar, abra <b>Ajustes</b>, <b>Notificações</b>, <b>Calendário</b>, e permita.</li></ul><button type="button" class="aj-tr">Escolher outro aparelho</button></div><div class="aj-r" id="aj-r-navegador" tabindex="-1" role="region" aria-labelledby="aj-h-navegador" hidden><p class="aj-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.600 3.800 5.600 3.800 9s-1.200 6.400-3.800 9c-2.600-2.600-3.800-5.600-3.800-9S9.400 5.600 12 3z"/></svg>Android pelo navegador</p><h3 class="aj-tt" id="aj-h-navegador">O Google Agenda avisa por ele</h3><p>Pelo navegador, o Diário não avisa sozinho. Há dois jeitos de receber os lembretes.</p><h4>O melhor: instalar o aplicativo</h4><p>O aplicativo do Diário avisa sozinho, mesmo fechado e sem internet. Peça o link a quem enviou o Diário para você. <b>Antes de trocar, peça ajuda para levar os seus registros.</b></p><h4>Ou use o Google Agenda: aplicações e consultas</h4><ol><li><span>Abra o Diário e toque em <b>Agenda</b>.</span></li><li><span>Em <b>Compromissos</b>, vá até <b>Consultas</b> ou <b>Aplicações</b> e encontre a próxima data e toque em <b>Google Agenda</b>.</span></li><li><span>Toque em <b>Marcar a série inteira</b>. O Google Agenda abre já preenchido. Toque em <b>Salvar</b>.</span></li><li><span>Volte ao Diário e toque em <b>Lembrete um dia antes de cada uma</b>. Salve também.</span></li></ol><h4>Medicamentos</h4><ol><li><span>Em <b>Agenda</b>, vá até <b>Medicamentos</b>, abra <b>Mostrar meus medicamentos</b> e toque em <b>Google Agenda</b>, no medicamento que você quer.</span></li><li><span>Escolha se o nome do medicamento aparece no lembrete.</span></li><li><span>No Google Agenda, veja em <b>Notificação</b> se o aviso é na hora e toque em <b>Salvar</b>. Cada horário é adicionado separado.</span></li></ol><h4>Bom saber</h4><ul><li>O tempo de antecedência é o que estiver configurado no Google Agenda, em Notificações.</li><li>Mudou ou apagou uma data no Diário? O Google Agenda não muda sozinho: mude lá também.</li></ul><button type="button" class="aj-tr">Escolher outro aparelho</button></div><div class="aj-r" id="aj-r-pc" tabindex="-1" role="region" aria-labelledby="aj-h-pc" hidden><p class="aj-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="4" width="19" height="12.500" rx="2"/><path d="M8 20.500h8M12 16.500v4"/></svg>Computador</p><h3 class="aj-tt" id="aj-h-pc">O Google Agenda avisa, também no celular</h3><p>No computador, o Diário não avisa sozinho. Com o Google Agenda, o aviso chega ao computador e ao seu celular.</p><h4>Aplicações e consultas</h4><ol><li><span>Abra o Diário e toque em <b>Agenda</b>.</span></li><li><span>Em <b>Compromissos</b>, vá até <b>Consultas</b> ou <b>Aplicações</b> e encontre a próxima data e toque em <b>Google Agenda</b>.</span></li><li><span>Toque em <b>Marcar a série inteira</b>. O Google Agenda abre já preenchido. Toque em <b>Salvar</b>.</span></li><li><span>Volte ao Diário e toque em <b>Lembrete um dia antes de cada uma</b>. Salve também.</span></li></ol><h4>Medicamentos</h4><ol><li><span>Em <b>Agenda</b>, vá até <b>Medicamentos</b>, abra <b>Mostrar meus medicamentos</b> e toque em <b>Google Agenda</b>, no medicamento que você quer.</span></li><li><span>Escolha se o nome do medicamento aparece no lembrete.</span></li><li><span>No Google Agenda, veja em <b>Notificação</b> se o aviso é na hora e toque em <b>Salvar</b>. Cada horário é adicionado separado.</span></li></ol><h4>Para o aviso chegar ao celular</h4><p>Instale nele o Google Agenda e entre com a mesma conta do Google.</p><h4>Bom saber</h4><ul><li>O tempo de antecedência é o que estiver configurado no Google Agenda, em Notificações.</li><li>Mudou ou apagou uma data no Diário? O Google Agenda não muda sozinho: mude lá também.</li><li>Seu celular é Android? O aplicativo do Diário avisa sozinho. Peça o link a quem enviou o Diário para você.</li></ul><button type="button" class="aj-tr">Escolher outro aparelho</button></div></div></div>
+<div class="aj-t"><button type="button" class="bkhead" id="aj-pin-b" aria-expanded="false" aria-controls="aj-pin"><span class="bktt"><span class="bkttl">Pedir senha para abrir</span><span class="bksub">Proteja seus dados neste aparelho</span></span><span class="bkchev" aria-hidden="true">▾</span></button><div id="aj-pin" class="aj-c" hidden><div class="aj-r"><p>A senha é opcional e tem 4 números. Pode ser qualquer combinação.</p><ol><li><span>Em <b>Cadastros</b>, toque em <b>Senha do Diário</b> e em <b>Criar senha</b>.</span></li><li><span>Digite os 4 números duas vezes.</span></li><li><span>Escolha uma pergunta secreta e a resposta. Ela abre o Diário se você esquecer a senha.</span></li><li><span>Em <b>Quando pedir a senha</b>, escolha o tempo.</span></li></ol><h4>Esqueceu a senha?</h4><p>Toque em <b>Esqueci a senha</b> e responda à pergunta secreta, ou use o seu código da cópia no servidor.</p></div></div></div>
+<div class="aj-t" id="in-card">
+    <button type="button" class="bkhead" id="in-toggle" aria-expanded="false" aria-controls="in-body"><span class="bktt"><span class="bkttl" id="h-in">Colocar na tela inicial ou instalar</span><span class="bksub">No Android, no iPhone e no computador</span></span><span class="bkchev" aria-hidden="true">▾</span></button>
     <div id="in-body" hidden><button type="button" class="primary" id="in-ja" style="width:100%;margin:12px 0 0" hidden>Instalar agora</button><div class="bktabs" role="tablist" aria-label="Seu aparelho" style="margin-top:12px"><button type="button" class="bktab" role="tab" id="in-t-android" aria-controls="in-p-android" data-dev="android" aria-selected="false">Android</button><button type="button" class="bktab" role="tab" id="in-t-iphone" aria-controls="in-p-iphone" data-dev="iphone" aria-selected="false">iPhone</button><button type="button" class="bktab" role="tab" id="in-t-pc" aria-controls="in-p-pc" data-dev="pc" aria-selected="false">Computador</button></div><div class="bkpanel" role="tabpanel" id="in-p-android" aria-labelledby="in-t-android" data-dev="android" hidden><div class="in-g"><div class="in-d in-android"><svg viewBox="0 0 200 260" role="img" aria-label="Chrome no Android: os três pontinhos ficam no alto, à direita, e o menu tem a opção Adicionar à tela inicial"><rect x="1.500" y="1.500" width="197" height="257" rx="24" fill="#fff" stroke="#5b737a" stroke-width="3"/><rect x="14" y="58" width="172" height="150" rx="10" fill="#dcebed"/><rect x="26" y="74" width="90" height="10" rx="5" fill="#a9c6ca"/><rect x="26" y="94" width="148" height="50" rx="8" fill="#bfd8dc"/><rect x="14" y="22" width="140" height="26" rx="13" fill="#e8eef0"/><text x="26" y="39" font-size="10" font-family="system-ui,sans-serif" fill="#14303a">rscpeixoto.github.io</text><g fill="#14303a"><circle cx="172" cy="28" r="2.600"/><circle cx="172" cy="35.500" r="2.600"/><circle cx="172" cy="43" r="2.600"/></g><rect x="44" y="56" width="142" height="122" rx="10" fill="#fff" stroke="#b9ccd0"/><rect x="56" y="70" width="70" height="8" rx="4" fill="#d5e0e2"/><rect x="56" y="92" width="92" height="8" rx="4" fill="#d5e0e2"/><rect x="48" y="110" width="134" height="30" rx="7" fill="#d3eef0"/><text x="55" y="129" font-size="11" font-weight="700" font-family="system-ui,sans-serif" fill="#14303a">Adicionar à tela inicial</text><rect x="56" y="154" width="80" height="8" rx="4" fill="#d5e0e2"/><g transform="translate(80 214) scale(0.85)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><circle cx="150" cy="26" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="150" y="30.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">1</text></g><g><circle cx="40" cy="125" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="40" y="129.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">2</text></g><g><circle cx="128" cy="231" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="128" y="235.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">3</text></g></svg></div><ol class="in-p"><li>Abra o Diário no <b>Google Chrome</b> e toque nos <b>três pontinhos</b>, no alto da tela, à direita.</li><li>Toque em <b>Adicionar à tela inicial</b>. Se aparecer a escolha, toque em <b>Instalar</b>.</li><li>Confirme em <b>Instalar</b> ou <b>Adicionar</b>. O ícone do Diário aparece junto dos outros aplicativos.</li></ol></div><ul class="in-n"><li><b>Não achou o ícone?</b> Procure por “Diário” na lista de aplicativos. Segure o ícone e arraste para a tela inicial.</li><li><b>Usa o navegador da Samsung?</b> Toque nos três risquinhos, embaixo, depois em <b>Adicionar página a</b> e <b>Tela inicial</b>.</li><li>Os registros que você já fez no Chrome continuam aparecendo.</li></ul></div><div class="bkpanel" role="tabpanel" id="in-p-iphone" aria-labelledby="in-t-iphone" data-dev="iphone" hidden><div class="in-g"><div class="in-d in-iphone"><svg viewBox="0 0 200 260" role="img" aria-label="Safari no iPhone: botão Compartilhar na barra de baixo e a opção Adicionar à Tela de Início"><rect x="1.500" y="1.500" width="197" height="257" rx="24" fill="#fff" stroke="#5b737a" stroke-width="3"/><rect x="14" y="58" width="172" height="150" rx="10" fill="#dcebed"/><rect x="26" y="74" width="90" height="10" rx="5" fill="#a9c6ca"/><rect x="26" y="94" width="148" height="50" rx="8" fill="#bfd8dc"/><rect x="70" y="12" width="60" height="13" rx="6.500" fill="#14303a"/><rect x="14" y="96" width="172" height="112" rx="12" fill="#fff" stroke="#b9ccd0"/><rect x="26" y="108" width="80" height="8" rx="4" fill="#d5e0e2"/><rect x="18" y="126" width="164" height="32" rx="8" fill="#d3eef0"/><text x="28" y="146" font-size="11" font-weight="700" font-family="system-ui,sans-serif" fill="#14303a">Adicionar à Tela de Início</text><rect x="26" y="170" width="90" height="8" rx="4" fill="#d5e0e2"/><rect x="26" y="188" width="70" height="8" rx="4" fill="#d5e0e2"/><rect x="14" y="216" width="172" height="30" rx="15" fill="#e8eef0"/><g stroke="#0a6cd6" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(100 231)"><path d="M-4 -3H-7V9H7V-3H4M0 4V-11M-4 -7L0 -11L4 -7"/></g><path d="M34 226l-5 5 5 5" stroke="#5b737a" stroke-width="2.200" fill="none"/><g fill="#5b737a"><circle cx="160" cy="231" r="2.200"/><circle cx="167" cy="231" r="2.200"/><circle cx="174" cy="231" r="2.200"/></g><g transform="translate(83 40) scale(0.95)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><circle cx="124" cy="231" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="124" y="235.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">1</text></g><g><circle cx="180" cy="126" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="180" y="130.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">2</text></g><g><circle cx="136" cy="59" r="11" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="136" y="63.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">3</text></g></svg></div><ol class="in-p"><li>Abra o Diário no <b>Safari</b> e toque em <b>Compartilhar</b>, o quadrado com a seta para cima. Se ele não aparecer, toque nos <b>três pontinhos</b> primeiro.</li><li>Role a lista e toque em <b>Adicionar à Tela de Início</b>. Não apareceu? Toque em <b>Ver Mais</b>.</li><li>Deixe <b>Abrir como app web</b> ligado, se aparecer, e toque em <b>Adicionar</b>. O ícone aparece na tela de início.</li></ol></div><ul class="in-n"><li><b>Já tinha registros no Safari?</b> No iPhone, o ícone novo começa vazio. Antes, no Safari, abra <b>Cadastros › Cópia no servidor</b> e copie o seu código. Depois abra o Diário pelo ícone, toque em <b>Tenho um código de ativação</b> e digite. Tudo volta.</li><li>Daí em diante, abra sempre pelo ícone.</li><li>No iPad, os passos são os mesmos.</li></ul></div><div class="bkpanel" role="tabpanel" id="in-p-pc" aria-labelledby="in-t-pc" data-dev="pc" hidden><div class="in-g"><div class="in-d in-pc"><svg viewBox="0 0 320 336" role="img" aria-label="Chrome no computador: ícone de instalar no fim da barra de endereço, janela com o botão Avançar e janela com Adicionar atalho à área de trabalho e o botão Instalar"><rect x="1.5" y="1.5" width="317" height="333" rx="14" fill="#dcebed" stroke="#5b737a" stroke-width="3"/><path d="M3 15a12 12 0 0 1 12-12h290a12 12 0 0 1 12 12v31H3z" fill="#fff"/><rect x="14" y="13" width="262" height="24" rx="12" fill="#e8eef0"/><text x="26" y="29" font-size="9.5" font-weight="400" fill="#14303a" text-anchor="start" font-family="system-ui,sans-serif">rscpeixoto.github.io/diario</text><g fill="none" stroke="#14303a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M250 19h-9v11h16v-4M246 33h6M255 17v7M252 21.5l3 3 3-3"/></g><circle cx="249" cy="25" r="12.5" fill="none" stroke="#0b57d0" stroke-width="2"/><g fill="#14303a"><circle cx="298" cy="19" r="1.8"/><circle cx="298" cy="25" r="1.8"/><circle cx="298" cy="31" r="1.8"/></g><g><circle cx="226" cy="25" r="10" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="226" y="29.4" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">1</text></g>
 <rect x="34" y="58" width="252" height="112" rx="12" fill="#fff" stroke="#b9ccd0"/><text x="50" y="80" font-size="12" font-weight="700" fill="#14303a" text-anchor="start" font-family="system-ui,sans-serif">Instale o app</text><g transform="translate(50 92) scale(0.7)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><text x="86" y="105" font-size="10" font-weight="400" fill="#14303a" text-anchor="start" font-family="system-ui,sans-serif">Diário de Aplicações</text><text x="86" y="117" font-size="8.5" font-weight="400" fill="#5b737a" text-anchor="start" font-family="system-ui,sans-serif">rscpeixoto.github.io</text><rect x="136" y="136" width="62" height="22" rx="11" fill="#d3e3fd"/><text x="167.0" y="150.6" font-size="9.5" font-weight="700" fill="#14303a" text-anchor="middle" font-family="system-ui,sans-serif">Avançar</text><rect x="206" y="136" width="66" height="22" rx="11" fill="#0b57d0"/><text x="239.0" y="150.6" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">Cancelar</text><g><circle cx="132" cy="136" r="10" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="132" y="140.4" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">2</text></g>
 <rect x="34" y="184" width="252" height="138" rx="12" fill="#fff" stroke="#b9ccd0"/><text x="50" y="206" font-size="12" font-weight="700" fill="#14303a" text-anchor="start" font-family="system-ui,sans-serif">Instale o app</text><g transform="translate(50 216) scale(0.7)"><rect width="40" height="40" rx="10" fill="#0f5863"/><rect x="9" y="10" width="22" height="21" rx="4" fill="#fff"/><path d="M9 16h22M15 7v6M25 7v6" stroke="#7ed3dd" stroke-width="2.4" stroke-linecap="round"/><path d="M15 23l4 4 7-7" fill="none" stroke="#0f7c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><text x="86" y="229" font-size="9" font-weight="400" fill="#5b737a" text-anchor="start" font-family="system-ui,sans-serif">Será adicionado ao menu Iniciar</text><text x="86" y="241" font-size="10" font-weight="700" fill="#14303a" text-anchor="start" font-family="system-ui,sans-serif">Diário de Aplicações</text><rect x="54" y="255" width="14" height="14" rx="3" fill="#0b57d0"/><path d="M57.500 262l2.800 2.800 5-5.300" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="86" y="266" font-size="9.5" font-weight="400" fill="#14303a" text-anchor="start" font-family="system-ui,sans-serif">Adicionar atalho à área de trabalho</text><rect x="136" y="288" width="62" height="22" rx="11" fill="#d3e3fd"/><text x="167.0" y="302.6" font-size="9.5" font-weight="700" fill="#14303a" text-anchor="middle" font-family="system-ui,sans-serif">Instalar</text><rect x="206" y="288" width="66" height="22" rx="11" fill="#0b57d0"/><text x="239.0" y="302.6" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">Cancelar</text><g><circle cx="132" cy="288" r="10" fill="#d7263d" stroke="#fff" stroke-width="2"/><text x="132" y="292.4" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">3</text></g></svg></div><ol class="in-p"><li>Abra o Diário no <b>Google Chrome</b>. No fim da barra de endereço, clique no <b>ícone de instalar</b>, o monitor com a setinha para baixo.</li><li>Clique em <b>Avançar</b>. Atenção: o botão azul é o <b>Cancelar</b>.</li><li>Deixe marcado <b>Adicionar atalho à área de trabalho</b> e clique em <b>Instalar</b>.</li><li>Quando aparecer <b>Instalação concluída</b>, clique em <b>Fechar</b>. Abra o Diário pelo ícone da área de trabalho.</li></ol></div><ul class="in-n"><li><b>Usa o Microsoft Edge?</b> O ícone fica no mesmo lugar, e basta clicar em <b>Instalar</b>.</li><li><b>Apareceu “Desinstalar” no alto da janela?</b> É só um aviso do Chrome na primeira abertura. Não clique nele.</li><li><b>Não viu o ícone no Chrome?</b> Clique nos três pontinhos, depois em <b>Transmitir, salvar e compartilhar</b> e <b>Instalar</b>.</li><li><b>Não viu o ícone no Edge?</b> Clique nos três pontinhos, depois em <b>Mais ferramentas</b>, <b>Aplicativos</b> e <b>Instalar este site como um aplicativo</b>.</li><li>Quer ver no computador os registros do celular? Use o seu código em <b>Tenho um código de ativação</b>.</li><li>O Firefox pode não ter essa opção. Prefira o Chrome ou o Edge.</li></ul></div><p class="note" style="margin:12px 0 0">Quer mandar este passo a passo para alguém? <a style="color:var(--accent);font-weight:700" href="https://rscpeixoto.github.io/diario/guia.html" target="_blank" rel="noopener">Abrir o guia em uma página</a></p></div>
-  </section>
+  </div></div>
+</section>
 <section class="card" aria-labelledby="h-falta" id="card-falta">
         <h2 id="h-falta" class="ch"><button type="button" class="cardbtn" id="cb-falta" aria-expanded="false" aria-controls="cbody-falta"><span>Em falta <b class="fnum" id="cnt-falta" hidden></b></span><span class="chev" aria-hidden="true">▾</span></button></h2>
         <div class="cardbody" id="cbody-falta" hidden><div id="faltalist"></div></div>
-      </section>
-<section class="card" aria-labelledby="h-ped" id="card-ped">
-        <h2 id="h-ped" class="ch"><button type="button" class="cardbtn" id="cb-ped" aria-expanded="false" aria-controls="cbody-ped"><span>Pedidos médicos</span><span class="chev" aria-hidden="true">▾</span></button></h2>
-        <div class="cardbody" id="cbody-ped" hidden><form id="pedform" autocomplete="off" novalidate><div class="field"><label for="ped-nome">O que o médico pediu</label><input type="text" id="ped-nome" list="ped-nomes" placeholder="ex.: exame de sangue, hemograma"></div><div class="field"><label for="ped-ag">Para qual compromisso</label><select id="ped-ag"></select></div><div class="btns"><button type="submit" class="primary">Adicionar pedido</button></div><div class="msg" id="ped-msg" role="status" aria-live="polite"></div></form><datalist id="ped-nomes"></datalist><div id="pedlist"></div></div>
-      </section>
-<section class="card" aria-labelledby="h-rmed">
-        <h2 id="h-rmed" class="ch"><button type="button" class="cardbtn" id="cb-rmed" aria-expanded="false" aria-controls="cbody-rmed"><span>Registro de médicos</span><span class="chev" aria-hidden="true">▾</span></button></h2>
-        <div class="cardbody" id="cbody-rmed" hidden>
-        <button type="button" class="foldbtn" aria-expanded="false" aria-controls="mdlist" data-show="Mostrar médicos cadastrados" data-hide="Ocultar médicos cadastrados"><span class="fl">Mostrar médicos cadastrados</span><span class="num" id="cnt-md"></span><span class="chev" aria-hidden="true">▾</span></button>
-        <div id="mdlist" hidden></div>
-        <button type="button" class="addbtn" id="ab-md" aria-expanded="false" aria-controls="aw-md">＋ Novo médico</button>
-        <div class="addwrap" id="aw-md" hidden>
-        <form id="mdform" autocomplete="off" novalidate>
-          <p class="agmode" id="md-mode">Novo médico</p>
-          <div class="field"><label for="md-nome">Nome do médico</label><input type="text" id="md-nome" autocomplete="off" placeholder="ex.: Dra. Ana Souza"></div>
-          <div class="field"><label for="md-obs">Informações (opcional)</label><textarea id="md-obs" rows="2" placeholder="ex.: especialidade, convênio, horário de atendimento"></textarea></div>
-          <div class="field"><label for="md-end">Endereço</label><input type="text" id="md-end" autocomplete="off" placeholder="Rua, número, bairro, cidade"></div>
-          <div class="field"><label for="md-maps">Link do Google Maps (opcional)</label><input type="text" id="md-maps" autocomplete="off" inputmode="url" placeholder="Cole o link do local no Maps"></div>
-          <div class="row">
-            <div class="field"><label for="md-tel">Telefone</label><input type="tel" id="md-tel" autocomplete="off" inputmode="tel" placeholder="ex.: (31) 99999-9999"></div>
-            <div class="field"><label for="md-ig">Instagram</label><input type="text" id="md-ig" autocomplete="off" placeholder="ex.: @usuario ou link do perfil"></div>
-          </div>
-          <div class="btns">
-            <button type="submit" class="primary" id="md-save">Cadastrar</button>
-            <button type="button" id="md-cancel" hidden>Cancelar</button>
-          </div>
-          <div class="msg" id="md-msg" role="status" aria-live="polite"></div>
-        </form>
-        </div>
-        <p class="note">Médicos novos digitados ao agendar ficam salvos aqui com o endereço. Remover da lista não apaga compromissos.</p>
-        </div>
       </section>
 <section class="card" aria-labelledby="h-meds">
         <h2 id="h-meds" class="ch"><button type="button" class="cardbtn" id="cb-meds" aria-expanded="false" aria-controls="cbody-meds"><span>Minhas medicações</span><span class="chev" aria-hidden="true">▾</span></button></h2>
@@ -1089,7 +1082,7 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
         </div>
       </section>
 <section class="card" aria-labelledby="h-ins">
-        <h2 id="h-ins" class="ch"><button type="button" class="cardbtn" id="cb-ins" aria-expanded="false" aria-controls="cbody-ins"><span>Insumos</span><span class="chev" aria-hidden="true">▾</span></button></h2>
+        <h2 id="h-ins" class="ch"><button type="button" class="cardbtn" id="cb-ins" aria-expanded="false" aria-controls="cbody-ins"><span>Insumos médicos</span><span class="chev" aria-hidden="true">▾</span></button></h2>
         <div class="cardbody" id="cbody-ins" hidden>
         <div class="insumo">
           <h3 id="h-ser">Seringas</h3>
@@ -1147,9 +1140,61 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
         </div>
         </div>
       </section>
+<section class="card" aria-labelledby="h-ped" id="card-ped">
+        <h2 id="h-ped" class="ch"><button type="button" class="cardbtn" id="cb-ped" aria-expanded="false" aria-controls="cbody-ped"><span>Pedidos médicos</span><span class="chev" aria-hidden="true">▾</span></button></h2>
+        <div class="cardbody" id="cbody-ped" hidden><form id="pedform" autocomplete="off" novalidate><div class="field"><label for="ped-nome">O que o médico pediu</label><input type="text" id="ped-nome" list="ped-nomes" placeholder="ex.: exame de sangue, hemograma"></div><div class="field"><label for="ped-ag">Para qual compromisso</label><select id="ped-ag"></select></div><div class="btns"><button type="submit" class="primary">Adicionar pedido</button></div><div class="msg" id="ped-msg" role="status" aria-live="polite"></div></form><datalist id="ped-nomes"></datalist><div id="pedlist"></div></div>
+      </section>
+<section class="card" id="backup-card" aria-labelledby="h-bk">
+    <button type="button" class="bkhead" id="bk-toggle" aria-expanded="false" aria-controls="bk-body">
+      <span class="bktt"><span class="bkttl" id="h-bk">Baixar os dados</span><span class="bksub">Neste aparelho ou na nuvem</span></span>
+      <span class="bkchev" aria-hidden="true">▾</span>
+    </button>
+    <div id="bk-body" hidden>
+      <p class="note" style="margin:10px 0">Um arquivo com tudo o que você registrou, para guardar uma cópia sua ou levar para outro aparelho.</p>
+      <div class="bkrow">
+        <button type="button" class="primary" id="bk-save">Baixar todos os dados</button>
+        <button type="button" id="bk-restore">Trazer dados de um arquivo</button>
+        <input type="file" id="bk-file" accept=".json,.txt,application/json,text/plain" hidden>
+      </div>
+      <p class="note" id="bk-status" style="margin:10px 0 0" hidden></p>
+      <div class="msg" id="bk-msg" role="status" aria-live="polite"></div>
+      <div id="bk-auto-cx" hidden><p class="note" style="margin:10px 0 8px">Você já tinha ligado um arquivo que se atualiza sozinho neste computador. Ele continua funcionando.</p><button type="button" id="bk-auto">Desligar o arquivo automático</button></div>
+    </div>
+  </section>
+<section class="card" id="pin-card" aria-labelledby="h-pin">
+<button type="button" class="bkhead" id="pin-toggle" aria-expanded="false" aria-controls="pin-body"><span class="bktt"><span class="bkttl" id="h-pin">Senha do Diário</span><span class="bksub" id="pin-sub">Desligada</span></span><span class="bkchev" aria-hidden="true">▾</span></button>
+<div id="pin-body" hidden></div>
+</section>
+<section class="card" aria-labelledby="h-rmed">
+        <h2 id="h-rmed" class="ch"><button type="button" class="cardbtn" id="cb-rmed" aria-expanded="false" aria-controls="cbody-rmed"><span>Registro de médicos</span><span class="chev" aria-hidden="true">▾</span></button></h2>
+        <div class="cardbody" id="cbody-rmed" hidden>
+        <button type="button" class="foldbtn" aria-expanded="false" aria-controls="mdlist" data-show="Mostrar médicos cadastrados" data-hide="Ocultar médicos cadastrados"><span class="fl">Mostrar médicos cadastrados</span><span class="num" id="cnt-md"></span><span class="chev" aria-hidden="true">▾</span></button>
+        <div id="mdlist" hidden></div>
+        <button type="button" class="addbtn" id="ab-md" aria-expanded="false" aria-controls="aw-md">＋ Novo médico</button>
+        <div class="addwrap" id="aw-md" hidden>
+        <form id="mdform" autocomplete="off" novalidate>
+          <p class="agmode" id="md-mode">Novo médico</p>
+          <div class="field"><label for="md-nome">Nome do médico</label><input type="text" id="md-nome" autocomplete="off" placeholder="ex.: Dra. Ana Souza"></div>
+          <div class="field"><label for="md-obs">Informações (opcional)</label><textarea id="md-obs" rows="2" placeholder="ex.: especialidade, convênio, horário de atendimento"></textarea></div>
+          <div class="field"><label for="md-end">Endereço</label><input type="text" id="md-end" autocomplete="off" placeholder="Rua, número, bairro, cidade"></div>
+          <div class="field"><label for="md-maps">Link do Google Maps (opcional)</label><input type="text" id="md-maps" autocomplete="off" inputmode="url" placeholder="Cole o link do local no Maps"></div>
+          <div class="row">
+            <div class="field"><label for="md-tel">Telefone</label><input type="tel" id="md-tel" autocomplete="off" inputmode="tel" placeholder="ex.: (31) 99999-9999"></div>
+            <div class="field"><label for="md-ig">Instagram</label><input type="text" id="md-ig" autocomplete="off" placeholder="ex.: @usuario ou link do perfil"></div>
+          </div>
+          <div class="btns">
+            <button type="submit" class="primary" id="md-save">Cadastrar</button>
+            <button type="button" id="md-cancel" hidden>Cancelar</button>
+          </div>
+          <div class="msg" id="md-msg" role="status" aria-live="polite"></div>
+        </form>
+        </div>
+        <p class="note">Médicos novos digitados ao agendar ficam salvos aqui com o endereço. Remover da lista não apaga compromissos.</p>
+        </div>
+      </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão O_v86-APP34</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão O_v88-APP36</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
@@ -1160,22 +1205,65 @@ button.primary{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -3px 5px
 <button type="button" data-ir="cadastros" data-ic="more"><span>Cadastros</span></button>
 </nav>
 <div class="pmenu" id="pmenu" role="group" aria-label="Novo registro" hidden>
-<button type="button" data-novo="peso" data-ic="peso"><span>Registrar peso</span></button>
-<button type="button" data-novo="rec" data-ic="rec"><span>Nova aplicação</span></button>
-<button type="button" data-novo="med" data-ic="fita"><span>Registrar medidas</span></button>
-<button type="button" data-novo="ag" data-ic="ag"><span>Agendar consulta ou aplicação</span></button>
+<button type="button" data-novo="peso" data-ic="peso"><span>Registrar peso avulso</span></button>
+<button type="button" data-novo="rec" data-ic="rec"><span>Registrar aplicação</span></button>
+<button type="button" data-novo="tom" data-ic="pil"><span>Registrar medicamento</span></button>
+<button type="button" data-novo="med" data-ic="fita"><span>Registrar medidas corporais</span></button>
+<button type="button" data-novo="ag" data-ic="ag"><span>Agendar consulta, aplicação ou medicamento</span></button>
 </div>
 <div class="sheet-bg" id="sheet-bg" hidden></div>
 <dialog id="venc" aria-labelledby="venc-tit"><h2 id="venc-tit">Medicação vencida</h2><p>É só um aviso. Você decide o que fazer.</p><div id="venc-l"></div><button type="button" id="venc-fecha" class="primary">Ocultar aviso</button></dialog>
+<div class="addwrap sheet" id="aw-rem" role="dialog" aria-modal="true" aria-labelledby="h-rem" tabindex="-1" hidden>
+<div class="sheet-h"><h2 id="h-rem">Novo medicamento</h2><button type="button" data-close aria-label="Fechar" data-ic="x"></button></div>
+        <form id="remform" autocomplete="off" novalidate>
+          <div class="field"><label for="rem-nome">Nome do medicamento</label><input type="text" id="rem-nome" placeholder="ex.: Losartana"></div>
+          <div class="field"><label>Forma</label><div class="seg rem-seg" role="radiogroup" aria-label="Forma do medicamento">
+            <input type="radio" name="remforma" id="rem-f-comprimido" value="comprimido" checked><label for="rem-f-comprimido"><b>Comprimido</b></label>
+            <input type="radio" name="remforma" id="rem-f-capsula" value="capsula"><label for="rem-f-capsula"><b>Cápsula</b></label>
+            <input type="radio" name="remforma" id="rem-f-outro" value="outro"><label for="rem-f-outro"><b>Outro</b></label></div></div>
+          <div class="field" id="rem-outro-w" hidden><label for="rem-outro">Qual?</label><input type="text" id="rem-outro" maxlength="30" placeholder="ex.: gotas, colheres de xarope, sachê"></div>
+          <div class="row">
+            <div class="field"><label for="rem-qtd">Quantidade por vez</label><input type="text" id="rem-qtd" inputmode="text" placeholder="ex.: 1 ou ½"></div>
+            <div class="field"><label for="rem-dose">Dose (opcional)</label><input type="text" id="rem-dose" placeholder="ex.: 50 mg"></div>
+          </div>
+          <div class="field" role="group" aria-labelledby="rem-h-l"><label id="rem-h-l">Horários</label><div id="rem-horas"></div><button type="button" class="small" id="rem-mais">＋ Outro horário</button></div>
+          <div class="field"><label for="rem-freq">Frequência</label><select id="rem-freq"><option value="todos">Todos os dias</option><option value="semana">Dias da semana</option><option value="cada">A cada X dias</option></select></div>
+          <div class="field" id="rem-sem-w" hidden><label>Quais dias</label><div id="rem-sem" class="rem-sem" role="group" aria-label="Dias da semana"></div></div>
+          <div class="field" id="rem-cada-w" hidden><label for="rem-cada">De quantos em quantos dias</label><input type="text" inputmode="numeric" id="rem-cada" placeholder="ex.: 2 (dia sim, dia não)"></div>
+          <div class="field"><label for="rem-ini">Início</label><input type="date" id="rem-ini"></div>
+          <label class="rem-ck"><input type="checkbox" id="rem-cont" checked><span>Uso contínuo, sem data para terminar</span></label>
+          <div class="field" id="rem-fim-w" hidden><label for="rem-fim">Fim</label><input type="date" id="rem-fim"></div>
+          <div class="field"><label for="rem-est">Quantos você tem agora (opcional)</label><input type="text" inputmode="text" id="rem-est" placeholder="ex.: 30"><p class="note" style="margin:6px 0 0">O Diário desconta a cada “Tomei” e avisa quando der para 7 dias ou menos.</p></div>
+          <div class="btns"><button type="submit" class="primary" id="rem-save">Salvar medicamento</button><button type="button" id="rem-cancel">Cancelar</button><button type="button" class="danger" id="rem-del" hidden>Excluir</button></div>
+          <div class="confirm" id="rem-conf" hidden><p>Excluir este medicamento? O histórico do que você já marcou continua guardado. Se for só uma pausa, use “Pausar” na lista.</p><div class="btns"><button type="button" class="danger-solid" id="rem-del-sim">Sim, excluir</button><button type="button" id="rem-del-nao">Não, manter</button></div></div>
+          <div class="msg" id="rem-msg" role="status" aria-live="polite"></div>
+        </form>
+        </div>
+<div class="addwrap sheet" id="aw-tom" role="dialog" aria-modal="true" aria-labelledby="h-tom" tabindex="-1" hidden>
+<div class="sheet-h"><h2 id="h-tom">Tomei</h2><button type="button" data-close aria-label="Fechar" data-ic="x"></button></div>
+<form id="tomform" autocomplete="off" novalidate>
+<p class="tom-quem" id="tom-quem"></p>
+<div id="tom-novo" hidden><div class="field"><label for="tom-med">Qual medicamento?</label><select id="tom-med"></select></div>
+<div id="tom-av" hidden><div class="field"><label for="tom-nome">Nome do medicamento</label><input type="text" id="tom-nome" placeholder="ex.: Dipirona 500 mg"></div><div class="field"><label>Forma</label><div class="seg rem-seg" role="radiogroup" aria-label="Forma do medicamento"><input type="radio" name="tomforma" id="tom-f-comprimido" value="comprimido" checked><label for="tom-f-comprimido"><b>Comprimido</b></label><input type="radio" name="tomforma" id="tom-f-capsula" value="capsula"><label for="tom-f-capsula"><b>Cápsula</b></label><input type="radio" name="tomforma" id="tom-f-outro" value="outro"><label for="tom-f-outro"><b>Outro</b></label></div></div><div class="field" id="tom-outro-w" hidden><label for="tom-outro">Qual?</label><input type="text" id="tom-outro" maxlength="30" placeholder="ex.: gotas, colheres de xarope, sachê"></div></div></div>
+<p class="note" id="tom-dica" style="margin:0 0 10px"></p>
+<div class="row"><div class="field"><label for="tom-data">Data</label><input type="date" id="tom-data"></div><div class="field"><label for="tom-hora">Hora</label><input type="time" id="tom-hora"></div></div>
+<button type="button" class="small" id="tom-agora" style="width:auto;margin:0 0 14px">Usar a data e a hora de agora</button>
+<div class="field" id="tom-dose-w" hidden><label for="tom-dose">É qual dose?</label><select id="tom-dose"></select></div>
+<div class="field"><label for="tom-qtd">Quantidade</label><div class="tom-q"><input type="text" id="tom-qtd" placeholder="ex.: 1 ou ½"><span id="tom-un"></span></div></div>
+<div class="btns"><button type="submit" class="primary" id="tom-save">Confirmar</button><button type="button" id="tom-cancel">Cancelar</button></div>
+<div class="msg" id="tom-msg" role="status" aria-live="polite"></div>
+</form>
+</div>
 <div class="addwrap sheet" id="aw-ag" role="dialog" aria-modal="true" aria-labelledby="ag-mode" tabindex="-1" hidden>
 <div class="sheet-h"><p class="agmode" id="ag-mode">Novo compromisso</p><button type="button" data-close aria-label="Fechar" data-ic="x"></button></div>
         
         <form id="agform" autocomplete="off" novalidate>
           <div class="field">
             <label>Tipo</label>
-            <div class="seg" role="radiogroup" aria-label="Tipo de compromisso">
+            <div class="seg ag3" role="radiogroup" aria-label="Tipo de compromisso">
               <input type="radio" name="agtipo" id="ag-t-c" value="consulta" checked><label for="ag-t-c"><b>Consulta</b></label>
               <input type="radio" name="agtipo" id="ag-t-a" value="aplicacao"><label for="ag-t-a"><b>Aplicação</b></label>
+              <input type="radio" name="agtipo" id="ag-t-r" value="remedio"><label for="ag-t-r"><b>Medicamento</b></label>
             </div>
           </div>
           <div class="row">
@@ -2074,7 +2162,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     TOP: { nome: "Tópica", cor: "var(--top)" },
     VO: { nome: "Oral", cor: "var(--vo)" }
   };
-  var ADD_LABEL = { peso: "Registrar peso", ag: "Consulta / aplicação", rec: "Nova aplicação", med: "Nova medicação", ser: "Nova seringa", agu: "Nova agulha", md: "Novo médico" };
+  var ADD_LABEL = { peso: "Registrar peso", ag: "Consulta", rec: "Nova aplicação", med: "Nova medicação", ser: "Nova seringa", agu: "Nova agulha", md: "Novo médico" };
   function setAdd(key, open) {
     var b = $("ab-" + key), w = $("aw-" + key);
     if (!b || !w) return;
@@ -3469,7 +3557,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     p.then(function () {
       resetAg();
       var okm = wasEditing ? "Alterações salvas" + (lote.length > 1 ? " em " + lote.length + " compromissos." + AVISO_FORA : ".") : lote.length > 1 ? lote.length + (tipo === "aplicacao" ? " aplicações agendadas." : " consultas agendadas.") : "Compromisso agendado."; setAgMsg(okm); showToast(okm);
-      openFold("aglist");
+      state.agDia[tipo] = data; renderAgenda(); if (window.DiarioCompromissos) window.DiarioCompromissos(true);
     }).catch(function () {
       setAgMsg("Não foi possível salvar. Verifique a conexão e tente de novo.", true);
     }).then(function () { btn.disabled = false; });
@@ -4040,14 +4128,26 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function agPedGrava(agId) { agPedMais(); return Promise.all(state.agPedFora.map(function (i) { return db.doc("pedidos/" + i).delete(); }).concat(state.agPed.filter(function (p) { return !p.id; }).map(function (p) { return db.collection("pedidos").doc().set({ nome: p.nome, ag: agId, criado: todayStr() }); }))); }
   /* Concluir a consulta ou a aplicação dá baixa nos pedidos dela; reabrir devolve. */
   function baixaPed(agId, feito) { var l = state.ped.filter(function (p) { return p.ag === agId && !!p.feito !== !!feito; }); l.forEach(function (p) { grava(p, feito ? { feito: true, feitoEm: todayStr() } : { feito: undefined, feitoEm: undefined }); }); return l.length ? " " + plural(l.length, feito ? "pedido médico baixado." : "pedido médico reaberto.", feito ? "pedidos médicos baixados." : "pedidos médicos reabertos.") : ""; }
-  function renderAgenda() {
-    var box = $("aglist"); box.textContent = ""; state.faltas = faltas();
-    $("cnt-ag").textContent = "(" + state.ag.length + ")";
-    if (!state.ag.length) { box.appendChild(el("div", "empty", "Nenhuma consulta ou aplicação agendada.")); return; }
+  /* v88: consultas e aplicações separadas; as setas vão de uma data marcada para a outra */
+  state.agDia = {};
+  function renderAgenda() { state.faltas = faltas(); agSec("consulta", "con"); agSec("aplicacao", "apl"); }
+  function agDatas(l) { var v = {}; l.forEach(function (a) { v[a.data] = 1; }); return Object.keys(v).sort(); }
+  function agPadrao(l, ds) { var h = todayStr(), p = ds.filter(function (d) { return d >= h && l.some(function (a) { return a.data === d && !a.feito; }); })[0]; return p || ds[ds.length - 1]; }
+  function agSec(tipo, k) {
+    var l = state.ag.filter(function (a) { return (a.tipo === "aplicacao" ? "aplicacao" : "consulta") === tipo; }), ds = agDatas(l), cx = $(k + "-dia"), pd = agPadrao(l, ds); cx.textContent = ""; $(k + "-nav").hidden = !l.length; $("cnt-" + k).textContent = "(" + l.length + ")"; document.querySelector('.foldbtn[aria-controls="aglist-' + tipo + '"]').hidden = l.length < 2; if (l.length < 2) setFold(document.querySelector('.foldbtn[aria-controls="aglist-' + tipo + '"]'), false);
+    if (!l.length) { cx.appendChild(el("p", "note", tipo === "consulta" ? "Nenhuma consulta agendada." : "Nenhuma aplicação agendada.")); $("aglist-" + tipo).textContent = ""; return; }
+    var d = ds.indexOf(state.agDia[tipo]) >= 0 ? state.agDia[tipo] : pd, i = ds.indexOf(d), p = d.split("-"), dd = new Date(+p[0], +p[1] - 1, +p[2]), n = Math.round((new Date(+p[0], +p[1] - 1, +p[2], 12) - new Date(new Date().setHours(12, 0, 0, 0))) / 864e5);
+    $(k + "-tit").textContent = (n === 0 ? "Hoje" : n === 1 ? "Amanhã" : n === -1 ? "Ontem" : cap(DIAS[dd.getDay()]).replace("-feira", "")) + ", " + fmtDate(d);
+    $(k + "-ant").disabled = i <= 0; $(k + "-prox").disabled = i >= ds.length - 1; $(k + "-hoje").hidden = d === pd; $(k + "-ant").onclick = function () { state.agDia[tipo] = ds[i - 1]; renderAgenda(); }; $(k + "-prox").onclick = function () { state.agDia[tipo] = ds[i + 1]; renderAgenda(); }; $(k + "-hoje").onclick = function () { delete state.agDia[tipo]; renderAgenda(); };
+    var ag0 = todayStr() + " " + nowTime(); l.filter(function (a) { return a.data === d; }).sort(function (a, b) { return agKey(a) < agKey(b) ? -1 : 1; }).forEach(function (a) { cx.appendChild(agItem(a, agKey(a) < ag0)); });
+    agTudo(l, $("aglist-" + tipo), tipo);
+  }
+  function agTudo(todos, box, tipo) {
+    box.textContent = "";
     var now = todayStr() + " " + nowTime();
-    var up = state.ag.filter(function (a) { return !a.feito && agKey(a) >= now; }).sort(function (a, b) { return agKey(a) < agKey(b) ? -1 : 1; });
-    var past = state.ag.filter(function (a) { return !a.feito && agKey(a) < now; }).sort(function (a, b) { return agKey(a) < agKey(b) ? 1 : -1; });
-    var done = state.ag.filter(function (a) { return a.feito; }).sort(function (a, b) { return agKey(a) < agKey(b) ? 1 : -1; });
+    var up = todos.filter(function (a) { return !a.feito && agKey(a) >= now; }).sort(function (a, b) { return agKey(a) < agKey(b) ? -1 : 1; });
+    var past = todos.filter(function (a) { return !a.feito && agKey(a) < now; }).sort(function (a, b) { return agKey(a) < agKey(b) ? 1 : -1; });
+    var done = todos.filter(function (a) { return a.feito; }).sort(function (a, b) { return agKey(a) < agKey(b) ? 1 : -1; });
     if (up.length) { box.appendChild(el("div", "sub aggh", "Próximos")); var vis = {}; up.forEach(function (a) {
       if (a.serie && vis[a.serie] && !state.serOpen[a.serie]) return; box.appendChild(agItem(a, false));
       if (!a.serie || vis[a.serie]) return; vis[a.serie] = 1; var r = up.filter(function (x) { return x.serie === a.serie; }).length - 1; if (!r) return;
@@ -4059,7 +4159,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       var hd = el("div", "sub aggh", "Concluídos"); box.appendChild(hd);
       done.forEach(function (a) { box.appendChild(agItem(a, true)); });
       var all = el("div", "agact");
-      if (agConfirm === "ALL") {
+      if (agConfirm === "ALL" + tipo) {
         var q = el("span", null, "Excluir todos os " + done.length + " concluídos de vez?"); q.style.cssText = "align-self:center;font-weight:600;font-size:.85rem";
         var y = el("button", "small danger-solid", "Sim, excluir todos"); y.type = "button";
         y.addEventListener("click", function () { agConfirm = null; deleteAgs(done); });
@@ -4067,8 +4167,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         n.addEventListener("click", function () { agConfirm = null; renderAgenda(); });
         all.appendChild(q); all.appendChild(y); all.appendChild(n);
       } else {
-        var b = el("button", "small danger", "Excluir todos os concluídos"); b.type = "button"; b.id = "ag-del-done";
-        b.addEventListener("click", function () { agConfirm = "ALL"; renderAgenda(); });
+        var b = el("button", "small danger", "Excluir todos os concluídos"); b.type = "button"; b.id = "ag-del-done-" + tipo;
+        b.addEventListener("click", function () { agConfirm = "ALL" + tipo; renderAgenda(); });
         all.appendChild(b);
       }
       box.appendChild(all);
@@ -4087,6 +4187,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       ag: ds >= today ? state.ag.filter(function (a) { return a.data === ds && !a.feito; }).sort(function (a, b) { return agKey(a) < agKey(b) ? -1 : 1; }) : []
     };
   }
+  window.DiarioCal = function () { if (state.selDay) renderCal(); };
   function renderCal() {
     state.medOrder = medOrder();
     var y = state.calY, m = state.calM, box = $("cal"); box.textContent = "";
@@ -4142,7 +4243,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       var p = state.selDay.split("-"), dd = new Date(+p[0], +p[1] - 1, +p[2]);
       dt.appendChild(el("h3", null, cap(DIAS[dd.getDay()]) + ", " + dd.getDate() + " de " + MESES[dd.getMonth()] + " de " + dd.getFullYear()));
       var it2 = dayItems(state.selDay);
-      if (!it2.rec.length && !it2.pes.length && !it2.ag.length) dt.appendChild(el("div", "sub", "Nada registrado neste dia."));
+      var rmd = window.DiarioRemedios ? window.DiarioRemedios.doDia(state.selDay) : []; if (!it2.rec.length && !it2.pes.length && !it2.ag.length && !rmd.length) dt.appendChild(el("div", "sub", "Nada registrado neste dia."));
       it2.rec.forEach(function (r) {
         var row = el("button", "dayrow"); row.type = "button";
         row.appendChild(el("span", "tag " + viaKey(r.via), viaNome(r.via)));
@@ -4153,6 +4254,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         row.addEventListener("click", function () { loadIntoForm(r); });
         dt.appendChild(row);
       });
+      rmd.forEach(function (x) { var row = el("div", "dayrow"), m = el("span"); row.appendChild(el("span", "tag", x.t ? "✓" : "–")); m.appendChild(el("div", "t", x.nome + (x.dose ? " " + x.dose : ""))); m.appendChild(el("div", "d", x.txt + ", " + x.quando)); row.appendChild(m); dt.appendChild(row); });
       it2.pes.forEach(function (w) {
         var row = el("div", "dayrow");
         var d1 = el("span"); d1.appendChild(el("span", "dot")); d1.firstChild.style.background = "var(--fg)"; row.appendChild(d1);
@@ -5111,6 +5213,7 @@ var id = window.DiarioPerfil.idade(); if (id != null && id < 18) return false; /
     bk: '<path d="M12 4v11m-4.500-4.300L12 15.200l4.500-4.500M4.500 16.500v2.200c0 .9.600 1.500 1.500 1.500h12c.9 0 1.500-.6 1.500-1.500v-2.200"/>',
     go: '<path d="M9 5l7 7-7 7"/>',
     fita: '<path d="M3 9h18v7H3zM7 9v3M11 9v4M15 9v3M19 9v4"/>',
+    pil: '<rect x="2.500" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M9.200 9.200l5.600 5.600"/>',
     sacola: '<path d="M5 8h14l-1 12.500H6zM9 8V7a3 3 0 0 1 6 0v1M12 11.500v4M12 18v.1"/>',
     rep: '<path d="M4 11a8 8 0 0 1 13.500-4.500L20 9M20 4v5h-5M20 13a8 8 0 0 1-13.500 4.500L4 15M4 20v-5h5"/>', sino: '<path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4S6 15 6 10z"/><path d="M10 19.800a2.200 2.200 0 0 0 4 0"/>'
   };
@@ -5157,14 +5260,14 @@ var id = window.DiarioPerfil.idade(); if (id != null && id < 18) return false; /
   }
 
   /* ---------- formulários em folha ---------- */
-  var FOLHAS = ["peso", "ag", "rec"], app = document.querySelector(".wrap"), nav = $("nav"), volta = null, sujo = false;
+  var FOLHAS = ["peso", "ag", "rec", "rem", "tom"], app = document.querySelector(".wrap"), nav = $("nav"), volta = null, sujo = false;
   function abrir(k) { fecharMenu(); if (k === "med") return window.DiarioMedidas.novo(); var b = $("ab-" + k); if (b.getAttribute("aria-expanded") !== "true") b.click(); }
   function fechar(k) { var b = $("ab-" + k); if (b.getAttribute("aria-expanded") === "true") b.click(); }
   function sincFolha() {
     var a = FOLHAS.filter(function (k) { return !$("aw-" + k).hidden; })[0], bg = $("sheet-bg");
     if (a && bg.hidden) {
       volta = document.activeElement; sujo = false; bg.hidden = false; app.inert = true; nav.inert = true; document.body.classList.add("lock");
-      var m = $({ peso: "pmsg", ag: "ag-msg", rec: "msg" }[a]); if (m) m.textContent = "";
+      var m = $({ peso: "pmsg", ag: "ag-msg", rec: "msg", rem: "rem-msg", tom: "tom-msg" }[a]); if (m) m.textContent = "";
       $("aw-" + a).scrollTop = 0; $("aw-" + a).focus({ preventScroll: true });
     } else if (!a && !bg.hidden) {
       bg.hidden = true; app.inert = false; nav.inert = false; document.body.classList.remove("lock");
@@ -5255,7 +5358,7 @@ var id = window.DiarioPerfil.idade(); if (id != null && id < 18) return false; /
   }
   function arruma() { /* estilo Calma: uma página só; nos outros, uma tela por vez com as listas já abertas */
     VS.forEach(function (k) { $("v-" + k).hidden = !rola && k !== atual; }); marca(atual);
-    if (!rola) ["aglist", "list", "plist"].forEach(function (id) { var b = document.querySelector('.foldbtn[aria-controls="' + id + '"]'); if (b.getAttribute("aria-expanded") !== "true") b.dispatchEvent(new MouseEvent("click", { bubbles: false })); });  /* sem propagar: senão fecha a engrenagem */
+    if (!rola) ["list", "plist", "mlist"].forEach(function (id) { var b = document.querySelector('.foldbtn[aria-controls="' + id + '"]'); if (b.getAttribute("aria-expanded") !== "true") b.dispatchEvent(new MouseEvent("click", { bubbles: false })); });  /* sem propagar: senão fecha a engrenagem */
   }
   arruma();
 
@@ -5291,6 +5394,7 @@ var id = window.DiarioPerfil.idade(); if (id != null && id < 18) return false; /
     var b = h("div", "nxs");
     if (o.prox) b.appendChild(linha("cal", textoAg(o.prox), cap(rel(o.prox.data)) + ", " + SEM[dt(o.prox.data).getDay()] + (o.prox.hora ? " às " + o.prox.hora : ""), function () { ir("agenda", rola ? "card-comp" : null); }));
     else b.appendChild(linha("cal", "Nenhum compromisso marcado", "Toque para agendar", function () { abrir("ag"); }));
+    var rm = window.DiarioRemedios && window.DiarioRemedios.prox(); if (rm) b.appendChild(linha("pil", rm.t, rm.s, function () { if (window.DiarioCompromissos) window.DiarioCompromissos(true); ir("agenda", "card-rem"); }));
     if (o.apl) b.appendChild(linha("rec", "Última aplicação: " + o.apl.med, cap(rel(o.apl.data)) + (o.apl.dose ? ", " + o.apl.dose : "") + (o.apl.local ? ", " + o.apl.local.toLowerCase() : ""), function () { ir("registros"); }));
     return b;
   }
@@ -5590,6 +5694,7 @@ var id = window.DiarioPerfil.idade(); if (id != null && id < 18) return false; /
   }
   function pintar() { clearTimeout(tm); tm = setTimeout(function () { botaoFalta(); topo(); var box = $("hero"); box.textContent = ""; ({ A: heroA, B: heroB, C: heroC, D: heroD, E: heroE, F: heroF })[T](resumo(), box); }, 20); }
   window.LocalDB.ready.then(function () {
+    window.DiarioPinta = function () { pintar(); };
     [["pesos", "pes"], ["injecoes", "rec"], ["agenda", "ag"]].forEach(function (c) { window.LocalDB.collection(c[0]).onSnapshot(function (s) { P[c[1]] = s.docs.map(function (x) { return x.data(); }); pintar(); }); });
   });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) pintar(); });
@@ -6753,7 +6858,7 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
   }
 
   /* ---------- quando o período termina: bloqueia novos registros ---------- */
-  var FORMS = ["form", "pform", "mform", "agform", "medform", "serform", "aguform", "pedform", "mdform"];
+  var FORMS = ["form", "pform", "mform", "agform", "remform", "medform", "serform", "aguform", "pedform", "mdform"];
   document.addEventListener("submit", function (e) { if ((estado.vencido || !estado.liberado) && FORMS.indexOf(e.target.id) >= 0) { e.preventDefault(); e.stopImmediatePropagation(); if (estado.liberado) motiva(); } }, true);
   document.addEventListener("click", function (e) {
     if (!estado.liberado || !estado.vencido) return; var b = e.target.closest && e.target.closest(".addbtn, #med-novo, #f-rep");
@@ -7264,6 +7369,7 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
     /* um botão para quem tem código (aceita o de ativação, o QR e o do próprio save) e outro para quem precisa pedir */
     function bts2(p) { bt("Tenho um código de ativação", function () { window.DiarioConsultorio ? window.DiarioConsultorio.ativar() : telaLib(); }); if (p && window.DiarioConsultorio && !window.DC_LIVRE) bt(p, function () { window.DiarioConsultorio.pedir(); }, livre > Date.now() || ped.length || st ? "" : "primary"); }
     c.classList.toggle("ds-on", !!st);
+    $("ds-sub").textContent = !st ? "Guarde seus dados com um código" : falha === "bloq" ? "Suspensa: toque para ver" : st.so ? "Desligada: registros só neste aparelho" : falha === "fim" || (st.ate && st.ate < Date.now()) ? "Período encerrado: toque para ver" : falha === "vaga" ? "Falta a liberação do consultório" : falha === "rede" ? "Sem internet agora" : falha ? "Tentando salvar de novo" : st.ok ? "Tudo salvo" : "Preparando a primeira cópia";
     if (!st) {
       s.textContent = "Guarde uma cópia automática e protegida por um código só seu. Se trocar ou perder o aparelho, é só digitar o seu código em “Tenho um código de ativação” e tudo volta.";
       if (livre > Date.now() || ped.length) bt("Criar meu código", function () { convite(null); }, "primary");
@@ -7281,8 +7387,11 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
   }
   function quando(ms) { var d = new Date(ms); return (d.toDateString() === new Date().toDateString() ? "hoje" : dt(ms)) + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); }
   function card() {
-    var c = el("section", "card ds-card"); c.id = "ds-card"; c.setAttribute("aria-labelledby", "ds-h"); var h = el("h2", "", "Cópia no servidor"); h.id = "ds-h"; c.appendChild(h);
-    var s = el("p", "ds-st"); s.id = "ds-st"; s.setAttribute("role", "status"); c.appendChild(s); var b = el("div", "ds-bts"); b.id = "ds-bts"; c.appendChild(b);
+    var c = el("section", "card ds-card"); c.id = "ds-card"; c.setAttribute("aria-labelledby", "ds-h"); 
+    /* v87: fechado por padrão; o subtítulo resume a situação */
+    var k = el("button", "bkhead"), tt = el("span", "bktt"), h = el("span", "bkttl", "Cópia no servidor"), sb = el("span", "bksub"), q = el("div"); k.id = "ds-toggle"; h.id = "ds-h"; sb.id = "ds-sub"; q.id = "ds-corpo"; q.hidden = true; q.style.marginTop = "10px";
+    tt.appendChild(h); tt.appendChild(sb); k.appendChild(tt); var sv = el("span", "bkchev", "▾"); sv.setAttribute("aria-hidden", "true"); k.appendChild(sv); k.setAttribute("aria-expanded", "false"); k.setAttribute("aria-controls", "ds-corpo"); k.addEventListener("click", function () { q.hidden = !q.hidden; k.setAttribute("aria-expanded", String(!q.hidden)); }); c.appendChild(k); c.appendChild(q);
+    var s = el("p", "ds-st"); s.id = "ds-st"; s.setAttribute("role", "status"); q.appendChild(s); var b = el("div", "ds-bts"); b.id = "ds-bts"; q.appendChild(b);
     var bk = $("backup-card"); if (bk) bk.parentNode.insertBefore(c, bk); else document.body.appendChild(c);
     var css = el("style"); css.textContent = ".ds-card h2{margin:0 0 6px}.ds-st{margin:0 0 12px;line-height:1.5}.ds-ate{display:block;margin-top:4px;font-size:.92em;opacity:.8}.ds-bts{display:flex;flex-wrap:wrap;gap:10px}.ds-bts button{flex:1 1 150px;min-height:46px}" +
       ".ds-bg{position:fixed;inset:0;z-index:2147483000;background:rgba(5,25,30,.6);display:flex;align-items:center;justify-content:center;padding:16px}.ds-box{background:var(--surface,var(--card,#fff));color:var(--fg,var(--ink,#14303a));border-radius:20px;width:min(100%,460px);max-height:92vh;max-height:92dvh;overflow:auto;padding:22px 20px 18px;box-shadow:0 18px 60px rgba(0,0,0,.4)}.ds-box h2{margin:0 0 12px;font-size:1.3rem;line-height:1.25}.ds-box p{margin:0 0 12px;line-height:1.5}.ds-box .ds-bts{margin-top:16px;flex-direction:column}.ds-box .ds-bts button{flex:none;width:100%}" +
@@ -7326,5 +7435,379 @@ html.dc-vencido .dc-card{border:2px solid #e0a39d}
 <style>/* v74 */.mfoto img[hidden]{display:none!important}</style>
 <style>/* v75 */#mc-op h4{margin:16px 0 0;font-size:15px;font-weight:800}#mc-op h4:first-of-type{margin-top:0}#mc-op .volta{width:100%;margin-top:8px;background:var(--rps);min-height:44px}</style>
 <style>/* v76 */.balao{cursor:pointer;pointer-events:auto}:has(>.arvores>.balao)>.txt{pointer-events:none}.balao.um{transform:translate(0,-100%);border-radius:18px 18px 18px 4px}</style>
+<script>/* v88: Compromissos */
+(function () { var b = document.getElementById("comp-toggle"), c = document.getElementById("comp-body"), K = "diario-comp"; window.DiarioCompromissos = function (ab) { c.hidden = !ab; b.setAttribute("aria-expanded", String(ab)); try { localStorage.setItem(K, ab ? "1" : "0"); } catch (e) {} };
+  try { if (localStorage.getItem(K) === "0") { c.hidden = true; b.setAttribute("aria-expanded", "false"); } } catch (e) {} b.addEventListener("click", function () { window.DiarioCompromissos(c.hidden); });
+  document.getElementById("ab-apl").addEventListener("click", function () { var a = document.getElementById("ab-ag"); if (a.getAttribute("aria-expanded") !== "true") a.click(); var r = document.getElementById("ag-t-a"); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }); })();</script>
+<script>/* v87/v88: medicamentos com horário (comprimido, cápsula ou outro).
+   Ficam na coleção "perfil" de propósito: versões antigas guardam e devolvem esses registros sem apagar.
+   perfil/rem-<id>  = { tipo, nome, forma, formaTxt, qtd, dose, horas[], freq, dias[], cada, ini, fim, pausado, est{q,em}, desde }
+   perfil/tom-<dia> = { d: { "<id>|HH:MM": ["t" | "p", quando tomou, qtd, nome, forma] } }
+   dose avulsa: a chave termina em "|x" e o id é o do medicamento ou "av<...>" */
+(function () {
+  "use strict";
+  var DB = window.LocalDB, $ = function (i) { return document.getElementById(i); }, REM = [], LOG = {}, dia = null, edit = null, diasSel = [], pronto = false;
+  var SEM = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"], SEML = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"], BY = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"], AVISA = 7, nativo = false;
+  function h(t, c) { var e = document.createElement(t); if (c) e.className = c; if (t === "button") e.type = "button"; for (var i = 2; i < arguments.length; i++) { var x = arguments[i]; if (x != null && x !== "") e.appendChild(typeof x === "object" ? x : document.createTextNode(x)); } return e; }
+  function p2(n) { return (n < 10 ? "0" : "") + n; }
+  function iso(d) { return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); }
+  function dt(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2], 12); }
+  function soma(s, n) { var d = dt(s); d.setDate(d.getDate() + n); return iso(d); }
+  function entre(a, b) { return Math.round((dt(b) - dt(a)) / 864e5); }
+  function br(s) { var p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  function hoje() { return iso(new Date()); }
+  function agoraH() { var d = new Date(); return p2(d.getHours()) + ":" + p2(d.getMinutes()); }
+  function quandoEm(d, hr) { var a = d.split("-"), b = hr.split(":"); return new Date(+a[0], +a[1] - 1, +a[2], +b[0], +b[1]); }
+  function toast(t, e) { if (window.DiarioToast) window.DiarioToast(t, e); }
+  function num(t) { t = String(t || "").trim().replace(/½/g, " 1/2").trim(); var m = t.match(/^(?:(\d+)\s+)?(\d+)\/(\d+)$/); if (m) return +m[3] ? (+m[1] || 0) + m[2] / m[3] : NaN; return /^\d+([.,]\d+)?$/.test(t) ? parseFloat(t.replace(",", ".")) : NaN; }
+  function nq(n) { var i = Math.floor(n); return n - i === .5 ? (i || "") + "½" : (Math.round(n * 100) / 100).toLocaleString("pt-BR"); }
+  function un(r, q) { return r.forma === "outro" ? r.formaTxt || "dose" : (r.forma === "capsula" ? "cápsula" : "comprimido") + (q >= 2 ? "s" : ""); }
+  function qt(r, q) { q = q == null ? r.qtd : q; return nq(q) + " " + un(r, q); }
+
+  /* ---------- quando cada dose acontece ---------- */
+  function ocorre(r, d) {
+    if (r.pausado || (r.ini && d < r.ini) || (r.fim && d > r.fim)) return false;
+    if (r.freq === "semana") return (r.dias || []).indexOf(dt(d).getDay()) >= 0;
+    if (r.freq === "cada") { var n = entre(r.ini || d, d); return n % (r.cada || 1) === 0; }
+    return true;
+  }
+  function doses(d) {
+    var o = []; REM.forEach(function (r) { if (ocorre(r, d)) (r.horas || []).forEach(function (x) { o.push({ r: r, h: x, d: d, k: r.id + "|" + x, m: marca(d, r.id + "|" + x) }); }); });
+    return o.sort(function (a, b) { return a.h < b.h ? -1 : a.h > b.h ? 1 : a.r.nome.localeCompare(b.r.nome); });
+  }
+  /* o que foi registrado no dia e não está nos horários: avulsos, doses extras, horários que mudaram ou medicamentos excluídos */
+  function extras(d) { var v = {}; doses(d).forEach(function (a) { v[a.k] = 1; }); return Object.keys(LOG[d] || {}).filter(function (k) { return !v[k]; }).map(function (k) { return deLog(d, k); }).sort(function (a, b) { return a.m[1] - b.m[1]; }); }
+  function acha(id) { return REM.filter(function (r) { return r.id === id; })[0]; }
+  function deLog(d, k) { var x = LOG[d][k], p = k.split("|"), r = acha(p[0]), fo = x[4] || (r ? r.forma === "outro" ? r.formaTxt : r.forma : ""); return { d: d, h: p[1], k: k, m: x, avulso: p[2] === "x", r: { id: p[0], nome: r && x[3] === r.nome ? rot(r) : x[3] || "Medicamento", dose: "", forma: fo === "comprimido" || fo === "capsula" ? fo : "outro", formaTxt: fo || "dose", qtd: x[2] } }; }
+  function rot(r) { return r.nome + (r.dose ? " " + r.dose : ""); }
+  function marca(d, k) { return LOG[d] && LOG[d][k] || null; }
+  function freqTxt(r) { return r.freq === "semana" ? (r.dias || []).map(function (i) { return SEML[i]; }).join(", ") : r.freq === "cada" ? "a cada " + r.cada + " dias" : "todos os dias"; }
+  function porDia(r) { return r.qtd * (r.horas || []).length * (r.freq === "semana" ? (r.dias || []).length / 7 : r.freq === "cada" ? 1 / r.cada : 1); }
+  function resta(r) {
+    if (!r.est || r.est.q == null) return null; var q = r.est.q;
+    Object.keys(LOG).forEach(function (d) { Object.keys(LOG[d]).forEach(function (k) { var x = LOG[d][k]; if (x[0] === "t" && x[1] >= r.est.em - r.est.em % 6e4 && k.split("|")[0] === r.id) q -= x[2]; }); });
+    q = Math.max(0, Math.round(q * 100) / 100); return { q: q, dias: porDia(r) ? Math.floor(q / porDia(r) + 1e-9) : null };
+  }
+
+  /* ---------- gravar ---------- */
+  var fila = Promise.resolve();
+  function poe(lista, s) { /* marca (t, p) ou desmarca (null) várias doses do mesmo dia */
+    if (!lista.length) return Promise.resolve(); var d = lista[0].d;
+    return fila = fila.then(function () { return DB.doc("perfil/tom-" + d).get(); }).then(function (x) {
+      var o = x && x.exists ? x.data() : {}, m = Object.assign({}, o.d || {}); lista.forEach(function (a) { if (s) m[a.k] = [s, a.em || Date.now(), a.q || a.r.qtd, rot(a.r), a.r.forma === "outro" ? a.r.formaTxt : a.r.forma]; else delete m[a.k]; });
+      return Object.keys(m).length ? DB.doc("perfil/tom-" + d).set({ tipo: "tomadas", d: m }) : DB.doc("perfil/tom-" + d).delete();
+    }).catch(function () { toast("Não foi possível salvar. Tente de novo.", true); });
+  }
+  function limpaDoc(r) { var o = Object.assign({}, r); delete o.id; return o; }
+  function salva(r) { return DB.doc("perfil/rem-" + r.id).set(limpaDoc(r)); }
+
+  /* ---------- cartão ---------- */
+  function bot(t, c, f, rot) { var b = h("button", c, t); if (rot) b.setAttribute("aria-label", rot); b.addEventListener("click", f); return b; }
+  function pinta() {
+    var cx = $("rem-dia"); if (!cx) return; if (!dia) dia = hoje(); var H = hoje(), ds = doses(dia).concat(extras(dia)), n = entre(H, dia); ds.sort(function (a, b) { return a.h < b.h ? -1 : a.h > b.h ? 1 : 0; });
+    $("rem-tit").textContent = (n === 0 ? "Hoje" : n === -1 ? "Ontem" : n === 1 ? "Amanhã" : SEM[dt(dia).getDay()]) + ", " + br(dia).slice(0, 5); $("rem-hoje").hidden = !n;
+    cx.textContent = ""; $("rem-nav").hidden = $("rem-pdf").hidden = !REM.length && !Object.keys(LOG).length;
+    if (!REM.length && !ds.length) cx.appendChild(h("p", "note", "Cadastre os medicamentos que você toma com frequência. O Diário mostra os horários do dia e você marca o que tomou."));
+    else if (!ds.length) cx.appendChild(h("p", "note", "Nenhum medicamento neste dia."));
+    ds.forEach(function (a) {
+      var l = h("div", "rem-l" + (a.m ? " " + a.m[0] : "")), atraso = !a.m && (dia < H || (dia === H && a.h < agoraH())), ac = h("div", "rem-ac"), rt = a.r.nome + ", " + a.h;
+      l.appendChild(h("b", "rem-h", a.h)); l.appendChild(h("div", "rem-n", h("b", "", a.r.nome + (a.r.dose ? " " + a.r.dose : "")), h("small", atraso ? "at" : "", qt(a.r) + (a.avulso ? ", fora do horário" : "") + (a.m ? a.m[0] === "t" ? ", " + tomadoTxt(a) : ", pulado" : atraso ? ", ainda não marcado" : ""))));
+      if (a.m) { if (a.m[0] === "t") ac.appendChild(bot("Alterar", "small", function () { tela(a); }, "Alterar: " + rt)); ac.appendChild(bot(a.avulso ? "Apagar" : "Desfazer", "small", function () { poe([a], null); }, (a.avulso ? "Apagar: " : "Desfazer: ") + rt)); }
+      else if (dia <= H) { ac.appendChild(bot("Tomei", "small primary", function () { tela(a); }, "Tomei: " + rt)); ac.appendChild(bot("Pulei", "small", function () { poe([a], "p"); }, "Pulei: " + rt)); }
+      l.appendChild(ac); cx.appendChild(l);
+    });
+    var L = $("rem-lista"); L.textContent = ""; $("rem-meus").hidden = !REM.length; $("cnt-rem").textContent = "(" + REM.length + ")";
+    REM.slice().sort(function (a, b) { return !!a.pausado - !!b.pausado || a.nome.localeCompare(b.nome); }).forEach(function (r) {
+      var e = resta(r), fim = r.fim && r.fim < H, i = h("div", "rem-i"), ac = h("div", "agact");
+      i.appendChild(h("b", "", r.nome + (r.dose ? " " + r.dose : ""))); i.appendChild(h("small", "", qt(r) + " às " + r.horas.join(", ") + ", " + freqTxt(r) + (r.fim ? ", até " + br(r.fim) : "")));
+      if (r.pausado || fim) i.appendChild(h("small", "at", r.pausado ? "Pausado: não aparece na lista nem avisa." : "Tratamento terminado."));
+      if (e) i.appendChild(h("small", !r.pausado && !fim && e.dias != null && e.dias <= AVISA ? "rem-ac0" : "", (!r.pausado && !fim && e.dias != null && e.dias <= AVISA ? "Está acabando. " : "") + "Restam " + qt(r, e.q) + (e.dias != null ? e.dias === 1 ? ": dá para 1 dia." : ": dá para " + e.dias + " dias." : ".")));
+      ac.appendChild(bot("Editar", "small", function () { abre(r); }, "Editar " + r.nome)); ac.appendChild(bot(r.pausado ? "Retomar" : "Pausar", "small", function () { salva(Object.assign({}, r, { pausado: !r.pausado, desde: H })).then(function () { toast(r.pausado ? "Medicamento retomado." : "Medicamento pausado."); calAviso(r); }); }, (r.pausado ? "Retomar " : "Pausar ") + r.nome));
+      if (!nativo && !r.pausado && !fim) { ac.appendChild(bot("Calendário do iPhone", "small", function () { cal(r, true); }, "Pôr " + r.nome + " no calendário do iPhone")); ac.appendChild(bot("Google Agenda", "small", function () { cal(r, false); }, "Pôr " + r.nome + " no Google Agenda")); }
+      i.appendChild(ac); L.appendChild(i);
+    });
+    $("rem-como").textContent = nativo ? "O aplicativo avisa sozinho, mesmo fechado e sem internet. Ajuste em Cadastros › Lembretes." : "Aqui no navegador, o Diário não avisa sozinho. Para receber o lembrete, abra “Meus medicamentos” e toque em “Calendário do iPhone” ou “Google Agenda” em cada um. No Android, o aplicativo do Diário avisa sozinho. O passo a passo está em Cadastros › Ajuda.";
+    pintaReg(); if (window.DiarioPinta) window.DiarioPinta(); if (window.DiarioCal) window.DiarioCal();
+  }
+  function hm(t) { var d = new Date(t); return p2(d.getHours()) + ":" + p2(d.getMinutes()); }
+  function tomadoTxt(a) { var q = iso(new Date(a.m[1])); return "tomado" + (q === a.d ? "" : " em " + br(q).slice(0, 5)) + " às " + hm(a.m[1]); }
+
+  /* ---------- "Tomei": a pessoa confirma ou muda a data e a hora ---------- */
+  var tm = null; /* { a: dose } ou { novo: true } */
+  function tmsg(t, e) { $("tom-msg").textContent = t || ""; $("tom-msg").className = "msg" + (e ? " err" : ""); }
+  function folhaT(ab) { $("aw-tom").hidden = !ab; $("ab-tom").setAttribute("aria-expanded", String(ab)); }
+  function quando(d, x) { poeData("tom-data", d); $("tom-hora").value = x; }
+  function tela(a) {
+    tm = { a: a }; tmsg(""); $("h-tom").textContent = a.m ? "Alterar o que foi tomado" : "Tomei"; $("tom-novo").hidden = $("tom-dose-w").hidden = true; $("tom-quem").hidden = false; $("tom-quem").textContent = "";
+    $("tom-quem").appendChild(h("b", "", rot(a.r))); $("tom-quem").appendChild(h("span", "", a.avulso ? "Registrado fora do horário." : "Marcado para " + (a.d === hoje() ? "hoje" : br(a.d)) + " às " + a.h + "."));
+    $("tom-dica").textContent = a.m ? "Mude o que precisar e salve." : "Foi nesse horário? É só confirmar. Se foi em outro, mude abaixo.";
+    if (a.m) { var q = new Date(a.m[1]); quando(iso(q), hm(a.m[1])); } else quando(a.d, a.h);
+    $("tom-agora").hidden = !!a.m; $("tom-qtd").value = nq(a.m ? a.m[2] : a.r.qtd); unid(); $("tom-save").textContent = a.m ? "Salvar alterações" : "Confirmar"; folhaT(true);
+  }
+  function nova() {
+    tm = { novo: true }; tmsg(""); $("h-tom").textContent = "Registrar medicamento"; $("tom-novo").hidden = false; $("tom-quem").hidden = true; $("tom-dica").textContent = "Quando você tomou?"; $("tom-agora").hidden = false; $("tom-save").textContent = "Registrar";
+    var s = $("tom-med"); s.textContent = ""; REM.slice().sort(function (a, b) { return a.nome.localeCompare(b.nome); }).forEach(function (r) { var o = h("option", "", rot(r)); o.value = r.id; s.appendChild(o); }); var o = h("option", "", "Outro, que não está na lista"); o.value = ""; s.appendChild(o);
+    $("tom-nome").value = $("tom-outro").value = ""; $("tom-f-comprimido").checked = true; quando(hoje(), agoraH()); escolheMed(); folhaT(true);
+  }
+  function formaT() { var x = document.querySelector("input[name=tomforma]:checked"); return x ? x.value : "comprimido"; }
+  function escolheMed() { var r = acha($("tom-med").value); $("tom-av").hidden = !!r; $("tom-qtd").value = nq(r ? r.qtd : 1); abertas(); unid(); }
+  /* doses marcadas naquele dia que ainda não foram registradas: a mais próxima do horário informado vem escolhida */
+  function abertas() {
+    if (!tm || !tm.novo) return; var r = acha($("tom-med").value), d = $("tom-data").value, x = $("tom-hora").value, l = r && d ? doses(d).filter(function (a) { return a.r.id === r.id && !a.m; }) : [], s = $("tom-dose"), min = function (t) { var p = (t || "0:0").split(":"); return +p[0] * 60 + +p[1]; };
+    $("tom-dose-w").hidden = !l.length; s.textContent = ""; if (!l.length) return; l.sort(function (a, b) { return Math.abs(min(a.h) - min(x)) - Math.abs(min(b.h) - min(x)); });
+    l.forEach(function (a) { var o = h("option", "", "A dose das " + a.h); o.value = a.h; s.appendChild(o); }); var o = h("option", "", "Uma dose extra, fora do horário"); o.value = ""; s.appendChild(o);
+  }
+  function unid() { var r = tm && tm.a ? tm.a.r : acha($("tom-med").value) || { forma: formaT(), formaTxt: $("tom-outro").value.trim() || "dose" }; $("tom-outro-w").hidden = formaT() !== "outro"; $("tom-un").textContent = un(r, num($("tom-qtd").value) || 1); }
+  function enviaT(ev) {
+    ev.preventDefault(); var d = $("tom-data").value, x = $("tom-hora").value, q = num($("tom-qtd").value); if (!d) return tmsg("Informe a data.", true); if (!x) return tmsg("Informe a hora.", true); if (!(q > 0)) return tmsg("Confira a quantidade. Ex.: 1, 2 ou ½.", true);
+    var em = +quandoEm(d, x), a, hj = d === hoje(); if (em > Date.now() + 6e4 && !(tm.a && !tm.a.m && d === tm.a.d && x === tm.a.h && hj)) return tmsg("Essa data e hora ainda não chegaram.", true);
+    if (tm.a) a = Object.assign({}, tm.a, { em: em, q: q });
+    else {
+      var r = acha($("tom-med").value), k = $("tom-dose-w").hidden ? "" : $("tom-dose").value;
+      if (!r) { var n = $("tom-nome").value.trim(), f = formaT(), o = $("tom-outro").value.trim(); if (!n) return tmsg("Digite o nome do medicamento.", true); if (f === "outro" && !o) return tmsg("Digite qual é a forma. Ex.: gotas, xarope, sachê.", true); r = { id: "av" + Math.random().toString(36).slice(2, 8), nome: n, dose: "", forma: f, formaTxt: f === "outro" ? o : "", qtd: q }; }
+      a = { r: r, d: d, h: k || x, k: r.id + "|" + (k || x) + (k ? "" : "|x"), em: em, q: q }; if (!k && marca(d, a.k)) return tmsg("Você já registrou esse medicamento nesse horário.", true);
+    }
+    var velho = tm.a && tm.a.m, r2 = acha(a.r.id), antes = r2 && resta(r2); $("tom-save").disabled = true;
+    poe([a], "t").then(function () { folhaT(false); var e = r2 && resta(r2); toast(velho ? "Alterações salvas." : e && e.dias != null && e.dias <= AVISA && antes && antes.q > 0 ? "Registrado. " + r2.nome + " está acabando: restam " + qt(r2, e.q) + "." : "Medicamento registrado."); }).then(function () { $("tom-save").disabled = false; }, function () { $("tom-save").disabled = false; });
+  }
+
+  /* ---------- Registros › Registro de medicamentos ---------- */
+  var mostra = 40;
+  function pintaReg() {
+    var cx = $("mlist"); if (!cx) return; var l = [], ult = ""; Object.keys(LOG).forEach(function (d) { Object.keys(LOG[d]).forEach(function (k) { l.push(deLog(d, k)); }); }); $("cnt-med").textContent = "(" + l.length + ")"; cx.textContent = "";
+    if (!l.length) { cx.appendChild(h("div", "empty", "Nenhum medicamento registrado.")); return; }
+    function em(a) { return a.m[0] === "t" ? a.m[1] : +quandoEm(a.d, a.h); } l.sort(function (a, b) { return em(b) - em(a); });
+    l.slice(0, mostra).forEach(function (a) {
+      var dd = iso(new Date(em(a))), t = a.m[0] === "t"; if (dd !== ult) { cx.appendChild(h("div", "sub aggh", (dd === hoje() ? "Hoje, " : dd === soma(hoje(), -1) ? "Ontem, " : SEML[dt(dd).getDay()].replace(/^./, function (c) { return c.toUpperCase(); }) + ", ") + br(dd))); ult = dd; }
+      var li = h("div", "rem-l " + a.m[0]), ac = h("div", "rem-ac"), rt = a.r.nome + ", " + br(a.d) + " " + a.h; li.appendChild(h("b", "rem-h", hm(em(a)))); li.appendChild(h("div", "rem-n", h("b", "", a.r.nome), h("small", "", (t ? qt(a.r) : "Pulado") + (a.avulso ? ", fora do horário" : t && a.d === dd && a.h === hm(em(a)) ? ", no horário" : ", marcado para " + (a.d === dd ? "" : br(a.d).slice(0, 5) + " às ") + a.h))));
+      if (t) ac.appendChild(bot("Alterar", "small", function () { tela(a); }, "Alterar: " + rt)); ac.appendChild(bot("Apagar", "small", function () { var c = ac.querySelector(".cf"); if (c) return poe([a], null); this.textContent = "Apagar mesmo?"; this.classList.add("cf", "danger"); }, null)); li.appendChild(ac); cx.appendChild(li);
+    });
+    if (l.length > mostra) cx.appendChild(bot("Mostrar mais " + Math.min(40, l.length - mostra), "", function () { mostra += 40; pintaReg(); }));
+  }
+
+  /* ---------- formulário ---------- */
+  function msg(t, e) { $("rem-msg").textContent = t || ""; $("rem-msg").className = "msg" + (e ? " err" : ""); }
+  function folha(ab) { $("aw-rem").hidden = !ab; $("ab-rem").setAttribute("aria-expanded", String(ab)); }
+  function formaSel() { var x = document.querySelector("input[name=remforma]:checked"); return x ? x.value : "comprimido"; }
+  function sinc() {
+    var f = formaSel(), q = $("rem-freq").value; $("rem-outro-w").hidden = f !== "outro"; $("rem-sem-w").hidden = q !== "semana"; $("rem-cada-w").hidden = q !== "cada"; $("rem-fim-w").hidden = $("rem-cont").checked;
+    Array.prototype.forEach.call($("rem-sem").children, function (b, i) { b.setAttribute("aria-pressed", String(diasSel.indexOf(i) >= 0)); });
+  }
+  function linhaHora(v) {
+    var l = h("div", "rem-hl"), i = h("input"); i.type = "time"; i.value = v || ""; i.required = true; i.setAttribute("aria-label", "Horário"); l.appendChild(i);
+    l.appendChild(bot("Tirar", "small", function () { if ($("rem-horas").children.length > 1) l.remove(); else i.value = ""; }, "Tirar este horário")); $("rem-horas").appendChild(l); return i;
+  }
+  function poeData(id, v) { var e = $(id); e.value = v; e.dispatchEvent(new Event("change", { bubbles: true })); }
+  function abre(r) {
+    edit = r || null; msg(""); $("h-rem").textContent = r ? "Editar medicamento" : "Novo medicamento"; r = r || { forma: "comprimido", qtd: 1, horas: ["08:00"], freq: "todos", ini: hoje() };
+    $("rem-nome").value = r.nome || ""; $("rem-dose").value = r.dose || ""; $("rem-qtd").value = nq(r.qtd); $("rem-f-" + r.forma).checked = true; $("rem-outro").value = r.formaTxt || "";
+    $("rem-horas").textContent = ""; r.horas.forEach(linhaHora); $("rem-freq").value = r.freq; diasSel = (r.dias || []).slice(); $("rem-cada").value = r.cada || ""; poeData("rem-ini", r.ini || hoje()); $("rem-cont").checked = !r.fim; poeData("rem-fim", r.fim || "");
+    var e = edit && resta(edit); $("rem-est").value = e ? nq(e.q) : ""; $("rem-del").hidden = !edit; $("rem-conf").hidden = true; $("rem-save").textContent = edit ? "Salvar alterações" : "Salvar medicamento"; sinc(); folha(true);
+  }
+  function envia(ev) {
+    ev.preventDefault(); var H = hoje(), f = formaSel(), q = num($("rem-qtd").value), hs = [], est = $("rem-est").value.trim(), r = Object.assign({}, edit || { id: Math.random().toString(36).slice(2, 10), criado: H });
+    Array.prototype.forEach.call($("rem-horas").querySelectorAll("input"), function (i) { if (i.value && hs.indexOf(i.value) < 0) hs.push(i.value); }); hs.sort();
+    var nome = $("rem-nome").value.trim(), txt = $("rem-outro").value.trim(), fq = $("rem-freq").value, cada = parseInt($("rem-cada").value, 10), ini = $("rem-ini").value, fim = $("rem-cont").checked ? "" : $("rem-fim").value;
+    if (!nome) return msg("Digite o nome do medicamento.", true); if (f === "outro" && !txt) return msg("Digite qual é a forma. Ex.: gotas, xarope, sachê.", true); if (!(q > 0)) return msg("Confira a quantidade por vez. Ex.: 1, 2 ou ½.", true);
+    if (!hs.length) return msg("Escolha pelo menos um horário.", true); if (fq === "semana" && !diasSel.length) return msg("Escolha pelo menos um dia da semana.", true); if (fq === "cada" && !(cada >= 2 && cada <= 365)) return msg("Digite de quantos em quantos dias (2 ou mais).", true);
+    if (!ini) return msg("Informe a data de início.", true); if (!$("rem-cont").checked && !fim) return msg("Informe a data do fim ou marque uso contínuo.", true); if (fim && fim < ini) return msg("O fim não pode ser antes do início.", true);
+    var eq = est ? num(est) : null; if (est && !(eq >= 0)) return msg("Confira quantos você tem. Ex.: 30.", true);
+    var ch = JSON.stringify([r.horas, r.freq, r.dias, r.cada, r.ini, r.fim]);
+    Object.assign(r, { tipo: "remedio", nome: nome, dose: $("rem-dose").value.trim(), forma: f, formaTxt: f === "outro" ? txt : "", qtd: q, horas: hs, freq: fq, dias: fq === "semana" ? diasSel.slice().sort() : [], cada: fq === "cada" ? cada : 0, ini: ini, fim: fim, pausado: !!r.pausado });
+    var mudou = ch !== JSON.stringify([r.horas, r.freq, r.dias, r.cada, r.ini, r.fim]); if (mudou) r.desde = H; var ant = edit && resta(edit); if (eq == null) delete r.est; else if (!ant || nq(ant.q) !== nq(eq)) r.est = { q: eq, em: Date.now() };
+    $("rem-save").disabled = true; salva(r).then(function () { var e = edit; folha(false); toast(e ? "Alterações salvas." : nativo ? "Medicamento salvo. O aplicativo vai avisar." : "Medicamento salvo."); if (e && mudou) calAviso(e); }, function () { msg("Não foi possível salvar. Tente de novo.", true); }).then(function () { $("rem-save").disabled = false; });
+  }
+  function calAviso(r) { if (r.cal) setTimeout(function () { toast("Você pôs este medicamento no calendário. Apague lá e adicione de novo, para o aviso acompanhar a mudança.", false, 9000); }, 2600); }
+  function exclui() { var r = edit; DB.doc("perfil/rem-" + r.id).delete().then(function () { folha(false); toast("Medicamento excluído. O histórico do que você tomou continua guardado."); calAviso(r); }); }
+
+  /* ---------- calendário do iPhone e Google Agenda ---------- */
+  function primeira(r, hr) { var d = r.ini && r.ini > hoje() ? r.ini : hoje(); for (var i = 0; i < 400; i++) { if (ocorre(r, d) && quandoEm(d, hr) > new Date()) return d; d = soma(d, 1); } return null; }
+  function loc(d, hr) { return d.replace(/-/g, "") + "T" + hr.replace(":", "") + "00"; }
+  function regra(r) { return (r.freq === "semana" ? "FREQ=WEEKLY;BYDAY=" + r.dias.map(function (i) { return BY[i]; }).join(",") : "FREQ=DAILY" + (r.freq === "cada" ? ";INTERVAL=" + r.cada : "")) + (r.fim ? ";UNTIL=" + loc(r.fim, "23:59") : ""); }
+  function esc(t) { return String(t).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,"); }
+  function ics(r, comNome) {
+    var st = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, ""), L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Diario de Aplicacoes//PT-BR//", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"], n = 0;
+    r.horas.forEach(function (hr) {
+      var d = primeira(r, hr); if (!d) return; n++; var f = quandoEm(d, hr); f.setMinutes(f.getMinutes() + 10); var t = titulo(r, comNome);
+      L.push("BEGIN:VEVENT", "UID:rem-" + r.id + "-" + hr.replace(":", "") + "@diario-aplicacoes", "DTSTAMP:" + st, "DTSTART:" + loc(d, hr), "DTEND:" + loc(iso(f), p2(f.getHours()) + ":" + p2(f.getMinutes())), "SUMMARY:" + esc(t), "RRULE:" + regra(r), "TRANSP:TRANSPARENT", "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:" + esc(t), "END:VALARM", "END:VEVENT");
+    });
+    L.push("END:VCALENDAR"); return n ? L.map(function (l) { var o = []; while (l.length > 60) { o.push(l.slice(0, 60)); l = " " + l.slice(60); } o.push(l); return o.join("\r\n"); }).join("\r\n") + "\r\n" : "";
+  }
+  function titulo(r, c) { return c ? "Tomar " + r.nome + (r.dose ? " " + r.dose : "") + " (" + qt(r) + ")" : "Hora do medicamento"; }
+  function gUrl(r, hr, c) { var d = primeira(r, hr), f = quandoEm(d, hr); f.setMinutes(f.getMinutes() + 10); return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(titulo(r, c)) + "&dates=" + loc(d, hr) + "/" + loc(iso(f), p2(f.getHours()) + ":" + p2(f.getMinutes())) + "&recur=" + encodeURIComponent("RRULE:" + regra(r)); }
+  function cal(r, iphone) {
+    var hs = r.horas.filter(function (x) { return primeira(r, x); }); if (!hs.length) return toast("Não há próximos horários para este medicamento.", true);
+    window.DiarioEscolha({ titulo: iphone ? "Calendário do iPhone" : "Google Agenda", texto: "O que o lembrete deve mostrar? Ele pode aparecer na tela bloqueada.", opcoes: [["Só “Hora do medicamento”", "Mais discreto"], ["O nome do medicamento", titulo(r, true)]], botao: "Continuar", cancelar: "Cancelar", feito: function (i) {
+      if (iphone) return window.LocalDownloads.save({ filename: "medicamento-" + r.id + ".ics", data: ics(r, !!i) }).then(function () { marcaCal(r); toast("Abra o arquivo e toque em “Adicionar todos”. O iPhone avisa em cada horário.", false, 9000); }, function (e) { toast(e && e.code === "demonstracao" ? "Na demonstração, nada é salvo. Na versão instalada, funciona normalmente." : "Não foi possível criar o arquivo.", true); });
+      function vai(x) { window.open(gUrl(r, x, !!i), "_blank", "noopener"); marcaCal(r); toast("No Google Agenda, toque em Salvar. Confira lá em “Notificação” se o aviso é na hora.", false, 9000); }
+      if (hs.length === 1) return vai(hs[0]); setTimeout(function () { window.DiarioEscolha({ titulo: "Google Agenda", texto: "Cada horário é adicionado separado. Qual você quer adicionar agora?", opcoes: hs.map(function (x) { return [x, titulo(r, !!i)]; }), botao: "Abrir o Google Agenda", cancelar: "Cancelar", feito: function (j) { vai(hs[j]); } }); }, 60);
+    } });
+  }
+  function marcaCal(r) { if (!r.cal) salva(Object.assign({}, r, { cal: true })); }
+
+  /* ---------- PDF para o médico ---------- */
+  function historico(n) { /* do dia mais recente para o mais antigo */
+    var H = hoje(), o = [];
+    for (var i = 0; i < n; i++) {
+      var d = soma(H, -i), v = {}, l = []; doses(d).forEach(function (a) { if (!a.m && (d < (a.r.desde || H) || (d === H && a.h >= agoraH()))) return; v[a.k] = 1; l.push([a.h, a.r.nome, a.m ? a.m[0] : "", a.m && a.m[1]]); });
+      Object.keys(LOG[d] || {}).forEach(function (k) { if (!v[k]) { var x = LOG[d][k]; l.push([k.split("|")[1], x[3] + (k.split("|")[2] ? " (fora do horário)" : ""), x[0], x[1]]); } }); l.sort(function (a, b) { return a[0] < b[0] ? -1 : 1; }); if (l.length) o.push({ d: d, l: l });
+    } return o;
+  }
+  function pdf() {
+    var J = window.jspdf && window.jspdf.jsPDF; if (!J) return toast("Não foi possível gerar o PDF neste aparelho.", true); var b = $("rem-pdf"); b.disabled = true;
+    try {
+      var doc = new J({ unit: "pt", format: "a4" }), W = doc.internal.pageSize.getWidth(), A = doc.internal.pageSize.getHeight(), M = 40, y = M + 10, ag = new Date(), hs = historico(30), t = 0, p = 0, s = 0;
+      hs.forEach(function (x) { x.l.forEach(function (l) { if (l[2] === "t") t++; else if (l[2] === "p") p++; else s++; }); });
+      var tx = function (v, tam, neg, cor, x) { doc.setFont("helvetica", neg ? "bold" : "normal"); doc.setFontSize(tam); doc.setTextColor.apply(doc, cor || [20, 48, 58]); var q = doc.splitTextToSize(String(v), W - M - (x || M)); if (y + q.length * tam * 1.25 > A - 50) { doc.addPage(); y = M + 10; doc.setFont("helvetica", neg ? "bold" : "normal"); doc.setFontSize(tam); doc.setTextColor.apply(doc, cor || [20, 48, 58]); } doc.text(q, x || M, y); y += q.length * tam * 1.25; };
+      tx("Medicamentos e histórico", 18, true, [15, 60, 66]); tx("Diário de Aplicações · gerado em " + br(iso(ag)) + " às " + p2(ag.getHours()) + ":" + p2(ag.getMinutes()), 10, false, [90, 105, 110]); y += 14;
+      tx("Medicamentos cadastrados", 13, true, [15, 124, 130]); y += 4;
+      REM.forEach(function (r) { var e = resta(r); tx(r.nome + (r.dose ? " " + r.dose : ""), 11, true); tx(qt(r) + " às " + r.horas.join(", ") + ", " + freqTxt(r) + ". Início: " + (r.ini ? br(r.ini) : "-") + (r.fim ? ". Fim: " + br(r.fim) : ". Uso contínuo") + (r.pausado ? ". Pausado" : "") + (e ? ". Restam " + qt(r, e.q) : "") + ".", 10); y += 5; });
+      y += 10; tx("Últimos 30 dias", 13, true, [15, 124, 130]); y += 2; tx("Tomados: " + t + "   ·   Pulados: " + p + "   ·   Sem marcação: " + s, 10.5, true); y += 6;
+      if (!hs.length) tx("Nenhum registro no período.", 10);
+      hs.forEach(function (x) { tx(br(x.d) + ", " + SEML[dt(x.d).getDay()], 10.5, true); x.l.forEach(function (l) { tx(l[0] + "   " + l[1] + ": " + (l[2] === "t" ? "tomado" + (iso(new Date(l[3])) === x.d ? " às " + hm(l[3]) : ", marcado em " + br(iso(new Date(l[3])))) : l[2] === "p" ? "pulado" : "sem marcação"), 10, false, l[2] === "t" ? [20, 48, 58] : [150, 60, 20], M + 12); }); y += 4; });
+      var N = doc.getNumberOfPages(); for (var i = 1; i <= N; i++) { doc.setPage(i); doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(110, 120, 125); doc.text("Informações marcadas pelo próprio paciente. Página " + i + " de " + N, M, A - 24); }
+      var buf = doc.output("arraybuffer"), nome = "medicamentos-" + hoje() + ".pdf", f = null; try { f = new File([buf], nome, { type: "application/pdf" }); } catch (e) {}
+      var toque = (navigator.maxTouchPoints || 0) > 0 && /Android|iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent), sv = function () { return window.LocalDownloads.save({ filename: nome, data: buf }).then(function () { toast("PDF salvo. Envie o arquivo ao seu médico."); }); };
+      Promise.resolve(toque && f && navigator.share && navigator.canShare && navigator.canShare({ files: [f] }) ? navigator.share({ files: [f], title: "Medicamentos e histórico" }).catch(function (e) { if (!e || e.name !== "AbortError") return sv(); }) : sv()).catch(function (e) { toast(e && e.code === "demonstracao" ? "Na demonstração o PDF não é salvo. Na versão instalada, funciona normalmente." : "Não foi possível salvar o PDF.", true); }).then(function () { b.disabled = false; });
+    } catch (e) { b.disabled = false; toast("Não foi possível gerar o PDF.", true); }
+  }
+
+  /* ---------- ligações ---------- */
+  window.DiarioRemedios = {
+    /* próxima dose de hoje (ou a atrasada mais antiga), para a tela Início */
+    prox: function () { var a = doses(hoje()).filter(function (x) { return !x.m; }); if (!a.length) return null; var x = a[0], j = a.filter(function (b) { return b.h === x.h; }); return { t: j.length > 1 ? j.length + " medicamentos às " + x.h : x.r.nome + " às " + x.h, s: x.h < agoraH() ? "Ainda não marcado" : "Hoje, " + (j.length > 1 ? j.map(function (b) { return b.r.nome; }).join(", ") : qt(x.r)) }; },
+    /* doses futuras em aberto, agrupadas por horário, para o aplicativo avisar */
+    futuras: function (n) { var o = [], H = hoje(); for (var i = 0; i < n; i++) { var d = soma(H, i), g = {}; doses(d).forEach(function (a) { if (!a.m) (g[a.h] = g[a.h] || []).push(a); }); Object.keys(g).sort().forEach(function (k) { o.push({ d: d, h: k, em: quandoEm(d, k), itens: g[k].map(function (a) { return { nome: a.r.nome, txt: qt(a.r) }; }) }); }); } return o; },
+    acabando: function () { var H = hoje(); return REM.filter(function (r) { return !r.pausado && !(r.fim && r.fim < H); }).map(function (r) { var e = resta(r); return e && e.dias != null ? { id: r.id, nome: r.nome, dias: e.dias } : null; }).filter(Boolean); },
+    doDia: function (d) { return doses(d).filter(function (a) { return a.m; }).concat(extras(d)).map(function (a) { return { nome: a.r.nome, dose: a.r.dose, txt: qt(a.r, a.m[2]), t: a.m[0] === "t", quando: a.m[0] === "t" ? tomadoTxt(a) : "pulado", h: a.h }; }); },
+    mostrar: function () { if (window.DiarioCompromissos) window.DiarioCompromissos(true); $("card-rem").scrollIntoView({ block: "start" }); },
+    marcar: function (d, hr, s) { return DB.ready.then(function () { return fila; }).then(function () { return poe(doses(d).filter(function (a) { return a.h === hr && !a.m; }), s); }); },
+    onMuda: function (f) { ouve.push(f); if (pronto) f(); }, nativo: function () { nativo = true; pinta(); }, abrir: function () { abre(null); }, historico: historico, ics: ics, google: gUrl, resta: function (id) { var r = REM.filter(function (x) { return x.id === id; })[0]; return r && resta(r); }
+  };
+  var ouve = [];
+  SEM.forEach(function (n, i) { var b = bot(n, "small", function () { var j = diasSel.indexOf(i); if (j < 0) diasSel.push(i); else diasSel.splice(j, 1); sinc(); }, SEML[i]); $("rem-sem").appendChild(b); });
+  $("ab-rem").addEventListener("click", function () { if ($("aw-rem").hidden) abre(null); else folha(false); });
+  $("ab-tom").addEventListener("click", function () { if ($("aw-tom").hidden) nova(); else folhaT(false); }); $("tomform").addEventListener("submit", enviaT); $("tom-cancel").addEventListener("click", function () { folhaT(false); });
+  $("tom-agora").addEventListener("click", function () { quando(hoje(), agoraH()); abertas(); }); $("tom-med").addEventListener("change", escolheMed); ["tom-data", "tom-hora"].forEach(function (i) { $(i).addEventListener("change", abertas); }); ["tom-qtd", "tom-outro"].forEach(function (i) { $(i).addEventListener("input", unid); }); Array.prototype.forEach.call(document.querySelectorAll("input[name=tomforma]"), function (x) { x.addEventListener("change", unid); });
+  $("remform").addEventListener("submit", envia); $("remform").addEventListener("change", sinc); $("rem-mais").addEventListener("click", function () { linhaHora("").focus(); }); $("rem-cancel").addEventListener("click", function () { folha(false); });
+  $("rem-del").addEventListener("click", function () { $("rem-conf").hidden = false; $("rem-conf").scrollIntoView({ block: "nearest" }); }); $("rem-del-nao").addEventListener("click", function () { $("rem-conf").hidden = true; }); $("rem-del-sim").addEventListener("click", exclui);
+  $("rem-ant").addEventListener("click", function () { dia = soma(dia || hoje(), -1); pinta(); }); $("rem-prox").addEventListener("click", function () { dia = soma(dia || hoje(), 1); pinta(); }); $("rem-hoje").addEventListener("click", function () { dia = hoje(); pinta(); }); $("rem-pdf").addEventListener("click", pdf);
+  $("ag-t-r").addEventListener("change", function () { if (!this.checked) return; $("ag-t-c").checked = true; $("ag-t-c").dispatchEvent(new Event("change", { bubbles: true })); var b = $("ab-ag"); if (b.getAttribute("aria-expanded") === "true") b.click(); setTimeout(function () { abre(null); }, 60); });
+  DB.collection("perfil").onSnapshot(function (s) {
+    REM = []; LOG = {}; s.docs.forEach(function (x) { var o = x.data(); if (x.id.indexOf("rem-") === 0 && o.nome && o.horas) REM.push(Object.assign({}, o, { id: x.id.slice(4) })); else if (x.id.indexOf("tom-") === 0) LOG[x.id.slice(4)] = o.d || {}; });
+    pronto = true; pinta(); ouve.forEach(function (f) { f(); });
+  });
+  var ult = hoje(); function relogio() { if (hoje() !== ult) { if (dia === ult) dia = hoje(); ult = hoje(); } if (document.visibilityState === "visible" && $("aw-rem").hidden && $("aw-tom").hidden && !(document.activeElement && ($("card-rem").contains(document.activeElement) || $("mlist").contains(document.activeElement)))) pinta(); }
+  setInterval(relogio, 6e4); document.addEventListener("visibilitychange", relogio);
+})();</script>
+<script>/* v87: Ajuda */
+(function () {
+  function $(i) { return document.getElementById(i); }
+  function liga(b, c) { b = $(b); c = $(c); b.addEventListener("click", function () { c.hidden = !c.hidden; b.setAttribute("aria-expanded", String(!c.hidden)); }); }
+  liga("aj-toggle", "aj-body"); [].forEach.call(document.querySelectorAll(".aj-c"), function (c) { liga(c.id + "-b", c.id); });
+  var R = [].slice.call(document.querySelectorAll("#aj-lem .aj-r"));
+  function mostra(k) { $("aj-esc").hidden = !!k; R.forEach(function (r) { r.hidden = r.id !== "aj-r-" + k; if (!r.hidden) r.focus({ preventScroll: true }); }); $("aj-lem-b").scrollIntoView({ block: "start" }); if (!k) $("aj-esc").querySelector("button").focus({ preventScroll: true }); }
+  [].forEach.call(document.querySelectorAll("[data-aj]"), function (b) { b.addEventListener("click", function () { mostra(b.dataset.aj); }); });
+  [].forEach.call(document.querySelectorAll(".aj-tr"), function (b) { b.addEventListener("click", function () { mostra(""); }); });
+})();
+</script>
+<script>/* v88: senha opcional de 4 números. Fica só neste aparelho (não vai para backup nem servidor). É uma tranca de tela: não embaralha os dados.
+   meta "pin" = { s: sal, h: resumo da senha, t: minutos (-1 só ao abrir), q: pergunta, r: resumo da resposta } */
+(function () {
+  "use strict";
+  var DB = window.LocalDB, R = document.documentElement, $ = function (i) { return document.getElementById(i); }, P = null, trancado = false, dig = "", modo = "", novo = "", erros = 0, ate = 0;
+  var K = "diario-pin:" + location.pathname.replace(/index\.html$/, ""), PERG = ["Qual é o nome da sua mãe?", "Em que cidade você nasceu?", "Qual foi o seu primeiro animal de estimação?", "Qual é o nome da sua primeira escola?", "Qual é a sua comida preferida?"], TEMPOS = [[0, "Sempre que eu sair e voltar"], [1, "Depois de 1 minuto fora"], [5, "Depois de 5 minutos fora"], [15, "Depois de 15 minutos fora"], [30, "Depois de 30 minutos fora"], [60, "Depois de 1 hora fora"], [-1, "Só ao abrir o Diário"]];
+  function h(t, c) { var e = document.createElement(t); if (c) e.className = c; if (t === "button") e.type = "button"; for (var i = 2; i < arguments.length; i++) { var x = arguments[i]; if (x != null) e.appendChild(typeof x === "object" ? x : document.createTextNode(x)); } return e; }
+  function ls(g, k, v) { try { var s = g ? sessionStorage : localStorage; if (v === undefined) return s.getItem(k); if (v === null) s.removeItem(k); else s.setItem(k, v); } catch (e) {} return null; }
+  function norma(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+  function sal() { var a = new Uint8Array(16); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
+  function resumo(s, t) {
+    var e = new TextEncoder(); if (!(window.crypto && crypto.subtle)) { var a = 7; (s + t).split("").forEach(function (c) { a = (a * 31 + c.charCodeAt(0)) >>> 0; }); return Promise.resolve("x" + a); }
+    return crypto.subtle.importKey("raw", e.encode(t), "PBKDF2", false, ["deriveBits"]).then(function (k) { return crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: e.encode(s), iterations: 120000 }, k, 256); }).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); });
+  }
+  function grava(o) { P = o; ls(0, K, o ? "1" : null); if (o) ls(1, K, String(Date.now())); return DB.meta.set("pin", o).then(cartao); }
+  function codigo() { var e = window.DiarioSave && window.DiarioSave.estado && window.DiarioSave.estado(); return e && e.st && e.st.cod ? String(e.st.cod).toUpperCase().replace(/[^0-9A-Z]/g, "") : ""; }
+  function toast(t) { if (window.DiarioToast) window.DiarioToast(t); }
+
+  /* ---------- janela ---------- */
+  var D = document.createElement("dialog"), cx = h("div", "pin-cx"); D.id = "pin"; D.setAttribute("aria-label", "Senha do Diário"); D.appendChild(cx); document.body.appendChild(D);
+  function abreD() { if (!D.open) try { D.showModal(); } catch (e) { D.setAttribute("open", ""); } }
+  function fechaD() { if (D.open) D.close(); }
+  D.addEventListener("cancel", function (e) { e.preventDefault(); if (!trancado) fechaD(); }); D.addEventListener("close", function () { if (trancado) setTimeout(function () { if (trancado) abreD(); }, 0); });
+  /* outra janela que abra enquanto está trancado não pode ficar por cima */
+  new MutationObserver(function (l) { if (trancado && l.some(function (m) { return m.target !== D && m.target.tagName === "DIALOG" && m.target.open; })) { if (D.open) D.close(); else abreD(); } }).observe(document.body, { attributes: true, attributeFilter: ["open"], subtree: true });
+  function tranca() { if (!P || trancado) return; trancado = true; R.classList.add("pin-lock"); telaPin("entrar"); abreD(); }
+  function destranca() { trancado = false; R.classList.remove("pin-lock"); ls(1, K, String(Date.now())); fechaD(); }
+
+  function telaPin(m, txt) {
+    modo = m; dig = ""; cx.textContent = ""; var T = { entrar: ["Digite sua senha", "O Diário está protegido."], criar: ["Crie uma senha", "Escolha 4 números. Pode ser qualquer combinação."], repetir: ["Digite de novo", "Repita os mesmos 4 números."], atual: ["Senha atual", "Digite a senha que você usa hoje."] }[m];
+    var tt = h("h2", "", T[0]), s = h("p", "pin-s", txt || T[1]), pt = h("div", "pin-pt"), av = h("p", "pin-av"), g = h("div", "pin-g"); av.id = "pin-av"; av.setAttribute("role", "alert"); pt.id = "pin-pt"; pt.setAttribute("role", "img"); for (var i = 0; i < 4; i++) pt.appendChild(h("i"));
+    var im = h("img", "pin-ic"); im.src = "icon-192.png"; im.alt = ""; im.onerror = function () { im.remove(); }; cx.appendChild(im); cx.appendChild(tt); cx.appendChild(s); cx.appendChild(pt); cx.appendChild(av);
+    ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"].forEach(function (n) { if (!n) return g.appendChild(h("span")); var b = h("button", n === "⌫" ? "pin-ap" : "", n); if (n === "⌫") b.setAttribute("aria-label", "Apagar"); b.addEventListener("click", function () { tecla(n); }); g.appendChild(b); }); cx.appendChild(g);
+    if (m === "entrar" || m === "atual") link("Esqueci a senha", telaEsqueci); if (m !== "entrar") link("Cancelar", function () { if (trancado) telaPin("entrar"); else fechaD(); }); pontos();
+    if (ate > Date.now()) espera();
+  }
+  function link(t, f) { var b = h("button", "pin-lk", t); b.addEventListener("click", f); cx.appendChild(b); return b; }
+  function pontos() { var p = $("pin-pt"); if (!p) return; Array.prototype.forEach.call(p.children, function (x, i) { x.className = i < dig.length ? "on" : ""; }); p.setAttribute("aria-label", dig.length + " de 4 números digitados"); }
+  function aviso(t) { var a = $("pin-av"); if (a) a.textContent = t; }
+  function tecla(n) { if (!$("pin-pt") || dig.length >= 4 && n !== "⌫" || ate > Date.now()) return; aviso(""); dig = n === "⌫" ? dig.slice(0, -1) : dig + n; pontos(); if (dig.length === 4) { var d = dig; setTimeout(function () { completo(d); }, 120); } }
+  D.addEventListener("keydown", function (e) { if (!$("pin-pt")) return; if (/^\d$/.test(e.key)) { e.preventDefault(); tecla(e.key); } else if (e.key === "Backspace") { e.preventDefault(); tecla("⌫"); } });
+  function errou(t) { erros++; dig = ""; pontos(); if (erros % 5 === 0) { ate = Date.now() + Math.min(300, 30 * erros / 5) * 1000; ls(0, K + ":e", erros + "," + ate); espera(); } else { ls(0, K + ":e", erros + ",0"); aviso(t); } }
+  function certo() { erros = 0; ate = 0; ls(0, K + ":e", null); }
+  function espera() { var f = Math.ceil((ate - Date.now()) / 1000); if (f <= 0) { aviso(""); return; } aviso("Muitas tentativas. Tente de novo em " + f + " segundos."); setTimeout(espera, 1000); }
+  function completo(d) {
+    if (modo === "criar") { novo = d; return telaPin("repetir"); }
+    if (modo === "repetir") { if (d !== novo) { telaPin("criar"); return aviso("As senhas não são iguais. Comece de novo."); } return P ? troca(d) : telaPergunta(d); }
+    var era = modo; resumo(P.s, d).then(function (x) { if (x !== P.h) return errou("Senha errada. Tente de novo."); certo(); if (era === "entrar") destranca(); else { var f = depois; depois = null; f(); } });
+  }
+  function troca(d) { var s = P.s; return resumo(s, d).then(function (x) { return grava(Object.assign({}, P, { h: x })); }).then(function () { destranca(); toast("Senha nova salva."); }); }
+  var depois = null; function pede(f) { depois = f; telaPin("atual"); abreD(); }
+
+  function campo(rot, e, i) { var l = h("label", "", rot); l.htmlFor = e.id = i; return h("div", "field", l, e); }
+  function telaPergunta(d, soP) {
+    cx.textContent = ""; cx.appendChild(h("h2", "", "Pergunta secreta")); cx.appendChild(h("p", "pin-s", "Se você esquecer a senha, a resposta abre o Diário." + (codigo() ? " O código da cópia no servidor também abre." : "") + " Escolha algo que só você saiba."));
+    var s = h("select"), o = h("input"), a = h("input"), f = h("form"), av = h("p", "pin-av"), b = h("button", "primary", soP ? "Salvar" : "Ativar a senha"); PERG.concat("Escrever a minha pergunta").forEach(function (x, i) { var y = h("option", "", x); y.value = i < PERG.length ? x : ""; s.appendChild(y); }); av.id = "pin-av"; av.setAttribute("role", "alert"); a.type = o.type = "text"; a.autocomplete = o.autocomplete = "off"; b.type = "submit";
+    var co = campo("Sua pergunta", o, "pin-qo"); co.hidden = true; s.addEventListener("change", function () { co.hidden = !!s.value; }); f.appendChild(campo("Pergunta", s, "pin-q")); f.appendChild(co); f.appendChild(campo("Resposta", a, "pin-r")); f.appendChild(h("p", "note", "Maiúsculas e acentos não fazem diferença.")); f.appendChild(av); f.appendChild(b);
+    f.addEventListener("submit", function (e) { e.preventDefault(); var q = s.value || o.value.trim(), r = norma(a.value); if (!q) return aviso("Escreva a sua pergunta."); if (!r) return aviso("Escreva a resposta."); b.disabled = true; var sl = soP ? P.s : sal(); Promise.all([soP ? P.h : resumo(sl, d), resumo(sl, "r:" + r)]).then(function (x) { return grava({ s: sl, h: x[0], t: P ? P.t : 5, q: q, r: x[1] }); }).then(function () { fechaD(); toast(soP ? "Pergunta secreta trocada." : "Senha ativada. O Diário vai pedir a senha ao abrir."); }); });
+    cx.appendChild(f); link("Cancelar", fechaD);
+  }
+  function telaEsqueci() {
+    cx.textContent = ""; cx.appendChild(h("h2", "", "Esqueci a senha")); cx.appendChild(h("p", "pin-s", "Escolha um jeito de voltar. Seus registros continuam guardados."));
+    var a = h("button", "primary", "Responder à pergunta secreta"), b = h("button", "", "Usar o código da cópia no servidor"); a.addEventListener("click", function () { telaResp(false); }); b.addEventListener("click", function () { telaResp(true); }); var q = h("div", "pin-op", a); if (codigo()) q.appendChild(b); cx.appendChild(q); var v = modo; link("Voltar", function () { telaPin(v); });
+  }
+  function telaResp(cod) {
+    cx.textContent = ""; cx.appendChild(h("h2", "", cod ? "Código da cópia" : "Pergunta secreta")); cx.appendChild(h("p", "pin-s", cod ? "Digite o seu código da cópia no servidor, o mesmo que você guardou." : P.q));
+    var i = h("input"), f = h("form"), av = h("p", "pin-av"), b = h("button", "primary", "Continuar"); b.type = "submit"; av.id = "pin-av"; av.setAttribute("role", "alert"); i.type = "text"; i.autocomplete = "off"; f.appendChild(campo(cod ? "Código" : "Resposta", i, "pin-x")); f.appendChild(av); f.appendChild(b); if (ate > Date.now()) setTimeout(espera, 0);
+    f.addEventListener("submit", function (e) { e.preventDefault(); if (ate > Date.now()) return espera(); if (!i.value.trim()) return aviso(cod ? "Digite o código." : "Digite a resposta."); (cod ? Promise.resolve(i.value.toUpperCase().replace(/[^0-9A-Z]/g, "") === codigo()) : resumo(P.s, "r:" + norma(i.value)).then(function (x) { return x === P.r; })).then(function (ok) { if (!ok) return errou(cod ? "Código diferente do seu. Confira e tente de novo." : "Resposta errada. Tente de novo."); certo(); telaPin("criar", "Tudo certo. Escolha 4 números novos."); }); });
+    cx.appendChild(f); link("Voltar", telaEsqueci); i.focus();
+  }
+
+  /* ---------- cartão em Cadastros ---------- */
+  function cartao() {
+    var b = $("pin-body"); if (!b) return; b.textContent = ""; $("pin-sub").textContent = P ? "Ligada" : "Desligada";
+    b.appendChild(h("p", "", P ? "O Diário pede a senha de 4 números neste aparelho." : "Se quiser, o Diário pede uma senha de 4 números para mostrar os seus dados neste aparelho.")); var a = h("div", "pin-op");
+    function bt(t, c, f) { var x = h("button", c, t); x.addEventListener("click", f); a.appendChild(x); }
+    if (!P) bt("Criar senha", "primary", function () { telaPin("criar"); abreD(); });
+    else {
+      var s = h("select"); TEMPOS.forEach(function (x) { var o = h("option", "", x[1]); o.value = x[0]; s.appendChild(o); }); s.value = String(P.t); s.addEventListener("change", function () { grava(Object.assign({}, P, { t: +s.value })).then(function () { toast("Tempo salvo."); }); }); b.appendChild(campo("Quando pedir a senha", s, "pin-t"));
+      bt("Trocar a senha", "", function () { pede(function () { telaPin("criar"); }); }); bt("Trocar a pergunta secreta", "", function () { pede(function () { telaPergunta(null, true); }); }); bt("Desligar a senha", "danger", function () { pede(function () { fechaD(); grava(null).then(function () { toast("Senha desligada."); }); }); });
+    }
+    b.appendChild(a); b.appendChild(h("p", "note", "A senha é uma tranca de tela: ajuda contra curiosos, mas não substitui o bloqueio do aparelho. Ela vale só aqui; em outro aparelho, crie outra."));
+  }
+  $("pin-toggle").addEventListener("click", function () { var c = $("pin-body"); c.hidden = !c.hidden; this.setAttribute("aria-expanded", String(!c.hidden)); });
+
+  /* ---------- quando trancar ---------- */
+  function visto() { if (P && !trancado) ls(1, K, String(Date.now())); }
+  document.addEventListener("visibilitychange", function () {
+    if (!P || trancado) return; if (document.visibilityState === "hidden") { visto(); if (P.t === 0) tranca(); return; }
+    var u = +ls(1, K) || 0; if (P.t > 0 && Date.now() - u >= P.t * 6e4) tranca();
+  });
+  window.addEventListener("pagehide", visto);
+  var ev = (ls(0, K + ":e") || "").split(","); erros = +ev[0] || 0; ate = +ev[1] || 0;
+  DB.meta.get("pin").then(function (o) {
+    P = o && o.h ? o : null; cartao(); if (!P) { ls(0, K, null); R.classList.remove("pin-lock"); return; } ls(0, K, "1");
+    var u = +ls(1, K) || 0; if (P.t !== 0 && u && Date.now() - u < (P.t < 0 ? 30 : P.t) * 6e4) R.classList.remove("pin-lock"); else tranca(); /* recarregar a página logo depois não pede de novo */
+  }, function () { R.classList.remove("pin-lock"); });
+})();</script>
 </body>
 </html>
