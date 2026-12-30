@@ -1,5 +1,5 @@
 PLANILHA DO CONSULTÓRIO — como instalar (uma vez só, uns 10 minutos)
-Versão C_v29 (teste)
+Versão C_v30 (teste)
 
 Cada consultório tem a sua planilha, na conta do Google do responsável por ele.
 Baixe os arquivos em Equipe e ajustes > Planilha do responsável: eles já vêm com a chave do seu consultório.
