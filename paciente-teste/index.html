@@ -1313,7 +1313,7 @@ html.hp-on{overflow:hidden}#hp,#hg{position:fixed;inset:0;z-index:60;background:
       </section>
 </div>
 </main>
-<div class="rod"><p class="ver">Versão C_v28 TESTE · consultório (base O_v67, atualizada com a v92)</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
+<div class="rod"><p class="ver">Versão C_v29 TESTE · consultório (base O_v67, atualizada com a v92)</p><button type="button" id="fb-abre">Sugestões/Reclamações</button></div>
 </div>
 <nav class="nav" id="nav" aria-label="Seções do diário">
 <button type="button" data-ir="inicio" data-ic="home"><span>Início</span></button>
@@ -6021,7 +6021,7 @@ var id = window.DiarioPerfil.idade(); if (id != null && id < 18) return false; /
   }
 
   /* ---------- v65: o que significa cada índice, histórico de medidas e exportação em PDF ---------- */
-  var FONTES_IX = '<p class="ixf">Fontes: Organização Mundial da Saúde (classificação do IMC; relatório sobre circunferência da cintura e relação cintura-quadril, 2008), American Council on Exercise (tabela da relação cintura-quadril por sexo e idade, reproduzida de Gibson, Wagner e Heyward, 2019) e NICE, Reino Unido (diretriz NG246 sobre a relação cintura-altura, 2025).<br><i>Texto em revisão pelo médico responsável.</i></p>';
+  var FONTES_IX = '<p class="ixf">Fontes: Organização Mundial da Saúde (classificação do IMC; relatório sobre circunferência da cintura e relação cintura-quadril, 2008), American Council on Exercise (tabela da relação cintura-quadril por sexo e idade, reproduzida de Gibson, Wagner e Heyward, 2019) e NICE, Reino Unido (diretriz NG246 sobre a relação cintura-altura, 2025).</p>';
   var MEDICO_IX = '<p class="ixdoc"><b>Converse com seu médico.</b> Este número é um sinal de alerta, não um diagnóstico. Leve o resultado à próxima consulta: só o seu médico pode dizer o que ele significa para você, pedir os exames certos e orientar o que fazer.</p>';
   function faixasIx(l, k) {
     return '<ul class="ixfx">' + l.map(function (x, i) { return '<li class="' + (i === k ? "ixaqui" : "") + '"><span class="ixc" style="background:' + x[2] + '"></span><span class="ixt"><b>' + x[0] + "</b> " + x[1] + (i === k ? ' <em>← você está aqui</em>' : "") + "</span></li>"; }).join("") + "</ul>";
@@ -6979,7 +6979,7 @@ $("med-cor").addEventListener("click", abreRoupas);
   var SEG = '<p><b>Ficar sem acompanhamento médico não é seguro.</b> Dose, efeitos colaterais, exames e o próprio tratamento precisam ser revistos pelo seu médico ao longo do caminho.</p>' +
     '<p><b>Semaglutida, tirzepatida e outras “canetas”</b> agem nos receptores do hormônio GLP-1. A tirzepatida age também nos do GIP. Elas só podem ser vendidas com receita, que fica retida na farmácia (regra da Anvisa em vigor desde junho de 2025). Produtos oferecidos sem receita, pela internet ou por redes sociais podem ser falsificados ou de origem desconhecida, e a Anvisa já proibiu vários deles. O uso sem indicação também aumenta o risco de efeitos graves, como a pancreatite aguda, alvo de alerta da Anvisa.</p>' +
     '<p><b>Hormônios</b> sem orientação médica são perigosos. O Conselho Federal de Medicina proíbe a prescrição de esteroides anabolizantes para estética, ganho de massa ou desempenho (Resolução CFM 2.333/2023), por riscos como infarto, pressão alta e trombose. Mesmo doses de tratamento exigem acompanhamento.</p>' +
-    '<p class="dc-fontes">Fontes: Anvisa — retenção de receita dos agonistas do receptor de GLP-1, grupo em que ela inclui a tirzepatida (RDC 973/2025 e IN 360/2025), e alerta de pancreatite aguda (2026); Conselho Federal de Medicina — Resolução 2.333/2023.<br><i>Texto em revisão pelo médico responsável.</i></p>';
+    '<p class="dc-fontes">Fontes: Anvisa — retenção de receita dos agonistas do receptor de GLP-1, grupo em que ela inclui a tirzepatida (RDC 973/2025 e IN 360/2025), e alerta de pancreatite aguda (2026); Conselho Federal de Medicina — Resolução 2.333/2023.</p>';
   function seguranca() { janela("Por que o acompanhamento importa", SEG, [{ t: "Entendi", pri: true }]); }
   function contaRegistros() { return DB.contar ? DB.contar() : 0; }
   function motiva(origem) {
