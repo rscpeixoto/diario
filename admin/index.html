@@ -72,7 +72,7 @@ window.FolhaAtiva = function (o) {
 <script>
 (function () {
   "use strict";
-  var SV = "https://diario-saves-default-rtdb.firebaseio.com", SITE = "https://rscpeixoto.github.io/diario/", CLIN = SITE + "consultorio-teste/", DONO = "diariodeaplicacoes@gmail.com", VERSAO = "A_v4";
+  var SV = "https://diario-saves-default-rtdb.firebaseio.com", SITE = "https://rscpeixoto.github.io/diario/", SRVB = "https://diario-avisos.diariodeaplicacoes.workers.dev", CLIN = SITE + "consultorio-teste/", DONO = "diariodeaplicacoes@gmail.com", VERSAO = "A_v5";
   var DIA = 864e5, GUARDA = 184 * DIA, ALFA = "23456789ABCDEFGHJKMNPQRSTUVWXYZ", TS = { ".sv": "timestamp" };
   var $ = function (i) { return document.getElementById(i); }, eu = null, pode = {}, D = null, aba = "resumo", F = { q: "", st: "", c: "", o: "o" }, quantos = 40;
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === "button") e.type = "button"; return e; }
@@ -94,12 +94,12 @@ window.FolhaAtiva = function (o) {
   function le(p, ok) { return ok ? rq("GET", p).then(function (x) { return x || {}; }) : Promise.resolve({}); }
   function carrega() {
     return Promise.all([le("l", pode.v), le("p", pode.v), le("a", pode.v || pode.q), le("k", pode.v || pode.q || pode.c), le("ap", pode.dono), le("ci", pode.c), le("adm", pode.dono), le("pd", pode.q), le("rn", pode.v || pode.q), le("vi/" + encodeURIComponent(chEmail(eu.email)), pode.v || pode.q)]).then(function (r) {
-      D = { l: r[0], p: r[1], a: r[2], k: r[3], ap: r[4], ci: r[5], adm: r[6], pd: r[7], rn: r[8], vi: typeof r[9] === "number" ? r[9] : 0, t: {} };
+      D = { q: Date.now(), l: r[0], p: r[1], a: r[2], k: r[3], ap: r[4], ci: r[5], adm: r[6], pd: r[7], rn: r[8], vi: typeof r[9] === "number" ? r[9] : 0, t: {} };
       /* saves de antes da v77 ainda não têm as datas anotadas: busca a última mudança um a um */
       var f = Object.keys(D.l).filter(function (i) { return !D.l[i].b && !(D.p[i] && D.p[i].m); }), n = 0;
       function um() { var i = f[n++]; if (!i) return Promise.resolve(); return rq("GET", "s/" + i + "/t").then(function (t) { if (t) D.t[i] = t; }, function () {}).then(um); }
       return Promise.all([um(), um(), um(), um(), um(), um()]);
-    }).then(limpa);
+    }).then(limpa).then(function () { if (Date.now() - bkQ > 15 * 6e4) setTimeout(function () { guardaBk(0).catch(function () {}); }, 0); });
   }
   /* apaga de vez o que já passou do prazo: excluídos há 30 dias e vencidos há mais de 6 meses */
   function limpa() {
@@ -237,6 +237,47 @@ window.FolhaAtiva = function (o) {
       if (!L.firstChild) add(L, el("p", "sub", "Só você tem acesso a esta página.")); add(T, L);
     }
   };
+  /* ---------- A_v5: backup. Vai para outro servidor, cifrado, e só a conta do dono abre ---------- */
+  var bkQ = 0, bkU = null, bkS = null;
+  function srvB(r, o) { return AdmAuth.token().then(function (k) { o.tk = k; return fetch(SRVB + r, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) }); }, function () { throw new Error("Sua entrada venceu. Saia e entre de novo."); }).then(function (x) { return x.json().catch(function () { return {}; }).then(function (j) { if (x.ok) return j; throw new Error(j.erro === "negado" ? "O servidor do backup não reconheceu a sua conta. Saia e entre de novo." : "O servidor do backup não respondeu. Tente de novo em alguns minutos."); }); }, function () { throw new Error("Sem internet agora. Nada foi mudado."); }); }
+  /* ordem fixa das chaves: assim, se nada mudou, não cria ponto repetido */
+  function ord(o) { return o && typeof o === "object" ? Object.keys(o).sort().reduce(function (a, k) { a[k] = ord(o[k]); return a; }, {}) : o; }
+  function guardaBk(mao) {
+    if (!pode.dono || !D) return Promise.resolve(); bkQ = Date.now(); return rq("GET", "cfg/livre").then(function (lv) { var d = { v: 1, l: D.l, a: D.a, k: D.k, ap: D.ap, ci: D.ci, adm: D.adm, rn: D.rn, pd: D.pd, livre: lv || 0 }, r = { p: Object.keys(D.l).filter(function (i) { return !D.l[i].x; }).length, c: Object.keys(D.k).length, a: Object.keys(D.a).length, j: Object.keys(D.adm).length }; if (!mao && !r.p && !r.c && !r.a) return; return srvB("/adm/guarda", { d: JSON.stringify(ord(d)), r: JSON.stringify(r), t: mao ? 1 : 0 }).then(function (x) { bkU = x.em; if (aba === "backup" && $("bk-u")) $("bk-u").textContent = "Último ponto salvo: " + dth(bkU) + "."; return x; }); }).catch(function (e) { bkQ = 0; throw e; });
+  }
+  setInterval(function () { if (D && pode.dono && Date.now() - bkQ > 15 * 6e4 && !document.querySelector(".jn")) carrega().catch(function () {}); }, 6e4);
+  function faltas(d) {
+    var ag = Date.now(), g = [], f = function (k, t, l, n, on, s) { l = l.filter(function (i) { return d[k] && d[k][i] && !D[k][i]; }); if (l.length) g.push({ k: k, t: t, on: on, s: s, l: l.map(function (i) { return [i, n(i, d[k][i])]; }) }); }, K = function (k) { return Object.keys(d[k] || {}); };
+    f("k", "Consultórios", K("k"), function (i, o) { return o.n + (o.d ? " · " + o.d : ""); }, true, "Depois, o responsável abre um convite novo e escolhe “Manter a chave atual”.");
+    f("l", "Perfis de pacientes", K("l").filter(function (i) { return !d.l[i].x && !d.l[i].b; }), function (i, o) { return ((d.ap || {})[i] ? d.ap[i] + " · " : "") + "Nº " + numero(i) + ", até " + dt(o.ate); }, true, "Volta a validade. O diário de cada pessoa continua no aparelho dela.");
+    f("a", "Códigos de acesso", K("a").filter(function (i) { return d.a[i].u || d.a[i].ate > ag; }), function (i, o) { return (o.n ? o.n + " · " : "") + "final " + i.slice(-4) + (o.u ? ", usado" : ", ainda não usado") + ", até " + dt(o.ate); }, true);
+    f("ap", "Apelidos", K("ap"), function (i, o) { return o + " · Nº " + numero(i); }, true); f("ci", "Convites de consultório", K("ci").filter(function (i) { return !d.ci[i].u && d.ci[i].ate > ag; }), function (i, o) { return ((d.k || {})[o.c] || {}).n || "Consultório"; }, false); f("adm", "Ajudantes", K("adm"), function (i, o) { return o.n + " · " + i.replace(/,/g, "."); }, false, "Marque só quem ainda deve ter acesso a esta página."); return g;
+  }
+  /* devolve só o que falta, na ordem que as regras do servidor aceitam */
+  function devolve(d, sel) {
+    var n = 0, er = 0; function um(p) { return p.then(function () { n++; }, function (e) { if (!e.neg) throw e; er++; }); } function fila(l, f) { return l.reduce(function (p, i) { return p.then(function () { return f(i); }); }, Promise.resolve()); } var tem = {};
+    function cod(i) { if (tem[i] || D.a[i]) return Promise.resolve(); tem[i] = 1; var o = Object.assign({}, d.a[i]), u = o.u; delete o.u; return rq("PUT", "a/" + i, o).then(function () { return u && rq("PUT", "a/" + i + "/u", u); }); }
+    function perfil(i) {
+      var o = d.l[i], a = o.a && d.a[o.a], p; if (a && a.u === i) p = cod(o.a).then(function () { return rq("PUT", "l/" + i, { ate: a.ate, a: o.a }); }); else { var ate1 = Math.min(o.ate, Date.now() + 360 * DIA); p = rq("PUT", "l/" + i, { ate: ate1 }); }
+      return p.then(function () { return rq("PUT", "l/" + i + "/ate", o.ate); });
+    }
+    var livres = (sel.l || []).some(function (i) { var o = d.l[i]; return !(o.a && d.a[o.a] && d.a[o.a].u === i); }), lv = 0;
+    return fila(sel.k || [], function (i) { return um(rq("PUT", "k/" + i, d.k[i])); }).then(function () { return fila(sel.a || [], function (i) { return um(cod(i)); }); }).then(function () { return livres && rq("GET", "cfg/livre").then(function (x) { lv = x || 0; return lv > Date.now() + 6e5 ? (livres = false) : rq("PUT", "cfg/livre", Date.now() + 6e5); }); }).then(function () { return fila(sel.l || [], function (i) { return um(perfil(i)); }); }).then(function () { return livres && rq("PUT", "cfg/livre", lv); }, function (e) { return (livres ? rq("PUT", "cfg/livre", lv).catch(function () {}) : Promise.resolve()).then(function () { throw e; }); })
+      .then(function () { return fila(sel.ap || [], function (i) { return um(rq("PUT", "ap/" + i, d.ap[i])); }); }).then(function () { return fila(sel.ci || [], function (i) { return um(rq("PUT", "ci/" + i, d.ci[i])); }); }).then(function () { return fila(sel.adm || [], function (i) { return um(rq("PUT", "adm/" + encodeURIComponent(i), d.adm[i])); }); }).then(function () { return { n: n, er: er }; });
+  }
+  TELAS.backup = function (T) {
+    var c = card("Backup do administrador", "Guarda perfis, códigos, consultórios, apelidos, convites e ajudantes em outro servidor, cifrados. Salva sozinho quando você abre esta página e a cada 15 minutos enquanto ela estiver aberta."), u = el("p", "", bkU ? "Último ponto salvo: " + dth(bkU) + "." : "Conferindo…"), l = el("div", "ln"); u.id = "bk-u"; u.style.fontWeight = "600"; add(c, u);
+    add(l, bt("Salvar agora", function (b) { b.disabled = true; diz("Salvando…"); carrega().then(function () { return guardaBk(1); }).then(function () { pinta(); diz("Ponto salvo.", "o"); }, function (e) { b.disabled = false; diz(e.message, "e"); }); }, "pri")); add(c, l, el("p", "sub", "Os dados de cada consultório têm backup próprio, a cada 15 minutos, mesmo com tudo fechado. Quem recupera é o responsável, em Ajustes.")); add(T, c);
+    var k = card("Recuperar o que sumiu", "Escolha um ponto. A página mostra o que existia nele e não existe mais. O que existe hoje não muda."), s = el("select"), m = el("div", "ln"), R = el("div"); s.setAttribute("aria-label", "Ponto"); s.disabled = true; add(k, s, m, R); add(T, k);
+    srvB("/adm/pontos", {}).then(function (x) { if (!s.isConnected) return; if (x.l.length) { bkU = bkU || x.l[0].em; u.textContent = "Último ponto salvo: " + dth(x.l[0].em) + "."; } else { u.textContent = "Nenhum ponto salvo ainda."; } x.l.forEach(function (p) { var r = {}; try { r = JSON.parse(p.r); } catch (e) {} var o = el("option", "", dth(p.em) + (p.t ? " (salvo por você)" : "") + " · " + (r.p || 0) + (r.p === 1 ? " perfil, " : " perfis, ") + (r.c || 0) + (r.c === 1 ? " consultório" : " consultórios")); o.value = p.em; s.appendChild(o); }); s.disabled = !x.l.length; if (x.l.length) add(m, bt("Comparar com agora", compara)); }, function (e) { if (u.isConnected) { u.textContent = bkU ? u.textContent : "Não consegui falar com o servidor do backup."; diz(e.message, "e"); } });
+    function compara(b) {
+      b.disabled = true; R.textContent = ""; diz("Comparando…"); Promise.all([srvB("/adm/pega", { em: +s.value }), carrega()]).then(function (x) {
+        diz(""); b.disabled = false; if (!R.isConnected) return; var d = JSON.parse(x[0].d), G = faltas(d), cs = []; if (!G.length) return add(R, el("p", "msg o", "Nada sumiu desde este ponto."));
+        G.forEach(function (g) { add(R, el("h3", "", g.t)); if (g.s) add(R, el("p", "sub", g.s)); g.l.forEach(function (y) { var a = el("label", "ck"), i = el("input"); i.type = "checkbox"; i.checked = g.on; cs.push([g.k, y[0], i]); add(a, i, el("span", "", y[1])); add(R, a); }); });
+        var z = el("div", "ln"); add(z, bt("Devolver os marcados", function (b2) { var q = {}, n = 0; cs.forEach(function (y) { if (y[2].checked) { (q[y[0]] = q[y[0]] || []).push(y[1]); n++; } }); if (!n) return diz("Marque pelo menos um item.", "e"); b2.disabled = true; diz("Devolvendo…"); devolve(d, q).then(function (r) { return carrega().then(function () { pinta(); diz(r.n + (r.n === 1 ? " item devolvido." : " itens devolvidos.") + (r.er ? " " + r.er + (r.er === 1 ? " não foi aceito" : " não foram aceitos") + " pelo servidor." : ""), r.er ? "e" : "o"); }); }).catch(function (e) { b2.disabled = false; diz(e.message + " Parte pode já ter voltado: compare de novo.", "e"); }); }, "pri")); add(R, z);
+      }).catch(function (e) { b.disabled = false; diz(e.message, "e"); });
+    }
+  };
   var POD = [["v", "Ver a lista de perfis"], ["q", "Dar acesso ao diário (QR code)"], ["x", "Excluir e mudar validade de perfis"], ["c", "Criar e pausar consultórios"]];
   function caixas(o) { var i = {}, l = POD.map(function (p) { var a = el("label", "ck"), k = el("input"); k.type = "checkbox"; k.checked = !!o[p[0]]; i[p[0]] = k; add(a, k, el("span", "", p[1])); return a; }); i.x.onchange = function () { if (i.x.checked) i.v.checked = true; }; i.v.onchange = function () { if (!i.v.checked) i.x.checked = false; }; return { l: l, v: function () { var r = null; POD.forEach(function (p) { if (i[p[0]].checked) { r = r || {}; r[p[0]] = true; } }); return r; } }; }
   function conv(o, id) { var t = sorteia(24, ALFA + "abcdefghijkmnpqrstuvwxyz"); Object.keys(D.ci).forEach(function (y) { if (D.ci[y].c === id && !D.ci[y].u) o["ci/" + y] = null; }); o["ci/" + t] = { c: id, ate: Date.now() + 7 * DIA, em: Date.now() }; return t; }
@@ -250,7 +291,7 @@ window.FolhaAtiva = function (o) {
   function mostraLib(t) { var o = D.a[t], c = "LIB-" + tr(t), u = SITE + "#" + c; mostraQR("Acesso pronto" + (o.n ? ": " + o.n : ""), u, c, ["Vale até " + dt(o.ate) + ". Serve para uma pessoa só.", "Quem já usa o diário pode digitar o código em Consultório › Digitar ou colar um código."], "Olá! Este é o seu acesso ao Diário de Aplicações, válido até " + dt(o.ate) + ".\nAbra o link para ativar:\n" + u + "\n\nNo iPhone, ou se você já usa o diário pelo ícone, abra pelo ícone, toque em “Ativar agora” (ou em “Consultório”) e digite: " + c, ["Aponte a câmera do celular para o QR code e toque em “Usar neste aparelho”.", "Válido até " + dt(o.ate) + ". Serve para uma pessoa só."], function () { return FolhaAtiva({ site: SITE, url: u, cod: c, nome: "", de: "", ate: dt(o.ate) }); }); }
   function mostraConv(t) { var o = D.ci[t], k = D.k[o.c], u = CLIN + "#CI-" + t; mostraQR("Convite: " + k.n, u, "", ["Envie só para " + (k.d || "o responsável") + ". Quem abrir primeiro cria a senha do consultório.", "Vale até " + dt(o.ate) + " e funciona uma vez. O ideal é abrir no computador do consultório, pelo Chrome."], "Olá! Este é o convite para ativar “" + k.n + "” no Diário de Aplicações. Abra no computador do consultório, pelo Chrome, e crie a sua senha:\n" + u + "\n\nO convite funciona uma vez e vale até " + dt(o.ate) + ". Não repasse.", ["Convite para ativar: " + k.n, "Vale até " + dt(o.ate) + " e funciona uma vez."]); }
   /* ---------- navegação e entrada ---------- */
-  function abas() { return [["resumo", "Resumo", pode.v], ["perfis", "Perfis", pode.v], ["pedidos", "Pedidos" + (D && pode.q && espera().length ? " (" + espera().length + ")" : ""), pode.q], ["avisos", "Avisos" + (novos() ? " (" + novos() + ")" : ""), pode.v || pode.q], ["acessos", "Dar acesso", pode.q], ["consultorios", "Consultórios", pode.c], ["ajudantes", "Ajudantes", pode.dono]].filter(function (x) { return x[2]; }); }
+  function abas() { return [["resumo", "Resumo", pode.v], ["perfis", "Perfis", pode.v], ["pedidos", "Pedidos" + (D && pode.q && espera().length ? " (" + espera().length + ")" : ""), pode.q], ["avisos", "Avisos" + (novos() ? " (" + novos() + ")" : ""), pode.v || pode.q], ["acessos", "Dar acesso", pode.q], ["consultorios", "Consultórios", pode.c], ["ajudantes", "Ajudantes", pode.dono], ["backup", "Backup", pode.dono]].filter(function (x) { return x[2]; }); }
   function vai(a) { if (a !== "pedidos") { alvo = ""; try { sessionStorage.removeItem("adm-pd"); } catch (e) {} } aba = a; quantos = 40; diz(""); pinta(); scrollTo(0, 0); }
   function pinta() {
     var N = $("nav"), T = $("tela"), A = abas(); if (!A.some(function (x) { return x[0] === aba; })) aba = A[0][0]; N.textContent = "";
